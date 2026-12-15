@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Issue &amp; Seal Credential{% endblock %}
+{% block crumb %}Documents &amp; Transcripts / Issue Credential{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Issue &amp; Cryptographically Seal Credential</h1>
+    <p>Anchor an official transcript, degree certificate, enrollment verification, or dean's letter onto the UniversityOS Public Registry.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-outline" href="{% url 'verification:ledger' %}">
+      <span class="material-symbols-outlined">arrow_back</span> Back to Verification Ledger
+    </a>
+  </div>
+</div>
+
+<div class="card card-pad" style="max-width:760px;">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "components/form_fields.html" with form=form %}
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--hairline);">
+      <a class="btn btn-outline" href="{% url 'verification:ledger' %}">Cancel</a>
+      <button type="submit" class="btn btn-primary">
+        <span class="material-symbols-outlined">verified_user</span> Seal &amp; Anchor to Registry
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}Users & roles{% endblock %}
+{% block crumb %}Users & Roles{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Users & roles</h1><p>Role assignments are scoped, expirable and fully audited.</p></div>
+  <div class="actions"><a class="btn btn-primary" href="{% url 'accounts:user_create' %}"><span class="material-symbols-outlined">person_add</span> New user</a></div></div>
+<div class="card">
+  <form class="toolbar" method="get"><input class="input grow" type="search" name="q" value="{{ q }}" placeholder="Search by name or email" aria-label="Search users"><button class="btn btn-outline">Search</button></form>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Roles</th><th>Status</th><th></th></tr></thead><tbody>
+  {% for u in page %}
+    <tr><td><b>{{ u.full_name }}</b></td><td>{{ u.email }}</td>
+      <td>{% for a in u.role_assignments.all %}{% if a.is_active %}<span class="badge badge-muted" style="margin-right:4px">{{ a.role.name }}</span>{% endif %}{% endfor %}</td>
+      <td><span class="badge {% if u.is_active %}badge-success{% else %}badge-danger{% endif %}">{% if u.is_active %}Active{% else %}Disabled{% endif %}</span></td>
+      <td class="right"><a class="btn btn-ghost sm" href="{% url 'accounts:user_detail' u.pk %}">Manage</a></td></tr>
+  {% empty %}<tr><td colspan="5"><div class="empty">No users found.</div></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% include "components/pagination.html" %}
+</div>
+{% endblock %}

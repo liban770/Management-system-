@@ -1,0 +1,99 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}Create Direct Invoice{% endblock %}
+{% block crumb %}Finance / Create Invoice{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Create Direct Invoice</h1>
+    <p>Issue an official direct billing invoice with custom itemized fee lines.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-outline" href="{% url 'finance:ledger' %}">
+      <span class="material-symbols-outlined">arrow_back</span> Back to Ledger
+    </a>
+  </div>
+</div>
+
+<div class="grid g-main" style="align-items: start;">
+  <div class="card card-pad">
+    <form method="post">
+      {% csrf_token %}
+      <h3 style="margin-bottom: 16px;">Invoice Metadata</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label>Target Student Account</label>
+          {{ form.student }}
+          {% if form.student.errors %}<div class="err">{{ form.student.errors }}</div>{% endif %}
+        </div>
+        <div class="field">
+          <label>Academic Semester</label>
+          {{ form.semester }}
+          {% if form.semester.errors %}<div class="err">{{ form.semester.errors }}</div>{% endif %}
+        </div>
+        <div class="field wide">
+          <label>Invoice Title / Description</label>
+          {{ form.title }}
+          {% if form.title.errors %}<div class="err">{{ form.title.errors }}</div>{% endif %}
+        </div>
+        <div class="field">
+          <label>Payment Due Date</label>
+          {{ form.due_date }}
+          {% if form.due_date.errors %}<div class="err">{{ form.due_date.errors }}</div>{% endif %}
+        </div>
+        <div class="field">
+          <label>Scholarship / Fee Waiver ($)</label>
+          {{ form.discount_amount }}
+          {% if form.discount_amount.errors %}<div class="err">{{ form.discount_amount.errors }}</div>{% endif %}
+        </div>
+        <div class="field wide">
+          <label>Administrative Memo / Notes</label>
+          {{ form.notes }}
+        </div>
+      </div>
+
+      <h3 style="margin: 24px 0 12px; border-top: 1px solid var(--border); padding-top: 16px;">Itemized Fee Line 1</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label>Description</label>
+          <input type="text" name="item_desc_1" class="input" value="Direct Instructional Tuition &amp; Term Fees" required>
+        </div>
+        <div class="field">
+          <label>Amount ($ USD)</label>
+          <input type="number" step="0.01" name="item_amt_1" class="input" value="1800.00" required>
+        </div>
+      </div>
+
+      <h3 style="margin: 20px 0 12px; border-top: 1px solid var(--hairline); padding-top: 16px;">Itemized Fee Line 2 (Optional)</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label>Description</label>
+          <input type="text" name="item_desc_2" class="input" placeholder="e.g. Science Laboratory Fee, Graduation Audit, Library Fee">
+        </div>
+        <div class="field">
+          <label>Amount ($ USD)</label>
+          <input type="number" step="0.01" name="item_amt_2" class="input" placeholder="0.00">
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top: 24px; justify-content: flex-end;">
+        <button type="submit" class="btn btn-primary">
+          <span class="material-symbols-outlined">receipt_long</span> Issue Official Invoice
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card card-pad" style="background: var(--inset);">
+    <h3 style="font-size: 14px; margin-bottom: 8px;">Direct Invoicing Guidelines</h3>
+    <p class="muted" style="font-size: 12px; margin-bottom: 12px;">
+      Direct invoices are assigned immediately to the student's ledger. The student receives an in-app alert and email notification.
+    </p>
+    <ul class="muted" style="font-size: 12px; padding-left: 20px; line-height: 1.6;">
+      <li>Tuition amounts should comply with the approved university fee charter.</li>
+      <li>Waivers and discounts subtract directly from the total amount due.</li>
+      <li>Balances past the due date automatically transition status to <b>Overdue</b>.</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

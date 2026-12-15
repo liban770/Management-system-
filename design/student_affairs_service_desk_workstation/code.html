@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#000000","secondary":"#b7131a","outline-variant":"#c4c7c7","tertiary-fixed":"#dbe1ff","on-primary":"#ffffff","on-surface-variant":"#444748","on-error-container":"#93000a","on-primary-container":"#858383","on-secondary-container":"#fffbff","surface-tint":"#5f5e5e","surface-container-lowest":"#ffffff","on-error":"#ffffff","on-tertiary-fixed":"#00174b","inverse-primary":"#c8c6c5","surface-variant":"#e5e2e1","error-container":"#ffdad6","primary-fixed":"#e5e2e1","surface-container":"#f0eded","on-tertiary":"#ffffff","secondary-fixed":"#ffdad6","on-surface":"#1c1b1b","on-secondary":"#ffffff","inverse-surface":"#313030","on-tertiary-container":"#497cff","on-primary-fixed":"#1c1b1b","error":"#ba1a1a","background":"#fcf9f8","on-tertiary-fixed-variant":"#003ea8","on-secondary-fixed":"#410002","primary-fixed-dim":"#c8c6c5","primary-container":"#1c1b1b","surface":"#fcf9f8","secondary-container":"#db322f","tertiary-fixed-dim":"#b4c5ff","surface-container-low":"#f6f3f2","inverse-on-surface":"#f3f0ef","tertiary-container":"#00174b","on-background":"#1c1b1b","surface-dim":"#dcd9d9","tertiary":"#000000","on-primary-fixed-variant":"#474646","outline":"#747878","secondary-fixed-dim":"#ffb4ac","surface-bright":"#fcf9f8","surface-container-high":"#eae7e7","on-secondary-fixed-variant":"#93000d","surface-container-highest":"#e5e2e1"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-2xs":"0.125rem","margin-desktop":"2rem","margin":"1rem","space-3xl":"3rem","space-2xl":"2rem","space-lg":"1rem","gutter-desktop":"1.5rem","space-md":"0.75rem","space-xs":"0.25rem","space-xl":"1.5rem","space-sm":"0.5rem","gutter":"1rem"},fontFamily:{"headline-lg":["Inter"],"label-sm":["Inter"],"body-md":["Inter"],"label-md":["Inter"],"numeric-metric":["Inter"],"numeric-table":["Inter"],"body-lg":["Inter"],"headline-md":["Inter"],"display-lg":["Inter"],"title-lg":["Inter"],"body-sm":["Inter"],"title-md":["Inter"]},fontSize:{"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"numeric-metric":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"600"}],"numeric-table":["13px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"title-lg":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],"title-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"600"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-secondary selection:text-on-secondary"><aside class="fixed left-0 top-0 h-screen w-[250px] bg-primary z-50 flex flex-col border-r border-on-surface-variant/20 shadow-2xl overflow-y-auto"><div class="p-space-lg flex items-center gap-space-md border-b border-on-surface-variant/20"><img alt="UniversityOS Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XSbM-NaVJj1yjxHBuY8ES3TI_lCuP4aqgntrBfHPFbRdEz2q0quM8QtyyN4Qwa_mWNw2oUZvqhyVy4E2S98zo9w_cTQFncTwfC7FOkISqVP9-1a0Bzl5ZtqyB6epuOHhzd7yg0mZl0g3MhFvi3MfSd7T7mVPDYX8zVwPMvV2UFFraHL1z2Ebqo8_yXr4sNnih018y9mUERNWjxAUTcImyWPEmxN5CCEoDWzMZQKMmfGWwpjbvdWKv7nDTH"/><div class="flex flex-col min-w-0"><span class="font-title-lg text-title-lg text-on-primary tracking-tight font-bold truncate">UniversityOS</span><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider truncate">Enterprise Academic</span></div></div><div class="flex-1 py-space-md px-space-sm space-y-space-lg"><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Overview</span></div><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="dashboard" href="#">Dashboard</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="university-administrator-overview" href="#">Administrator Overview</a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Academic Management</span></div><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="admissions" href="#">Admissions</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="students" href="#">Students</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="faculties-and-departments" href="#">Faculties &amp; Depts</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="academic-programs" href="#">Academic Programs</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="courses-and-curriculum" href="#">Courses &amp; Curriculum</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="course-registration" href="#">Course Registration</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="timetable" href="#">Timetable</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="attendance" href="#">Attendance</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="examinations-and-results" href="#">Examinations &amp; Results</a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Administration</span></div><a aria-current="page" class="flex items-center px-space-md py-space-sm rounded-lg transition-all truncate bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]" data-path="student-affairs" href="#">Student Affairs</a><div class="pl-space-md space-y-space-2xs border-l border-on-surface-variant/20 ml-space-md my-space-xs"><a class="flex items-center px-space-sm py-1 rounded text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-sm text-body-sm truncate" data-path="case-management" href="#">Case Management</a><a class="flex items-center px-space-sm py-1 rounded text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-sm text-body-sm truncate" data-path="welfare-requests" href="#">Welfare Requests</a><a class="flex items-center px-space-sm py-1 rounded text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-sm text-body-sm truncate" data-path="student-service-desk" href="#">Student Service Desk</a></div><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="faculty-and-staff" href="#">Faculty &amp; Staff</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="finance" href="#">Finance</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="institutional-finance-and-invoicing-ledger" href="#">Invoicing Ledger</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="student-billing-and-fee-statement-workstation" href="#">Student Billing</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="clubs-and-events" href="#">Clubs &amp; Events</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="announcements" href="#">Announcements</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="documents" href="#">Documents</a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Analytics</span></div><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="reports" href="#">Reports</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="analytics" href="#">Analytics</a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">System</span></div><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="user-management" href="#">User Management</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="roles-and-permissions" href="#">Roles &amp; Permissions</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="audit-logs" href="#">Audit Logs</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="settings" href="#">Settings</a></nav></div><div class="p-space-md border-t border-on-surface-variant/20 flex items-center justify-between text-on-primary-container font-label-sm text-label-sm"><span>Build v4.18.2</span><span class="flex items-center gap-1.5 text-secondary"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>Core Active</span></div></aside><div class="pl-[250px] min-h-screen flex flex-col bg-surface"><header class="fixed top-0 left-[250px] right-0 h-[68px] bg-surface-container-lowest border-b border-surface-variant z-40 px-gutter-desktop flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><span class="hover:text-on-surface cursor-pointer">UniversityOS</span><span class="text-outline-variant">/</span><span class="hover:text-on-surface cursor-pointer">Administration</span><span class="text-outline-variant">/</span><span class="font-title-md text-title-md text-on-surface">Student Affairs</span></div><span class="inline-flex items-center px-space-sm py-space-2xs rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/40"><span class="w-1.5 h-1.5 rounded-full bg-secondary mr-1.5"></span>Fall 2024 - Week 9</span></div><div class="w-80 relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-outline text-[18px] pointer-events-none">search</span><input class="w-full h-[38px] pl-9 pr-12 bg-surface-container-low border border-surface-variant rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:bg-surface-container-lowest transition-all" placeholder="Search records, students, faculties..." type="text"/><kbd class="absolute right-2.5 px-1.5 py-0.5 rounded bg-surface-variant font-label-sm text-label-sm text-on-surface-variant border border-outline-variant/60">⌘K</kbd></div><div class="flex items-center gap-space-md"><button class="h-[38px] px-space-md bg-secondary text-on-secondary hover:bg-secondary-container active:bg-on-secondary-fixed font-title-md text-title-md rounded-lg flex items-center gap-space-xs transition-colors shadow-sm"><span class="material-symbols-outlined text-[18px]">add</span><span>Quick Action</span></button><div class="flex items-center gap-space-xs"><div class="flex items-center gap-1.5 px-space-sm py-1 rounded-md bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm" title="All institutional clusters operational"><span class="w-2 h-2 rounded-full bg-secondary"></span><span>Online</span></div><button class="relative w-9 h-9 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-secondary text-on-secondary font-label-sm text-[10px] flex items-center justify-center font-bold leading-none ring-2 ring-surface-container-lowest">3</span></button><button class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">help_outline</span></button></div><div class="h-6 w-px bg-surface-variant"></div><div class="flex items-center gap-space-sm pl-space-xs cursor-pointer group"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-surface-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvvzAL68CZ4dUZM0k1I7I6BXGhagOQnGHbRDxIN7o1LY01pdlG_qkLI3lJQyVGplAs2Ftftmo6j1Q7N_bfpej_n8HfMOSx5hT5Aq0cDRu0GDOfR97ap6G55-o-TUBKn8Bndl-4rksGSgs4Gd02iMiRiDnoJ_lfi9CEFhwJHMIX2X7b_QysLNYrwTxIopbuE0S3fZ2hrWEpLeItteJbKjAy1_lRAWvc7fzOBAiobZBwEjhye3-5j-t92Q"/><div class="flex flex-col text-left"><span class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors leading-none">Dr. Eleanor Vance</span><span class="font-label-sm text-label-sm text-on-surface-variant mt-1 leading-none">University Administrator</span></div><span class="material-symbols-outlined text-outline group-hover:text-on-surface transition-colors text-[18px]">expand_more</span></div></div></header><main class="relative pt-[68px] flex-1 bg-surface w-full"><div class="flex flex-col w-full">
+<!-- Top Command Header Area -->
+<div class="px-margin-desktop py-space-xl bg-surface-container-lowest">
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-lg">
+<div class="space-y-space-xs max-w-3xl">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">
+<span class="text-secondary font-bold">Office of Student Affairs</span>
+<span>•</span>
+<span>Dean of Students Directorate</span>
+<span>•</span>
+<span class="inline-flex items-center gap-1 text-on-surface bg-surface-container-high px-2 py-0.5 rounded">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> FERPA Encrypted Partition
+          </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Student Affairs &amp; Service Desk Workstation</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Unified campus welfare triage, disciplinary review, emergency assistance, and student grievance case management.
+        </p>
+</div>
+<!-- Action Cluster -->
+<div class="flex items-center flex-wrap gap-space-sm">
+<button class="h-[38px] px-space-md bg-secondary text-on-secondary hover:bg-secondary-container active:bg-on-secondary-fixed font-title-md text-title-md rounded-lg flex items-center gap-space-xs transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Log New Case / Incident</span>
+</button>
+<button class="h-[38px] px-space-md bg-surface-container-low hover:bg-surface-container-high text-on-surface font-title-md text-title-md rounded-lg flex items-center gap-space-xs transition-colors">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+<span>Export Ledger (CSV)</span>
+</button>
+<button class="h-[38px] px-space-md bg-surface-container-low hover:bg-surface-container-high text-on-surface font-title-md text-title-md rounded-lg flex items-center gap-space-xs transition-colors">
+<span class="material-symbols-outlined text-[18px]">rule_folder</span>
+<span>SLA &amp; Triage Rules</span>
+</button>
+<button class="h-[38px] px-space-md bg-primary text-on-primary hover:bg-primary-container font-title-md text-title-md rounded-lg flex items-center gap-space-xs transition-colors">
+<span class="material-symbols-outlined text-[18px]">event_seat</span>
+<span>Schedule Hearing</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Top 5 Dense Metric Grid -->
+<div class="px-margin-desktop py-space-lg">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- Card 1 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between text-on-surface-variant font-label-md text-label-md mb-2">
+<span>Active Caseload</span>
+<span class="material-symbols-outlined text-outline text-[18px]">inbox</span>
+</div>
+<div class="font-numeric-metric text-numeric-metric text-on-surface tracking-tight">142</div>
+<div class="mt-2 flex items-center text-on-surface-variant font-body-sm text-body-sm">
+<span class="text-secondary font-semibold mr-1">+8 new today</span> across 6 queues
+        </div>
+</div>
+<!-- Card 2 (Critical Alert) -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-secondary"></div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-md text-label-md mb-2">
+<span class="text-secondary font-semibold">Critical &amp; Urgent (P1/P2)</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">emergency</span>
+</div>
+<div class="font-numeric-metric text-numeric-metric text-secondary tracking-tight">14 <span class="text-title-lg font-title-lg text-on-surface-variant font-normal">Flagged</span></div>
+<div class="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+          Counselor Triage Reqd.
+        </div>
+</div>
+<!-- Card 3 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between text-on-surface-variant font-label-md text-label-md mb-2">
+<span>Welfare &amp; Grants</span>
+<span class="material-symbols-outlined text-outline text-[18px]">payments</span>
+</div>
+<div class="font-numeric-metric text-numeric-metric text-on-surface tracking-tight">$68,400</div>
+<div class="mt-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="text-on-surface font-semibold">92 approved</span> emergency micro-grants
+        </div>
+</div>
+<!-- Card 4 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between text-on-surface-variant font-label-md text-label-md mb-2">
+<span>First Response SLA</span>
+<span class="material-symbols-outlined text-outline text-[18px]">timer</span>
+</div>
+<div class="font-numeric-metric text-numeric-metric text-on-surface tracking-tight">2.4 <span class="text-title-lg font-title-lg text-on-surface-variant font-normal">Hours</span></div>
+<div class="mt-2 flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold">94.2%</span>
+<span>Target: &lt; 4.0h</span>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between text-on-surface-variant font-label-md text-label-md mb-2">
+<span>Honor &amp; Disciplinary</span>
+<span class="material-symbols-outlined text-outline text-[18px]">gavel</span>
+</div>
+<div class="font-numeric-metric text-numeric-metric text-on-surface tracking-tight">6</div>
+<div class="mt-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="text-on-surface font-semibold">Senate docket</span> hearings pending
+        </div>
+</div>
+</div>
+</div>
+<!-- Main Workstation Canvas -->
+<div class="px-margin-desktop space-y-space-md pb-space-3xl">
+<!-- Queue Navigation Tabs -->
+<div class="flex items-center justify-between bg-surface-container-lowest rounded-xl p-space-xs shadow-sm overflow-x-auto">
+<div class="flex items-center gap-space-xs min-w-max" id="queueTabs">
+<button class="px-space-md py-space-sm rounded-lg font-title-md text-title-md bg-secondary text-on-secondary shadow-sm flex items-center gap-2">
+<span>All Active Tickets</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-lowest/20 font-label-sm text-label-sm">142</span>
+</button>
+<button class="px-space-md py-space-sm rounded-lg font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span>Welfare &amp; Hardship</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">38</span>
+</button>
+<button class="px-space-md py-space-sm rounded-lg font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span>Academic Grievances</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">29</span>
+</button>
+<button class="px-space-md py-space-sm rounded-lg font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span>Housing &amp; Res Life</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">34</span>
+</button>
+<button class="px-space-md py-space-sm rounded-lg font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span>Conduct &amp; Disciplinary</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">18</span>
+</button>
+<button class="px-space-md py-space-sm rounded-lg font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span>Health &amp; Accessibility</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">23</span>
+</button>
+<button class="px-space-md py-space-sm rounded-lg font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span>Resolved / Archived</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">1,240</span>
+</button>
+</div>
+<div class="flex items-center pl-space-md text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] mr-1">sync</span>
+<span>Auto-syncing (30s)</span>
+</div>
+</div>
+<!-- Filter & Triage Bar -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm space-y-space-sm">
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+<!-- Search -->
+<div class="relative flex-1 min-w-[280px]">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-[18px]">search</span>
+<input class="w-full h-[38px] pl-9 pr-10 bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest shadow-inner" placeholder="Search cases by Ticket #, student name, matric ID, counselor, or keyword (⌘K)..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-outline text-[18px] cursor-pointer hover:text-on-surface">tune</span>
+</div>
+<!-- Filter Selects -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="relative">
+<select class="h-[38px] pl-3 pr-8 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface appearance-none focus:outline-none cursor-pointer">
+<option>Priority: All Levels</option>
+<option>P1 - Critical Urgent</option>
+<option>P2 - High Priority</option>
+<option>P3 - Standard Medium</option>
+<option>P4 - Routine Low</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-outline text-[16px] pointer-events-none">expand_more</span>
+</div>
+<div class="relative">
+<select class="h-[38px] pl-3 pr-8 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface appearance-none focus:outline-none cursor-pointer">
+<option>Status: Active Workstream</option>
+<option>Triage Review</option>
+<option>In Investigation</option>
+<option>Committee Scheduled</option>
+<option>Dean Ratification Pending</option>
+<option>Awaiting Student Records</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-outline text-[16px] pointer-events-none">expand_more</span>
+</div>
+<div class="relative">
+<select class="h-[38px] pl-3 pr-8 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface appearance-none focus:outline-none cursor-pointer">
+<option>Faculty: All Divisions</option>
+<option>School of Engineering &amp; CS</option>
+<option>Faculty of Arts &amp; Humanities</option>
+<option>Faculty of Natural Sciences</option>
+<option>School of Law</option>
+<option>College of Medicine &amp; Health</option>
+<option>Graduate School of Business</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-outline text-[16px] pointer-events-none">expand_more</span>
+</div>
+<div class="relative">
+<select class="h-[38px] pl-3 pr-8 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface appearance-none focus:outline-none cursor-pointer">
+<option>Assigned Officer: Anyone</option>
+<option>Dean Marcus Vance</option>
+<option>Counselor Sarah Jenkins, LMFT</option>
+<option>Officer Tariq Al-Mansoor</option>
+<option>Dr. Evelyn Reed (Welfare Chair)</option>
+<option>Unassigned (In Intake Pool)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-outline text-[16px] pointer-events-none">expand_more</span>
+</div>
+<!-- Quick Toggle for SLA At-Risk -->
+<label class="h-[38px] px-3 bg-secondary/10 hover:bg-secondary/15 rounded-lg flex items-center gap-2 cursor-pointer transition-colors select-none">
+<input checked="" class="w-4 h-4 rounded text-secondary focus:ring-0 cursor-pointer" type="checkbox"/>
+<span class="font-title-md text-title-md text-secondary">SLA At-Risk (&lt;4h left)</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Case Ledger Table Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low h-10 text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-2 pl-4 pr-2 w-10">
+<input class="w-4 h-4 rounded text-secondary cursor-pointer" type="checkbox"/>
+</th>
+<th class="py-2 px-3">Ticket ID</th>
+<th class="py-2 px-3">Student &amp; Affiliation</th>
+<th class="py-2 px-3">Case Classification</th>
+<th class="py-2 px-3">Priority</th>
+<th class="py-2 px-3">Assigned Officer</th>
+<th class="py-2 px-3">Stage / Status</th>
+<th class="py-2 px-3">SLA Status</th>
+<th class="py-2 pr-4 pl-3 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container text-on-surface font-body-md text-body-md">
+<!-- Row 1: Julian Chen (Emergency Equipment) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-3 pl-4 pr-2">
+<input class="w-4 h-4 rounded text-secondary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="font-numeric-table text-numeric-table font-semibold text-secondary">CAS-2024-0891</span>
+</div>
+<div class="text-[11px] text-on-surface-variant">Created 42m ago</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2.5">
+<img class="w-8 h-8 rounded-full object-cover shadow-xs" data-alt="Portrait photo of Julian Chen, a 20-year-old Asian male university computer engineering student in a minimalist campus studio setting with neutral gray background and crisp studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvz5bEncIiAg-LDDh_QxURM1h_iY3LjFwnqr1eiecWvVm10eU90hY2zWuG_We6KINcaTFSdUrtb3XO_FHsntZNMOh4KuzjVAO5vfbFCurhTMEoMcEq43FbT6F38OYXwBVhn6XK8dJyH3MFwSZEyuVrmEy0Mg1zyFX2HHh8hq5ATOVRCAK6Ap3nCI_m_So8sFUtoE-f87wadylDhsQlZfYd6nBMKBiNYXUSehMcpxb_cT7YEizo0VgtiQ"/>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-on-surface truncate">Julian Chen</span>
+<span class="text-[11px] text-on-surface-variant truncate">UOS-2022-8492 • BSc Computer Eng (Yr 3)</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-medium">Emergency Tech Equipment Replacement</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant text-[11px] font-medium">Welfare Micro-Grant</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant text-[11px]">Lab Device</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  CRITICAL P1
+                </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Professional headshot of Counselor Sarah Jenkins, female licensed academic therapist in corporate academic attire with warm lighting and library background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2q-hh0Pkq6vKwtgMwUEpo6j8AG_pTV9CPCpWinqS9PPwx8iOoHmI3weiuX_LefsbAGXXAouP0U6_8UjJ14iAi4T9WRY5pFdBdESNRGYq8e-AT02ogHW-RmhzaxzZixd1CcLX8GRefNombszqYiEclPQih5KKAr304Soze0_jSiq_fP0Z9ZdQIZHkf8tUJGv4tLTLRsg40PR5vF29Ycxc_hAsyUhojYnFE3G9ySPjE2PVi0PoGsLb6Wg"/>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Cns. Sarah Jenkins</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-medium">
+                  Intake Triage
+                </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5 text-secondary font-numeric-table text-numeric-table font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span>1h 12m left</span>
+</div>
+<div class="text-[11px] text-on-surface-variant">SLA Deadline: 14:30</div>
+</td>
+<td class="py-3 pr-4 pl-3 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded bg-secondary text-on-secondary hover:bg-secondary-container font-label-sm text-label-sm font-semibold transition-colors shadow-xs">
+                    Review Dossier
+                  </button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Liam O'Connor (Attendance Probation & Welfare) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-3 pl-4 pr-2">
+<input class="w-4 h-4 rounded text-secondary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="font-numeric-table text-numeric-table font-semibold text-on-surface">CAS-2024-0889</span>
+</div>
+<div class="text-[11px] text-on-surface-variant">Created 2h ago</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2.5">
+<img class="w-8 h-8 rounded-full object-cover shadow-xs" data-alt="Portrait photo of Liam O'Connor, 21-year-old Caucasian male university student in knit sweater against a warm architectural campus background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDsKZXBP20G-YqaCc6h9s-E7prM3oQdNypHE4is8D7qAK-_jF4CS3lL5hwLJzaatidaQ3fJDFP430y-Yw-xps4dm-Tzcuu82xcXxGPp7legHTmbYq5gk2C2P6ef3_QkKgEiBz1wHY72dmJ7zoPACCX5DhFGj2deVuJccjiI_hG7hmj8riuO1nrfMSdo6l1RzDdXtFOne7R15QWvL5vQyLgBGXoH8RHsvQHGPC17i8FXoRqXaJqB8JDuw"/>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-on-surface truncate">Liam O'Connor</span>
+<span class="text-[11px] text-on-surface-variant truncate">UOS-2021-3910 • BA Economics (Yr 4)</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-medium">Attendance Probation Appeal &amp; Welfare Check</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant text-[11px] font-medium">Academic Appeal</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant text-[11px]">Bereavement</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-variant text-on-surface-variant font-label-sm text-label-sm font-semibold">
+                  HIGH P2
+                </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Dean Marcus Vance, mature distinguished academic administrator male in dark suit with glasses in front of university executive chamber" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCVD2k-4oJC695biuVFQF0gDpn7NaaDA_QzMcQIdFUNtHY0Mg99GQZAllXKzmVj8J0FzML2pbw2-siWDh7LkFUzFrW3ADcWCpAgBIf01_DQsAS1DlN3Fm58PgCOJOTAqu71UO5oeuz80tHvBwvKDJKH9vZ6dGehWkx1-ZvLP5LYTzW6icCuSiRQKBk2E3F3faLjsr-VrpOdTWWDDKBuePhXqL2rStCl88oDEpARjWbZ227520PCr5-9w"/>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Dean M. Vance</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-medium">
+                  Under Investigation
+                </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5 text-on-surface font-numeric-table text-numeric-table font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>3h 45m left</span>
+</div>
+<div class="text-[11px] text-on-surface-variant">SLA Warning</div>
+</td>
+<td class="py-3 pr-4 pl-3 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold transition-colors">
+                    Review Dossier
+                  </button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Elena Rostova (Visa Emergency) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-3 pl-4 pr-2">
+<input class="w-4 h-4 rounded text-secondary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="font-numeric-table text-numeric-table font-semibold text-secondary">CAS-2024-0885</span>
+</div>
+<div class="text-[11px] text-on-surface-variant">Created 3h ago</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2.5">
+<img class="w-8 h-8 rounded-full object-cover shadow-xs" data-alt="Portrait of Elena Rostova, female Eastern European graduate student with ponytail and tailored navy blazer in modern university atrium" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM0x6Fk-PpqauD5UkXAsT2ZsmyFZdz0TjLYRfWtfvRo5hJm38maplYl89MHawOpyw0yqNzV3ovbeUupsqUgWDyEtj7HZIWxMxS7nk_c9pZqxJP1nroYUGG10IIpf-e1tNyQLo0E8jltg-Iv5XATYHIOW6ah3trlJnTjAyRLm4UVtjJL_q4dWtC8ZcK1Y0znPIxRAxrs_4kkJIyBfPWMFZqrHnyfLwjkADWCJsxdzPcvM36uhuPj0o2wQ"/>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-on-surface truncate">Elena Rostova</span>
+<span class="text-[11px] text-on-surface-variant truncate">UOS-2023-9021 • LLM International Law (Yr 1)</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-medium">International Visa Extension Expedited Support</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant text-[11px] font-medium">Global Student Serv.</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant text-[11px]">Embassy Letter</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  CRITICAL P1
+                </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Officer Tariq Al-Mansoor, Middle Eastern male university affairs officer with beard and crisp charcoal collared shirt in executive office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDj2BxFJA6EFAaj0uhKpbkck2hXJbD0R3Vcl498VWUctQs_Yf3lWUnUjbsjR8_P9kB-G4nNoOWULAs87xmRWxDUX6NAyZpknVqVYjbP7EVbb9O0_pPKebUBNrL5lx9QpEuu6sYWpVRprX652QNS7UsOcn18UBb38i4G43arG_tV6N3vYzSrHNzWnInN48ZeloAyJ4RFQybiw-qhIyh5abBMNfmABgUvzDHR3dV6VUJoIJlC3dPfrsiFHg"/>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Off. T. Al-Mansoor</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-medium">
+                  Dean Ratification
+                </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5 text-secondary font-numeric-table text-numeric-table font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span>48m left</span>
+</div>
+<div class="text-[11px] text-on-surface-variant">SLA Escalated</div>
+</td>
+<td class="py-3 pr-4 pl-3 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded bg-secondary text-on-secondary hover:bg-secondary-container font-label-sm text-label-sm font-semibold transition-colors shadow-xs">
+                    Review Dossier
+                  </button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Sophia Martinez (Dormitory Habitability) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-3 pl-4 pr-2">
+<input class="w-4 h-4 rounded text-secondary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="font-numeric-table text-numeric-table font-semibold text-on-surface">CAS-2024-0872</span>
+</div>
+<div class="text-[11px] text-on-surface-variant">Created 5h ago</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2.5">
+<img class="w-8 h-8 rounded-full object-cover shadow-xs" data-alt="Portrait photo of Sophia Martinez, Hispanic female biology major student with curly hair and collegiate green fleece smiling softly indoors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvzNQ6-nUCDzyLbnJrO6wn4Aynu6B7utTzhaQ06cU1M76iCkDsDAjzYHXeMHsHB3w6IKcSoyN3a1sD-L8LqlRRzD_52IHqxV7NB-CkIH-VuJuDJ_oyItWGQG_gF48yFZxcmV0sak2DmcOuzapXDwsNWgRQFK8Wk4XRzwS4kNHrh4DDiFSRXhVMOz4rARh0xdk2hvG5Nb1GM3u42JhcCAbCmXPRcBpRnQNxGXYtKC69VAR4llY65uZLPw"/>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-on-surface truncate">Sophia Martinez</span>
+<span class="text-[11px] text-on-surface-variant truncate">UOS-2023-4102 • BSc Biochemistry (Yr 2)</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-medium">Dormitory Habitability &amp; Mold Remediation</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant text-[11px] font-medium">Res Life</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant text-[11px]">Wexford Hall 4B</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">
+                  MEDIUM P3
+                </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center font-label-sm text-label-sm font-bold text-on-surface-variant">HW</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Harold Wu (Housing)</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-medium">
+                  Facilities Dispatched
+                </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5 text-on-surface font-numeric-table text-numeric-table font-semibold">
+<span class="material-symbols-outlined text-[16px] text-outline">check_circle</span>
+<span>Within SLA (8h)</span>
+</div>
+<div class="text-[11px] text-on-surface-variant">Inspection booked</div>
+</td>
+<td class="py-3 pr-4 pl-3 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold transition-colors">
+                    Review Dossier
+                  </button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Marcus Sterling (Academic Integrity Hearing) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-3 pl-4 pr-2">
+<input class="w-4 h-4 rounded text-secondary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="font-numeric-table text-numeric-table font-semibold text-on-surface">CAS-2024-0868</span>
+</div>
+<div class="text-[11px] text-on-surface-variant">Created 1d ago</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2.5">
+<img class="w-8 h-8 rounded-full object-cover shadow-xs" data-alt="Portrait photo of Marcus Sterling, young African American male student with glasses and formal gray sweater in academic university hallway" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7t11N7-0TjSojBynMjH_QdVomijQweyzxt78xlMZtIh4Cuxqoo51AWs9sRajg9G4QR0n0sq9ZbBPCXaG2J42EQk3i9YA_zaAYZAMGwYBRe1OD8qXHFf_rUpyRjsrm0AwbRLQGXbDwT0QTlXQIzsKKv5iPHVt2WBTnWstmkf_MWYm9CXX5iI2gnWsoBtnrhOtOqRK0zMjsOJ_-KELF7vtyiWAJcUY7nECqL-BE_dLgEdEJM1cultytng"/>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-on-surface truncate">Marcus Sterling</span>
+<span class="text-[11px] text-on-surface-variant truncate">UOS-2020-1194 • BBA Finance (Yr 4)</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-medium">Honor Board Hearing - Generative AI Policy Appeal</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant text-[11px] font-medium">Disciplinary</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant text-[11px]">FIN401 Exam</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-variant text-on-surface-variant font-label-sm text-label-sm font-semibold">
+                  HIGH P2
+                </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Portrait of Dr. Evelyn Reed, female academic tribunal chair with silver hair and formal academic gown sitting in Senate chambers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdOSYxb00mh5ZXkFlhNGevc1CyU_enFglEEFhuDQqH5shH7eyy7pbW2jWUUZagFXZew9zbuWHZoqhKtYqJfRjC25zqkfY1obpeZkP5EW_9WPMN0svxq9Q_Di5NdUQlWSR9ZIkirkHWx4oWd04lS1N2ACRDaXMPv5jT9RnoeUDsZB0en8icXCa8G79DJfqPxw_gHJBkrQZUzOJmseE0CvUEltpuGoFI-TLmcKkRJmQ7g3XlL8xN2s3omw"/>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Dr. E. Reed (Chair)</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+                  Hearing Set (Thu)
+                </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5 text-on-surface font-numeric-table text-numeric-table font-semibold">
+<span>Docket Scheduled</span>
+</div>
+<div class="text-[11px] text-on-surface-variant">Senate Chambers Rm 302</div>
+</td>
+<td class="py-3 pr-4 pl-3 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold transition-colors">
+                    Review Dossier
+                  </button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Priya Patel (Mental Health Crisis Leave) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-3 pl-4 pr-2">
+<input class="w-4 h-4 rounded text-secondary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="font-numeric-table text-numeric-table font-semibold text-secondary">CAS-2024-0861</span>
+</div>
+<div class="text-[11px] text-on-surface-variant">Created 1d ago</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2.5">
+<img class="w-8 h-8 rounded-full object-cover shadow-xs" data-alt="Portrait photo of Priya Patel, South Asian female medical student with stethoscope resting in university hospital library" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7l85LQzdka5nO4miqTV1k1JByzuWdmBaEKhnp0qqMe-pKeSUqPKag7My84ovYBJWkj9cPzoYmDSGcl94z6aOmVWjTTpINcYwBfmGYxqevD3V5QLlBtz-wOeMGgTyh4J0y6VkCgVecH_WO-t_PdYA88kIY2SXzw_BFkUy-XDfGMaYRbU9y7IAoGRs6h9L3NuBfG2vS-PY3OttKp2u3EyUUV4aU-wWV0RVFoqtcCRWYipFWedwOaWlRAA"/>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-on-surface truncate">Priya Patel</span>
+<span class="text-[11px] text-on-surface-variant truncate">UOS-2022-7721 • MD Medicine (Yr 2)</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-medium">Voluntary Medical Leave &amp; Clinical Deferral</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant text-[11px] font-medium">Health &amp; Wellness</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant text-[11px]">Confidential HIPAA</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  CRITICAL P1
+                </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Portrait of Counselor Sarah Jenkins, female mental health professional smiling gently in consultation room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5HDM-a_dudzvh6z7G4bUqY8AHjglMu3Ss3-z8epRjECiaJp09kDTHTy7fD3NPjw9b8mhZKXsVsNpR6rvH0JFd5uVM1PDw9gOEfwlXkG5IXAedv64Nwt8A3VRbiL4k8IY_tG_68Ng0ku_kkKDbNqxtontJJKCQKECrO10VT80bmo1ED72LddojkiDnqpQyQAm0gD8ztEX0ujTZrwvuJkUqPdhRN4fF4vDEEjlkwRSlkYa83yWVt-24VQ"/>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Cns. Sarah Jenkins</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-medium">
+                  Care Plan Finalized
+                </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5 text-on-surface font-numeric-table text-numeric-table font-semibold">
+<span class="material-symbols-outlined text-[16px] text-outline">verified</span>
+<span>Registrar Signed</span>
+</div>
+<div class="text-[11px] text-on-surface-variant">Effective Nov 15</div>
+</td>
+<td class="py-3 pr-4 pl-3 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded bg-secondary text-on-secondary hover:bg-secondary-container font-label-sm text-label-sm font-semibold transition-colors shadow-xs">
+                    Review Dossier
+                  </button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 7: Lucas Vance (Tuition Deferral Hardship) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-3 pl-4 pr-2">
+<input class="w-4 h-4 rounded text-secondary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="font-numeric-table text-numeric-table font-semibold text-on-surface">CAS-2024-0854</span>
+</div>
+<div class="text-[11px] text-on-surface-variant">Created 2d ago</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2.5">
+<img class="w-8 h-8 rounded-full object-cover shadow-xs" data-alt="Portrait photo of Lucas Vance, mixed race male undergrad architecture student with rolled blueprint tube over shoulder outdoors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwME1rz2k5XSdk4H8d0RBaF2Sv3eT5djV6U7AopvfBIilLSZxhXsp2CFat9lMDY41LV2ly3yaOvI3FthgX5wQ7zM58v1G1GIkI1weoDbHlUqiE6OHwgJEWirKY1TbUvDHAL90P7Uprdik-lGwwzhKvoLwaYHqvEOwX6Db1cLKHuBp9Ed0i3CnSp5zC23917C-NjdIWkSDXSQ8mMhX_w0jy8ZKCPCGqGA4VlDAqkReEE6zu1CauXhIyoA"/>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-on-surface truncate">Lucas Vance</span>
+<span class="text-[11px] text-on-surface-variant truncate">UOS-2023-1092 • BArch Architecture (Yr 2)</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-medium">Bursary Installment Hardship Deferral</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant text-[11px] font-medium">Bursar &amp; Finance</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant text-[11px]">Installment #2</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">
+                  MEDIUM P3
+                </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Officer Tariq Al-Mansoor headshot, male student affairs officer with glasses smiling formally" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAynobxifsvgD7G96CDn7PMRP-h9jA8HlnxdPS1cpR_5PC9DwgwnYgdQihevXVOe0QtuVVY9dFljkd7eNTVjKFNZEDrYVfO_ilcx3ShjDA7WFSSSea0AoC87frC35FG6ABVZfR5tVM9MZjGS4L3f2R5hcvkcvLbYueQ9xTMNo5ai6upoArJJ7KYrv69BgzpvE5yNpRJS0kdzWsgFoHLFSRROnbsWlwMZ_TRSQIaZ3CSIsGyKcYUmLF1Dw"/>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Off. T. Al-Mansoor</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-medium">
+                  Awaiting Finance Stamp
+                </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5 text-on-surface font-numeric-table text-numeric-table font-semibold">
+<span>Within SLA (24h)</span>
+</div>
+<div class="text-[11px] text-on-surface-variant">Bursar review cue</div>
+</td>
+<td class="py-3 pr-4 pl-3 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold transition-colors">
+                    Review Dossier
+                  </button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 8: Chloe Kim (Lost ID & Secure Lab Access Dispute) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-3 pl-4 pr-2">
+<input class="w-4 h-4 rounded text-secondary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="font-numeric-table text-numeric-table font-semibold text-on-surface">CAS-2024-0849</span>
+</div>
+<div class="text-[11px] text-on-surface-variant">Created 2d ago</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2.5">
+<img class="w-8 h-8 rounded-full object-cover shadow-xs" data-alt="Portrait photo of Chloe Kim, East Asian female physics graduate student in modern optical research laboratory" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC81L4guMtKDs_c3R1WDhceyURApux_X8zTpiowYsvGcHkvJfIIv38X2K1c7seMq-adpX4M32gUqJngFu376_8JSoy-pxd-REf9Q3oBaqBrjB3AFP5QMSIKxiMN1Q65VtZCA6db5owrYKiJkLm2I17XhQh630ASFdau0rpHWbPmz61BxC6llzBY7n_CtTweM7Znd4-SLTkm4PCSv3bm97KMk2VttL0yKET6jXS8ognHjNIVBRlw45TWpg"/>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-on-surface truncate">Chloe Kim</span>
+<span class="text-[11px] text-on-surface-variant truncate">UOS-2021-0029 • PhD Applied Physics (Yr 3)</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-medium">Campus Card Revocation &amp; Cleanroom Access Appeal</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant text-[11px] font-medium">Campus Security</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface-variant text-[11px]">Nanotech Wing</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold">
+                  LOW P4
+                </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center font-label-sm text-label-sm font-bold text-on-surface-variant">CS</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Campus Security Desk</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-medium">
+                  Badge Reprogrammed
+                </span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5 text-on-surface font-numeric-table text-numeric-table font-semibold">
+<span class="material-symbols-outlined text-[16px] text-outline">done</span>
+<span>Pending Pickup</span>
+</div>
+<div class="text-[11px] text-on-surface-variant">Front desk North</div>
+</td>
+<td class="py-3 pr-4 pl-3 text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold transition-colors">
+                    Review Dossier
+                  </button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination & Selection Summary -->
+<div class="px-space-md py-space-sm bg-surface-container-low flex flex-col sm:flex-row sm:items-center sm:justify-between gap-space-sm font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-3">
+<span>Showing <strong class="text-on-surface">1 - 8</strong> of <strong class="text-on-surface">142</strong> active caseload items</span>
+<span class="h-3 w-px bg-outline-variant"></span>
+<span class="text-secondary font-medium">14 urgent tickets highlighted</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="h-8 px-2.5 rounded bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md disabled:opacity-40" disabled="">Previous</button>
+<button class="h-8 w-8 rounded bg-primary text-on-primary font-label-md text-label-md font-semibold">1</button>
+<button class="h-8 w-8 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-semibold">2</button>
+<button class="h-8 w-8 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-semibold">3</button>
+<span class="px-1 text-outline">…</span>
+<button class="h-8 w-8 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-semibold">18</button>
+<button class="h-8 px-2.5 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-md text-label-md">Next</button>
+</div>
+</div>
+</div>
+<!-- Bottom Governance & Incident Telemetry Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-md pt-space-sm">
+<!-- Box 1: Emergency Welfare Fund Balances -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">account_balance_wallet</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">Emergency Campus Welfare Pool</h2>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">AY 2024-25</span>
+</div>
+<!-- Balance breakdown -->
+<div class="mt-space-md space-y-space-md">
+<div>
+<div class="flex items-center justify-between font-label-md text-label-md mb-1.5">
+<span class="text-on-surface-variant">Student Relief Grant Allocation</span>
+<span class="text-on-surface font-semibold">$68,400 / $125,000 (54.7%)</span>
+</div>
+<!-- Custom Visual Progress Bar -->
+<div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 54.7%"></div>
+</div>
+<div class="flex justify-between items-center text-[11px] text-on-surface-variant mt-1">
+<span>$56,600 uncommitted reserves</span>
+<span class="text-secondary font-medium">92 students served</span>
+</div>
+</div>
+<!-- Mini telemetry rows -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<div class="p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-outline">fastfood</span>
+<span>Pantry Food Vouchers</span>
+</div>
+<div class="font-numeric-table text-numeric-table font-bold text-on-surface mt-1">412 Issued</div>
+<div class="text-[11px] text-on-surface-variant mt-0.5">$25 supermarket credits</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-outline">hotel</span>
+<span>Emergency Beds</span>
+</div>
+<div class="font-numeric-table text-numeric-table font-bold text-on-surface mt-1">4 of 6 Available</div>
+<div class="text-[11px] text-on-surface-variant mt-0.5">Short-term Safe Haven</div>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex items-center justify-between">
+<button class="font-title-md text-title-md text-secondary hover:text-secondary-container flex items-center gap-1">
+<span>Manage Allocation Policy</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+<span class="text-[11px] text-on-surface-variant">Bursar Sync: 10m ago</span>
+</div>
+</div>
+<!-- Box 2: Upcoming Conduct & Welfare Hearings -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface text-[20px]">balance</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">Hearings &amp; Tribunal Docket</h2>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">2 This Week</span>
+</div>
+<div class="mt-space-md space-y-space-sm">
+<!-- Docket Item 1 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-start justify-between">
+<div>
+<span class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">Academic Integrity</span>
+<div class="font-title-md text-title-md font-semibold text-on-surface mt-1.5">Docket #AC-881: GenAI Code Misconduct</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Faculty of Natural Sciences vs. Graduate Cohort #4</div>
+</div>
+<span class="font-numeric-table text-numeric-table font-semibold text-secondary">Thu 15:00</span>
+</div>
+<div class="flex items-center justify-between mt-2 pt-2 border-t border-surface-variant/40 text-[11px] text-on-surface-variant">
+<span>Chamber 302 • Presiding: Dr. E. Reed</span>
+<span class="font-semibold text-on-surface">Witness Submissions Closed</span>
+</div>
+</div>
+<!-- Docket Item 2 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-start justify-between">
+<div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">Residence Hall Council</span>
+<div class="font-title-md text-title-md font-semibold text-on-surface mt-1.5">Docket #RD-204: South Quad Quiet Hours Dispute</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Wexford vs. Hawthorne Floor 3 Representatives</div>
+</div>
+<span class="font-numeric-table text-numeric-table font-semibold text-on-surface">Fri 11:00</span>
+</div>
+<div class="flex items-center justify-between mt-2 pt-2 border-t border-surface-variant/40 text-[11px] text-on-surface-variant">
+<span>Student Union Boardroom B • Mediated</span>
+<span class="text-secondary font-medium">Informal Resolution Track</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex items-center justify-between">
+<button class="font-title-md text-title-md text-on-surface hover:text-primary flex items-center gap-1">
+<span>View Full Senate Docket</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+<span class="text-[11px] text-on-surface-variant">Protocol §19.4</span>
+</div>
+</div>
+<!-- Box 3: Campus Wellness & Crisis Telemetry -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">support_agent</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">Crisis Dispatch &amp; On-Call</h2>
+</div>
+<span class="inline-flex items-center gap-1 text-secondary font-label-sm text-label-sm font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+              24/7 Active
+            </span>
+</div>
+<div class="mt-space-md space-y-space-sm">
+<!-- Active counselor status card -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="relative">
+<img class="w-9 h-9 rounded-full object-cover" data-alt="Dr Aris Thorne clinical psychologist male with beard and dark green sweater smiling warmly in campus counseling center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGp5_TedcNxo8k7U0utjoB3K1RJ0v2SRgVtmjjzGKzpNnTkX-Bm0fwQI9WF_B5gEGR35R6QEIXA4n3cu7gLUKtVVAVRmFr396EKCzTGEMhO8Qil-dBKD7xA1DZD0XxaWHq150UonyX1VMWBSf1YrSju-VZDWWa6AtEUgiVJP01bNtcw_Nc4pApGZB7ukIKzSinWRWjoWpJJsc39Kj_cZJJ2JAf1O9fIa2mMrLxKlr5y6iyZ_BQI8DVTQ"/>
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-secondary ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-semibold text-on-surface">Dr. Aris Thorne, PsyD</span>
+<span class="text-[11px] text-on-surface-variant">Lead Crisis On-Call Responder (Radio #C-1)</span>
+</div>
+</div>
+<button class="h-7 px-2.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-semibold transition-colors">
+                Page Staff
+              </button>
+</div>
+<!-- Hotline Telemetry Stream -->
+<div class="p-space-sm rounded-lg bg-surface-container-low space-y-2">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Campus Peer Helpline Telemetry</span>
+<span class="text-on-surface font-semibold">0 in Queue (Wait: &lt;15s)</span>
+</div>
+<!-- SVG Visual Representation of Call Activity (24h Wave) -->
+<div class="w-full h-10 flex items-end gap-1 pt-1">
+<div class="flex-1 bg-surface-container-high rounded-t hover:bg-secondary transition-colors" style="height: 25%" title="00:00 - 2 calls"></div>
+<div class="flex-1 bg-surface-container-high rounded-t hover:bg-secondary transition-colors" style="height: 15%" title="02:00 - 1 calls"></div>
+<div class="flex-1 bg-surface-container-high rounded-t hover:bg-secondary transition-colors" style="height: 10%" title="04:00 - 0 calls"></div>
+<div class="flex-1 bg-surface-container-high rounded-t hover:bg-secondary transition-colors" style="height: 30%" title="06:00 - 3 calls"></div>
+<div class="flex-1 bg-surface-container-high rounded-t hover:bg-secondary transition-colors" style="height: 60%" title="08:00 - 8 calls"></div>
+<div class="flex-1 bg-surface-container-high rounded-t hover:bg-secondary transition-colors" style="height: 85%" title="10:00 - 12 calls"></div>
+<div class="flex-1 bg-secondary rounded-t hover:bg-secondary-container transition-colors" style="height: 100%" title="12:00 - 16 calls (Peak)"></div>
+<div class="flex-1 bg-surface-container-high rounded-t hover:bg-secondary transition-colors" style="height: 70%" title="14:00 - 9 calls"></div>
+<div class="flex-1 bg-surface-container-high rounded-t hover:bg-secondary transition-colors" style="height: 50%" title="16:00 - 6 calls"></div>
+<div class="flex-1 bg-surface-container-high rounded-t hover:bg-secondary transition-colors" style="height: 40%" title="18:00 - 5 calls"></div>
+<div class="flex-1 bg-surface-container-high rounded-t hover:bg-secondary transition-colors" style="height: 35%" title="20:00 - 4 calls"></div>
+<div class="flex-1 bg-surface-container-high rounded-t hover:bg-secondary transition-colors" style="height: 20%" title="22:00 - 2 calls"></div>
+</div>
+<div class="flex justify-between text-[10px] text-on-surface-variant uppercase">
+<span>00:00</span>
+<span>Peak Midday</span>
+<span>Current</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex items-center justify-between">
+<button class="font-title-md text-title-md text-on-surface hover:text-primary flex items-center gap-1">
+<span>Dispatch Protocol Center</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+<span class="text-[11px] text-on-surface-variant">SafeCampus Link OK</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Operational Compliance Footer Bar -->
+<footer class="mt-auto bg-surface-container-low px-margin-desktop py-space-md text-on-surface-variant font-label-sm text-label-sm flex flex-col md:flex-row items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-md flex-wrap">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-outline text-[16px]">verified_user</span>
+        FERPA Academic Records Privacy Standard §99.31 Enforced
+      </span>
+<span>•</span>
+<span>University Senate Student Code §19.4 Compliance</span>
+<span>•</span>
+<span>Encrypted Vault Node: US-EAST-ACAD-01</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="hover:text-on-surface cursor-pointer">Security Protocol</span>
+<span>•</span>
+<span class="hover:text-on-surface cursor-pointer">Ombudsperson Hotline</span>
+<span>•</span>
+<span class="text-on-surface font-semibold">Dean of Students Official Register</span>
+</div>
+</footer>
+</div>
+<script>
+  // Simple tab selection interaction
+  document.querySelectorAll('#queueTabs button').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('#queueTabs button').forEach(btn => {
+        btn.className = 'px-space-md py-space-sm rounded-lg font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors flex items-center gap-2';
+      });
+      button.className = 'px-space-md py-space-sm rounded-lg font-title-md text-title-md bg-secondary text-on-secondary shadow-sm flex items-center gap-2';
+    });
+  });
+</script></main></div></body></html>

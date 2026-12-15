@@ -1,0 +1,94 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}{% if is_student %}Request Welfare &amp; Assistance{% else %}Log Student Affairs Case / Incident{% endif %}{% endblock %}
+{% block crumb %}Student Affairs / {% if is_student %}Request Assistance{% else %}Log Case{% endif %}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2); margin-bottom: 4px;">
+      Campus Welfare &bull; Student Support Services
+    </div>
+    <h1>{% if is_student %}Submit Support Request or Grievance{% else %}Log New Student Affairs Case / Incident{% endif %}</h1>
+    <p>
+      {% if is_student %}
+        Submit an emergency relief request, hardship assistance application, academic grievance, or accessibility accommodation.
+      {% else %}
+        Record an official student affairs case, conduct incident, or welfare intervention for institutional docket tracking.
+      {% endif %}
+    </p>
+  </div>
+  <div class="actions">
+    <a href="{% if is_student %}{% url 'affairs:my_cases' %}{% else %}{% url 'affairs:ledger' %}{% endif %}" class="btn btn-outline">
+      &larr; Cancel &amp; Return
+    </a>
+  </div>
+</div>
+
+<div class="card card-pad" style="max-width: 760px; margin: 0 auto;">
+  <form method="post">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger" style="margin-bottom: 20px;">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      {% if not is_student %}
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px;">
+          <div>
+            <label class="label" style="font-weight: 600;">Subject Student <span style="color: #C62828;">*</span></label>
+            {{ form.student }}
+            {% if form.student.errors %}<div style="color: #C62828; font-size: 12px; margin-top: 2px;">{{ form.student.errors }}</div>{% endif %}
+          </div>
+          <div>
+            <label class="label" style="font-weight: 600;">Priority Classification <span style="color: #C62828;">*</span></label>
+            {{ form.priority }}
+            {% if form.priority.errors %}<div style="color: #C62828; font-size: 12px; margin-top: 2px;">{{ form.priority.errors }}</div>{% endif %}
+          </div>
+        </div>
+      {% endif %}
+
+      <div>
+        <label class="label" style="font-weight: 600;">Service Category <span style="color: #C62828;">*</span></label>
+        {{ form.category }}
+        {% if form.category.errors %}<div style="color: #C62828; font-size: 12px; margin-top: 2px;">{{ form.category.errors }}</div>{% endif %}
+      </div>
+
+      <div>
+        <label class="label" style="font-weight: 600;">Subject / Summary Title <span style="color: #C62828;">*</span></label>
+        {{ form.subject }}
+        {% if form.subject.errors %}<div style="color: #C62828; font-size: 12px; margin-top: 2px;">{{ form.subject.errors }}</div>{% endif %}
+      </div>
+
+      <div>
+        <label class="label" style="font-weight: 600;">Detailed Description &amp; Circumstances <span style="color: #C62828;">*</span></label>
+        {{ form.description }}
+        {% if form.description.errors %}<div style="color: #C62828; font-size: 12px; margin-top: 2px;">{{ form.description.errors }}</div>{% endif %}
+        <div style="font-size: 12px; color: var(--text-2); margin-top: 4px;">
+          Include relevant dates, locations, courses, or individuals involved to expedite review.
+        </div>
+      </div>
+
+      <div>
+        <label class="label" style="font-weight: 600;">Requested Relief or Accommodation</label>
+        {{ form.requested_relief }}
+        {% if form.requested_relief.errors %}<div style="color: #C62828; font-size: 12px; margin-top: 2px;">{{ form.requested_relief.errors }}</div>{% endif %}
+        <div style="font-size: 12px; color: var(--text-2); margin-top: 4px;">
+          e.g. "Emergency textbook micro-grant of $350", "Medical leave excuse for 2 weeks", "Exam time accommodation".
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--border);">
+        <a href="{% if is_student %}{% url 'affairs:my_cases' %}{% else %}{% url 'affairs:ledger' %}{% endif %}" class="btn btn-outline">
+          Cancel
+        </a>
+        <button type="submit" class="btn btn-primary">
+          <span class="material-symbols-outlined">send</span> Submit Official Docket
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

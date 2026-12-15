@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}{{ a.application_number }}{% endblock %}
+{% block crumb %}Admissions{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ a.full_name }}</h1><p>{{ a.application_number }} · {{ a.desired_program }} · {{ a.intake }}</p></div>
+  <div class="actions"><span class="badge {{ a.status|badge_class }}" style="height:28px;font-size:12px">{{ a.get_status_display }}</span>
+  {% if can_enroll %}<form method="post" data-confirm="Create the student record for this applicant?">{% csrf_token %}<button class="btn btn-primary" name="enroll" value="1"><span class="material-symbols-outlined">person_add</span> Enroll as student</button></form>{% endif %}</div></div>
+<div class="grid g-main">
+  <div class="stack">
+    <div class="card card-pad"><h2 style="margin-bottom:14px">Applicant details</h2>
+      <dl class="kv"><dt>Email</dt><dd>{{ a.email }}</dd><dt>Phone</dt><dd>{{ a.phone|default:"—" }}</dd><dt>Date of birth</dt><dd>{{ a.date_of_birth|default:"—" }}</dd>
+        <dt>Address</dt><dd>{{ a.address|default:"—" }}</dd><dt>Previous education</dt><dd>{{ a.previous_education|default:"—" }}</dd>
+        <dt>Submitted</dt><dd>{{ a.submitted_at|date:"d M Y H:i"|default:"—" }}</dd>
+        {% if a.decided_at %}<dt>Decision</dt><dd>{{ a.decided_by }} on {{ a.decided_at|date:"d M Y" }}<div class="muted">{{ a.decision_reason }}</div></dd>{% endif %}</dl></div>
+    <div class="card"><div class="card-head"><h2>History</h2></div>
+      <ul class="timeline">{% for h in history %}<li><b>{{ h.from_status|default:"new" }} → {{ h.to_status }}</b> <span class="muted">· {{ h.changed_by|default:"Applicant" }} · {{ h.changed_at|date:"d M Y H:i" }}</span>{% if h.reason %}<div class="muted">{{ h.reason }}</div>{% endif %}</li>{% endfor %}</ul></div>
+  </div>
+  <div class="stack">
+    {% if tform %}
+    <div class="card card-pad"><h2 style="margin-bottom:12px">Update status</h2>
+      <form method="post" novalidate>{% csrf_token %}{% include "components/form_fields.html" with form=tform %}<button class="btn btn-dark" name="transition" value="1">Apply</button></form></div>
+    {% elif a.status == 'enrolled' %}<div class="alert alert-success">This applicant has been enrolled.</div>{% endif %}
+    {% if a.status == 'accepted' and not a.documents_verified %}<div class="alert alert-warning">Verify documents before enrollment.</div>{% endif %}
+    <div class="card card-pad"><h2 style="margin-bottom:12px">Review</h2>
+      <form method="post" novalidate>{% csrf_token %}{% include "components/form_fields.html" with form=rform %}<button class="btn btn-outline" name="review" value="1">Save review</button></form></div>
+  </div>
+</div>
+{% endblock %}

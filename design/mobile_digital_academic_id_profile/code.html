@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#fcf9f8;}body{overscroll-behavior:none;font-family:'Inter',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-primary-container": "#858383", "on-tertiary-container": "#497cff", "on-tertiary-fixed-variant": "#003ea8", "on-secondary-container": "#fffbff", "secondary": "#b7131a", "inverse-primary": "#c8c6c5", "on-tertiary": "#ffffff", "on-surface": "#1c1b1b", "inverse-on-surface": "#f3f0ef", "tertiary-fixed-dim": "#b4c5ff", "primary-container": "#1c1b1b", "secondary-fixed": "#ffdad6", "secondary-container": "#db322f", "surface-container-lowest": "#ffffff", "surface-container-high": "#eae7e7", "tertiary-fixed": "#dbe1ff", "surface-variant": "#e5e2e1", "error": "#ba1a1a", "inverse-surface": "#313030", "surface-container": "#f0eded", "tertiary-container": "#00174b", "on-error-container": "#93000a", "background": "#fcf9f8", "surface-dim": "#dcd9d9", "on-tertiary-fixed": "#00174b", "tertiary": "#000000", "on-secondary-fixed-variant": "#93000d", "on-background": "#1c1b1b", "on-secondary": "#ffffff", "surface-tint": "#5f5e5e", "on-surface-variant": "#444748", "outline-variant": "#c4c7c7", "primary-fixed-dim": "#c8c6c5", "surface-bright": "#fcf9f8", "error-container": "#ffdad6", "surface-container-highest": "#e5e2e1", "surface": "#fcf9f8", "primary-fixed": "#e5e2e1", "primary": "#000000", "on-primary-fixed": "#1c1b1b", "on-secondary-fixed": "#410002", "surface-container-low": "#f6f3f2", "secondary-fixed-dim": "#ffb4ac", "outline": "#747878", "on-primary": "#ffffff", "on-primary-fixed-variant": "#474646", "on-error": "#ffffff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-sm": "0.5rem", "space-xl": "1.5rem", "space-2xs": "0.125rem", "space-2xl": "2rem", "margin": "1rem", "gutter": "1rem", "space-3xl": "3rem", "margin-desktop": "2rem", "space-md": "0.75rem", "space-lg": "1rem", "space-xs": "0.25rem", "gutter-desktop": "1.5rem" }, fontFamily: { "headline-md": ["Inter"], "headline-lg": ["Inter"], "label-md": ["Inter"], "numeric-metric": ["Inter"], "display-lg": ["Inter"], "title-md": ["Inter"], "body-lg": ["Inter"], "numeric-table": ["Inter"], "title-lg": ["Inter"], "label-sm": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"] }, fontSize: { "headline-md": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }], "headline-lg": ["24px", { lineHeight: "32px", letterSpacing: "-0.015em", fontWeight: "600" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "500" }], "numeric-metric": ["28px", { lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "600" }], "display-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "600" }], "title-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "600" }], "body-lg": ["16px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "400" }], "numeric-table": ["13px", { lineHeight: "18px", letterSpacing: "0em", fontWeight: "500" }], "title-lg": ["16px", { lineHeight: "24px", letterSpacing: "-0.005em", fontWeight: "600" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.03em", fontWeight: "600" }], "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }], "body-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "400" }] } } } };</script></head><body class="bg-surface text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[20px]">account_balance</span></div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-title-md text-title-md text-on-surface leading-none tracking-tight">UniversityOS</span><span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-surface-container-high text-on-surface-variant leading-none">Fall 2024 · W9</span></div><span class="font-label-sm text-label-sm text-on-surface-variant">Academic Id And Profile</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Notifications" class="relative w-11 h-11 flex items-center justify-center rounded-lg hover:bg-surface-container transition-colors text-on-surface-variant"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 w-full bg-surface pt-16 pb-24 px-margin"><div class="flex flex-col w-full pb-8">
+<!-- Top Dossier Sub-header / Status Pill -->
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center justify-center w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Institutional Keyring Active</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high text-on-surface text-[10px] font-semibold">
+<span class="material-symbols-outlined text-[13px] text-secondary">verified_user</span>
+<span>Ledger Synced</span>
+</div>
+</div>
+<!-- 1. OFFICIAL DIGITAL INSTITUTIONAL ID CARD (Hero Component) -->
+<div class="relative w-full rounded-xl overflow-hidden shadow-xl bg-primary text-on-primary">
+<!-- Ambient micro-grain and subtle security guilloche glow -->
+<div class="absolute inset-0 bg-gradient-to-tr from-primary via-primary-container to-secondary-container/20 pointer-events-none opacity-90"></div>
+<div class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-secondary/15 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 p-5 flex flex-col justify-between">
+<!-- Card Top Bar: Institution Crest & Validation Stamp -->
+<div class="flex items-center justify-between pb-3.5 mb-3.5 bg-primary-container/40 -mx-5 px-5 backdrop-blur-sm">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-secondary flex items-center justify-center text-on-secondary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">school</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm tracking-wider uppercase text-on-primary leading-tight">UniversityOS</span>
+<span class="font-label-sm text-[9px] text-on-primary-container tracking-widest leading-none">OFFICIAL CREDENTIAL</span>
+</div>
+</div>
+<div class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-lowest/10 backdrop-blur-md text-[10px] text-on-primary font-medium tracking-wide">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+<span>NFC READY</span>
+</div>
+</div>
+<!-- Card Core: Photo & Identity Meta -->
+<div class="flex items-start gap-4 mb-4">
+<div class="relative flex-shrink-0">
+<div class="w-20 h-24 rounded-lg overflow-hidden shadow-md bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Official university student portrait of Julian Chen, a calm Asian male student in early twenties wearing a clean minimalist charcoal crewneck, studio lighting with neutral institutional off-white background, high key sharpness and academic credential photography aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwEutcWULFFV25Rk-ePUoqkeuQnwvTw4GBIfBHRQ-zg4xdNXj4p9qCKketmp66dKHJoSbkbI3UNzCR6htCZhIQAaaoZFiYQSfKFpGLNj36kjRgW2wGtUAxoMZBhM8LuQRe-gyTKQrTQ8FG9XtQjINi7tdPGSZT2BCQu8pOLgzw3yi-34zzaD8lomlG7bET7LjqORQukwz_SNvsEs5dQ1y-dSXucYf6GLPBKL601lGMlIVzSk-ndkOL6g"/>
+</div>
+<!-- Cryptographic micro-seal on photo -->
+<div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-primary flex items-center justify-center shadow">
+<span class="material-symbols-outlined text-[14px] text-secondary">token</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0 flex-1 justify-center">
+<div class="flex items-center gap-1.5 mb-0.5">
+<span class="font-label-sm text-[10px] uppercase tracking-wider text-on-primary-container">Matriculation Code</span>
+</div>
+<span class="font-numeric-metric text-lg text-on-primary tracking-tight font-bold mb-1">UOS-2022-8492</span>
+<h1 class="font-headline-md text-headline-md text-on-primary truncate tracking-tight">Julian Chen</h1>
+<p class="font-label-md text-label-md text-on-primary-container truncate">B.Sc. Computer Science (Honors)</p>
+<div class="flex items-center gap-3 mt-1.5 text-[11px] text-on-primary-container">
+<span>Class of 2026</span>
+<span class="text-on-primary/30">•</span>
+<span>Valid Thru: <strong class="text-on-primary font-semibold">06/2026</strong></span>
+</div>
+</div>
+</div>
+<!-- Holographic Watermark Band -->
+<div class="relative rounded-lg p-2.5 mb-3.5 overflow-hidden bg-gradient-to-r from-surface-container-lowest/5 via-surface-container-lowest/15 to-surface-container-lowest/5 backdrop-blur-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[17px] text-secondary">encrypted</span>
+<span class="font-label-sm text-[10px] text-on-primary tracking-wide">Distributed Ledger Proof #47B-90A</span>
+</div>
+<span class="font-label-sm text-[10px] text-secondary-fixed font-bold tracking-widest uppercase">VERIFIED</span>
+</div>
+</div>
+<!-- Dynamic Barcode / Rolling Security Token Section -->
+<div class="rounded-xl p-3 bg-surface-container-lowest text-on-surface shadow-inner flex flex-col items-center">
+<!-- Access Target Bar -->
+<div class="w-full flex items-center justify-between pb-2 mb-2">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">contactless</span>
+<span class="font-label-sm text-[11px] font-semibold text-on-surface">Tap for Turnstiles, CS Lab 102, Library</span>
+</div>
+<div class="flex items-center gap-1 text-[11px] text-secondary font-semibold">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+<span id="rolling-timer">18s</span>
+</div>
+</div>
+<!-- Rendered Barcode Graphic (High Precision SVG) -->
+<div class="w-full h-11 flex items-center justify-center overflow-hidden px-1">
+<svg class="w-full h-full" fill="none" preserveaspectratio="none" viewbox="0 0 320 44">
+<rect fill="currentColor" height="44" width="3" x="0"></rect>
+<rect fill="currentColor" height="44" width="2" x="5"></rect>
+<rect fill="currentColor" height="44" width="5" x="10"></rect>
+<rect fill="currentColor" height="44" width="2" x="18"></rect>
+<rect fill="currentColor" height="44" width="4" x="23"></rect>
+<rect fill="currentColor" height="44" width="1" x="30"></rect>
+<rect fill="currentColor" height="44" width="6" x="34"></rect>
+<rect fill="currentColor" height="44" width="2" x="43"></rect>
+<rect fill="currentColor" height="44" width="5" x="48"></rect>
+<rect fill="currentColor" height="44" width="3" x="56"></rect>
+<rect fill="currentColor" height="44" width="2" x="62"></rect>
+<rect fill="currentColor" height="44" width="4" x="67"></rect>
+<rect fill="currentColor" height="44" width="7" x="74"></rect>
+<rect fill="currentColor" height="44" width="2" x="84"></rect>
+<rect fill="currentColor" height="44" width="3" x="89"></rect>
+<rect fill="currentColor" height="44" width="5" x="95"></rect>
+<rect fill="currentColor" height="44" width="1" x="103"></rect>
+<rect fill="currentColor" height="44" width="4" x="107"></rect>
+<rect fill="currentColor" height="44" width="6" x="114"></rect>
+<rect fill="currentColor" height="44" width="2" x="123"></rect>
+<rect fill="currentColor" height="44" width="5" x="128"></rect>
+<rect fill="currentColor" height="44" width="3" x="136"></rect>
+<rect fill="currentColor" height="44" width="1" x="142"></rect>
+<rect fill="currentColor" height="44" width="4" x="146"></rect>
+<rect fill="currentColor" height="44" width="7" x="153"></rect>
+<rect fill="currentColor" height="44" width="2" x="163"></rect>
+<rect fill="currentColor" height="44" width="3" x="168"></rect>
+<rect fill="currentColor" height="44" width="5" x="174"></rect>
+<rect fill="currentColor" height="44" width="2" x="182"></rect>
+<rect fill="currentColor" height="44" width="4" x="187"></rect>
+<rect fill="currentColor" height="44" width="6" x="194"></rect>
+<rect fill="currentColor" height="44" width="2" x="203"></rect>
+<rect fill="currentColor" height="44" width="5" x="208"></rect>
+<rect fill="currentColor" height="44" width="3" x="216"></rect>
+<rect fill="currentColor" height="44" width="1" x="222"></rect>
+<rect fill="currentColor" height="44" width="4" x="226"></rect>
+<rect fill="currentColor" height="44" width="7" x="233"></rect>
+<rect fill="currentColor" height="44" width="2" x="243"></rect>
+<rect fill="currentColor" height="44" width="3" x="248"></rect>
+<rect fill="currentColor" height="44" width="5" x="254"></rect>
+<rect fill="currentColor" height="44" width="2" x="262"></rect>
+<rect fill="currentColor" height="44" width="4" x="267"></rect>
+<rect fill="currentColor" height="44" width="6" x="274"></rect>
+<rect fill="currentColor" height="44" width="2" x="283"></rect>
+<rect fill="currentColor" height="44" width="5" x="288"></rect>
+<rect fill="currentColor" height="44" width="3" x="296"></rect>
+<rect fill="currentColor" height="44" width="2" x="302"></rect>
+<rect fill="currentColor" height="44" width="4" x="307"></rect>
+<rect fill="currentColor" height="44" width="6" x="314"></rect>
+</svg>
+</div>
+<div class="w-full flex items-center justify-between pt-2">
+<span class="font-numeric-table text-[11px] text-on-surface-variant tracking-wider">TOKEN: 9A82-C711-K029</span>
+<button class="flex items-center gap-1 text-[11px] font-semibold text-primary hover:text-secondary transition-colors" id="wallet-btn">
+<span class="material-symbols-outlined text-[15px]">wallet</span>
+<span>Add to Wallet</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Wallet Confirmation Snack (Hidden by default, triggered by script) -->
+<div class="hidden mt-3 px-3 py-2 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-between text-[12px] shadow-sm" id="wallet-toast">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+<span>NFC Pass synched to device secure element</span>
+</div>
+<span class="text-[10px] text-on-surface-variant font-mono">v4.1</span>
+</div>
+<!-- 2. ACADEMIC STANDING & STATUS GAUGES -->
+<div class="mt-6 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 rounded-full bg-secondary"></span>
+<span class="font-title-lg text-title-lg text-on-surface">Standing &amp; Degree Metrology</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">FALL TERM</span>
+</div>
+<!-- 2x2 Metric Grid -->
+<div class="grid grid-cols-2 gap-3">
+<!-- Cumulative GPA -->
+<div class="p-3.5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Cumulative GPA</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-secondary-fixed text-on-secondary-fixed leading-none">HONORS</span>
+</div>
+<div class="flex items-baseline gap-1 my-1">
+<span class="font-numeric-metric text-numeric-metric text-on-surface leading-none">3.84</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ 4.00</span>
+</div>
+<div class="flex items-center gap-1 text-[11px] text-secondary font-medium mt-1">
+<span class="material-symbols-outlined text-[13px]">military_tech</span>
+<span>Dean's Honor List</span>
+</div>
+</div>
+<!-- Credits Earned -->
+<div class="p-3.5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Credits Earned</span>
+<span class="font-label-sm text-[10px] font-semibold text-secondary">65% DONE</span>
+</div>
+<div class="flex items-baseline gap-1 my-1">
+<span class="font-numeric-metric text-numeric-metric text-on-surface leading-none">78.0</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ 120 CR</span>
+</div>
+<!-- Degree Progress Bar -->
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden mt-1.5">
+<div class="bg-secondary h-full rounded-full" style="width: 65%;"></div>
+</div>
+</div>
+<!-- Bursar Clearance -->
+<div class="p-3.5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bursar Account</span>
+<span class="material-symbols-outlined text-[16px] text-emerald-600">verified</span>
+</div>
+<div class="flex items-baseline gap-1 my-1">
+<span class="font-numeric-metric text-numeric-metric text-on-surface leading-none">$0.00</span>
+</div>
+<div class="flex items-center gap-1 text-[11px] text-emerald-700 font-medium mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span>Cleared for Registration</span>
+</div>
+</div>
+<!-- Enrollment Status -->
+<div class="p-3.5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Enrollment Tier</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">badge</span>
+</div>
+<div class="my-1">
+<span class="font-title-md text-title-md text-on-surface block leading-tight">Full-Time Active</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Domestic Dual</span>
+</div>
+<div class="flex items-center gap-1 text-[11px] text-on-surface-variant font-medium mt-1">
+<span>In Good Standing</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. ACCESS PRIVILEGES & LAB CLEARANCE MATRIX -->
+<div class="mt-6 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 rounded-full bg-secondary"></span>
+<span class="font-title-lg text-title-lg text-on-surface">Access Clearances &amp; Facilities</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4 Authorized</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Item 1: CS Lab 102 -->
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Turing CS Lab 102</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Physical Door Badge &amp; NFC Turnstile</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-800">24/7 Access</span>
+<span class="text-[10px] text-on-surface-variant mt-0.5">PIN: #8492</span>
+</div>
+</div>
+<!-- Item 2: HPC Cluster Tier-3 -->
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">memory</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">HPC Cluster (GPU Tier-3)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Slurm Queue &amp; Compute Node Access</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-800">Granted</span>
+<span class="text-[10px] text-on-surface-variant mt-0.5">Quota: 250h/mo</span>
+</div>
+</div>
+<!-- Item 3: Main Library Archival Stacks -->
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">local_library</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Archival Research Stacks</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Floor 4 &amp; Rare Folio Vault Room</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container-high text-on-surface">Level 2 Priv</span>
+<span class="text-[10px] text-on-surface-variant mt-0.5">Keycard Escort</span>
+</div>
+</div>
+<!-- Item 4: Depot Loaner Locker Access -->
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">laptop_mac</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Depot Loaner Hardware</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Asset #EQ-9021 ThinkPad P16 Active</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-secondary-fixed text-on-secondary-fixed">Due Nov 15</span>
+<span class="text-[10px] text-on-surface-variant mt-0.5">Locker #B-14</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 4. FAST CREDENTIALS & CRYPTOGRAPHIC VERIFICATION -->
+<div class="mt-6 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 rounded-full bg-secondary"></span>
+<span class="font-title-lg text-title-lg text-on-surface">Verifiable Credentials</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">W3C / IEEE 1484</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-3">
+<!-- Fast Action 1: Share Verified Transcript Link -->
+<button class="w-full h-11 px-3.5 rounded-lg bg-primary hover:bg-neutral-800 text-on-primary transition-colors flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[19px] text-secondary">link</span>
+<span class="font-title-md text-title-md">Share Verified Transcript Link</span>
+</div>
+<span class="font-label-sm text-[11px] text-on-primary-container">Expires in 7d</span>
+</button>
+<!-- Fast Action 2: Export W3C JSON-LD -->
+<div class="grid grid-cols-2 gap-2">
+<button class="h-10 px-3 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[17px] text-secondary">code_blocks</span>
+<span class="font-label-md text-label-md">Export JSON-LD</span>
+</button>
+<!-- Fast Action 3: Enrollment PDF -->
+<button class="h-10 px-3 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[17px] text-secondary">picture_as_pdf</span>
+<span class="font-label-md text-label-md">Enrollment PDF</span>
+</button>
+</div>
+<!-- Trust Ledger Indicator -->
+<div class="flex items-center justify-between pt-1 px-1 text-[11px] text-on-surface-variant">
+<span>Public Key Fingerprint</span>
+<span class="font-mono text-[10px]">ed25519:72d8...c014</span>
+</div>
+</div>
+</div>
+<!-- 5. ACCOUNT SECURITY & OFFICIAL CONTACT DETAILS -->
+<div class="mt-6 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 rounded-full bg-secondary"></span>
+<span class="font-title-lg text-title-lg text-on-surface">Administrative Profile &amp; FERPA</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">lock</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-3">
+<!-- FERPA Consent -->
+<div class="flex items-center justify-between pb-3 border-b border-surface-container">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[19px] text-emerald-600">gavel</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">FERPA Privacy Consent</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Standard Educational Attestation</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-800">Attested</span>
+</div>
+<!-- Institutional Email -->
+<div class="flex items-center justify-between pb-3 border-b border-surface-container">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[19px] text-on-surface-variant">mail</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Campus Email</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">j.chen@university.edu</span>
+</div>
+</div>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+<!-- Emergency Contact -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[19px] text-secondary">emergency</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Emergency Contact</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Vance Family Trust (+1 617-555-0192)</span>
+</div>
+</div>
+<span class="font-label-sm text-[11px] font-semibold text-secondary">Primary</span>
+</div>
+</div>
+</div>
+<!-- Bottom Verification Footer Stamp -->
+<div class="mt-6 flex flex-col items-center justify-center text-center px-4 py-3">
+<div class="flex items-center gap-1.5 text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">security</span>
+<span class="font-label-sm text-[11px] font-semibold uppercase tracking-wider">Office of Academic Registrar</span>
+</div>
+<p class="font-body-sm text-[11px] text-on-surface-variant max-w-xs">
+      This verifiable digital token is legally equivalent to the physical UniversityOS Polycarbonate Smartcard under Ed-Code §882.
+    </p>
+</div>
+</div>
+<script>
+  (function() {
+    // Dynamic rolling security token countdown
+    let seconds = 18;
+    const timerEl = document.getElementById('rolling-timer');
+    if (timerEl) {
+      setInterval(() => {
+        seconds--;
+        if (seconds <= 0) {
+          seconds = 30;
+          timerEl.parentElement.classList.add('animate-pulse');
+          setTimeout(() => {
+            timerEl.parentElement.classList.remove('animate-pulse');
+          }, 800);
+        }
+        timerEl.textContent = seconds + 's';
+      }, 1000);
+    }
+
+    // Wallet pass micro-interaction
+    const walletBtn = document.getElementById('wallet-btn');
+    const walletToast = document.getElementById('wallet-toast');
+    if (walletBtn && walletToast) {
+      walletBtn.addEventListener('click', () => {
+        walletToast.classList.remove('hidden');
+        walletBtn.innerHTML = '<span class="material-symbols-outlined text-[15px] text-emerald-600">done</span><span>Pass Added</span>';
+        setTimeout(() => {
+          walletToast.classList.add('hidden');
+        }, 3200);
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-secondary font-semibold"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex-1 flex flex-col items-center justify-center min-h-[44px] py-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="home-overview" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-sm text-label-sm mt-0.5">Home</span></a><a class="flex-1 flex flex-col items-center justify-center min-h-[44px] py-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="academic-schedule" href="#"><span class="material-symbols-outlined text-[22px]">calendar_month</span><span class="font-label-sm text-label-sm mt-0.5">Schedule</span></a><a class="flex-1 flex flex-col items-center justify-center min-h-[44px] py-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="grades-and-assessments" href="#"><span class="material-symbols-outlined text-[22px]">fact_check</span><span class="font-label-sm text-label-sm mt-0.5">Grades</span></a><a class="flex-1 flex flex-col items-center justify-center min-h-[44px] py-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="campus-services-and-tickets" href="#"><span class="material-symbols-outlined text-[22px]">confirmation_number</span><span class="font-label-sm text-label-sm mt-0.5">Services</span></a><a aria-current="page" class="flex-1 flex flex-col items-center justify-center min-h-[44px] py-1 transition-colors text-secondary font-semibold" data-path="academic-id-and-profile" href="#"><span class="material-symbols-outlined text-[22px]">badge</span><span class="font-label-sm text-label-sm mt-0.5">ID/Profile</span></a></div></nav></body></html>

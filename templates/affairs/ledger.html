@@ -1,0 +1,357 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}Student Affairs &amp; Welfare Workstation{% endblock %}
+{% block crumb %}Student Affairs / Workstation Ledger{% endblock %}
+
+{% block head %}
+<style>
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .queue-tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .queue-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-2);
+    border-bottom: 2px solid transparent;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all .15s;
+  }
+  .queue-tab:hover {
+    color: var(--text);
+  }
+  .queue-tab.active {
+    color: var(--sidebar);
+    font-weight: 600;
+    border-bottom-color: var(--accent);
+  }
+  .queue-tab .count-badge {
+    background: var(--inset);
+    color: var(--text-2);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .queue-tab.active .count-badge {
+    background: var(--sidebar);
+    color: #fff;
+  }
+  .priority-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .priority-p1 {
+    background: #FFEBEE;
+    color: #C62828;
+    border: 1px solid #FFCDD2;
+  }
+  .priority-p2 {
+    background: #FFF8E1;
+    color: #F57F17;
+    border: 1px solid #FFE082;
+  }
+  .priority-p3 {
+    background: #ECEFF1;
+    color: #37474F;
+    border: 1px solid #CFD8DC;
+  }
+  .priority-p4 {
+    background: #F5F5F5;
+    color: #757575;
+    border: 1px solid #E0E0E0;
+  }
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .status-submitted { background: #E0F2FE; color: #0284C7; }
+  .status-under_review { background: #FEF3C7; color: #D97706; }
+  .status-info_required { background: #FEE2E2; color: #DC2626; }
+  .status-hearing { background: #F3E8FF; color: #7E22CE; }
+  .status-action_required { background: #FFEDD5; color: #EA580C; }
+  .status-resolved { background: #DCFCE7; color: #15803D; }
+  .status-closed { background: #F1F5F9; color: #64748B; }
+
+  .avatar-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #212121;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Page Head & Command Toolbar -->
+<div class="page-head">
+  <div>
+    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2); margin-bottom: 4px;">
+      Student Lifecycle &bull; Campus Life &bull; Welfare &amp; Conduct
+    </div>
+    <h1>Student Affairs &amp; Welfare Workstation</h1>
+    <p>Centralized triage docket for student welfare cases, hardship micro-grants, academic grievances, and disciplinary proceedings.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-outline" href="{% url 'affairs:export_csv' %}">
+      <span class="material-symbols-outlined">download</span> Export (CSV)
+    </a>
+    <a class="btn btn-primary" href="{% url 'affairs:case_create' %}">
+      <span class="material-symbols-outlined">add</span> Log Case / Incident
+    </a>
+  </div>
+</div>
+
+<!-- 5-Card Dense KPI Metric Row -->
+<div class="kpi-row">
+  <div class="card metric">
+    <div class="label">Active Caseload <span class="material-symbols-outlined">inbox</span></div>
+    <div class="value num">{{ kpis.active_caseload }}</div>
+    <div class="sub">Open across all student services</div>
+  </div>
+
+  <div class="card metric">
+    <div class="label">
+      Critical / Emergencies
+      {% if kpis.critical_urgent > 0 %}
+        <span class="badge badge-danger" style="font-size: 11px;">P1/P2 Active</span>
+      {% endif %}
+    </div>
+    <div class="value num" style="color: {% if kpis.critical_urgent > 0 %}#C62828{% else %}var(--text){% endif %};">
+      {{ kpis.critical_urgent }}
+    </div>
+    <div class="sub">Requiring immediate officer triage</div>
+  </div>
+
+  <div class="card metric">
+    <div class="label">Relief Grants Approved <span class="material-symbols-outlined">volunteer_activism</span></div>
+    <div class="value num" style="color: var(--success);">${{ kpis.welfare_grants_total|floatformat:2 }}</div>
+    <div class="sub">{{ kpis.welfare_grants_count }} Emergency disbursements</div>
+  </div>
+
+  <div class="card metric">
+    <div class="label">Disciplinary Dockets <span class="material-symbols-outlined">gavel</span></div>
+    <div class="value num">{{ kpis.disciplinary_count }}</div>
+    <div class="sub">Active conduct investigations</div>
+  </div>
+
+  <div class="card metric">
+    <div class="label">Hearings Scheduled <span class="material-symbols-outlined">event_seat</span></div>
+    <div class="value num" style="color: #7E22CE;">{{ kpis.hearings_pending }}</div>
+    <div class="sub">Upcoming panel reviews</div>
+  </div>
+</div>
+
+<!-- Queue Navigation Tabs -->
+<div class="queue-tabs">
+  <a href="?queue=all{% if selected_priority %}&priority={{ selected_priority }}{% endif %}{% if query %}&q={{ query }}{% endif %}"
+     class="queue-tab {% if selected_queue == 'all' %}active{% endif %}">
+    <span>All Active</span>
+    <span class="count-badge">{{ kpis.active_caseload }}</span>
+  </a>
+  <a href="?queue=welfare{% if selected_priority %}&priority={{ selected_priority }}{% endif %}{% if query %}&q={{ query }}{% endif %}"
+     class="queue-tab {% if selected_queue == 'welfare' %}active{% endif %}">
+    <span>Welfare &amp; Hardship</span>
+    <span class="count-badge">{{ kpis.cat_counts.welfare|default:0 }}</span>
+  </a>
+  <a href="?queue=academic{% if selected_priority %}&priority={{ selected_priority }}{% endif %}{% if query %}&q={{ query }}{% endif %}"
+     class="queue-tab {% if selected_queue == 'academic' %}active{% endif %}">
+    <span>Academic Grievances</span>
+    <span class="count-badge">{{ kpis.cat_counts.academic|default:0 }}</span>
+  </a>
+  <a href="?queue=housing{% if selected_priority %}&priority={{ selected_priority }}{% endif %}{% if query %}&q={{ query }}{% endif %}"
+     class="queue-tab {% if selected_queue == 'housing' %}active{% endif %}">
+    <span>Housing &amp; Res Life</span>
+    <span class="count-badge">{{ kpis.cat_counts.housing|default:0 }}</span>
+  </a>
+  <a href="?queue=conduct{% if selected_priority %}&priority={{ selected_priority }}{% endif %}{% if query %}&q={{ query }}{% endif %}"
+     class="queue-tab {% if selected_queue == 'conduct' %}active{% endif %}">
+    <span>Conduct &amp; Disciplinary</span>
+    <span class="count-badge">{{ kpis.cat_counts.conduct|default:0 }}</span>
+  </a>
+  <a href="?queue=health{% if selected_priority %}&priority={{ selected_priority }}{% endif %}{% if query %}&q={{ query }}{% endif %}"
+     class="queue-tab {% if selected_queue == 'health' %}active{% endif %}">
+    <span>Health &amp; Access</span>
+    <span class="count-badge">{{ kpis.cat_counts.health|default:0 }}</span>
+  </a>
+  <a href="?queue=general{% if selected_priority %}&priority={{ selected_priority }}{% endif %}{% if query %}&q={{ query }}{% endif %}"
+     class="queue-tab {% if selected_queue == 'general' %}active{% endif %}">
+    <span>General Services</span>
+    <span class="count-badge">{{ kpis.cat_counts.general|default:0 }}</span>
+  </a>
+  <a href="?queue=resolved{% if selected_priority %}&priority={{ selected_priority }}{% endif %}{% if query %}&q={{ query }}{% endif %}"
+     class="queue-tab {% if selected_queue == 'resolved' %}active{% endif %}">
+    <span>Resolved / Archive</span>
+    <span class="count-badge">{{ kpis.cat_counts.resolved|default:0 }}</span>
+  </a>
+</div>
+
+<!-- Search & Priority Filter Toolbar -->
+<div class="card card-pad" style="margin-bottom: 20px;">
+  <form method="get" style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+    <input type="hidden" name="queue" value="{{ selected_queue }}">
+    
+    <div style="display: flex; gap: 12px; align-items: center; flex: 1; min-width: 300px;">
+      <div style="flex: 1; position: relative;">
+        <input type="search" name="q" value="{{ query }}" placeholder="Search by student name, ID, case number, or subject..." class="input" style="padding-left: 36px;">
+        <span class="material-symbols-outlined" style="position: absolute; left: 10px; top: 9px; color: var(--text-3); font-size: 20px;">search</span>
+      </div>
+
+      <div style="min-width: 200px;">
+        <select name="priority" class="input" onchange="this.form.submit()">
+          <option value="">All Priority Levels</option>
+          {% for val, label in priority_choices %}
+            <option value="{{ val }}" {% if selected_priority == val %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-outline" style="padding: 8px 16px;">Filter</button>
+      {% if query or selected_priority %}
+        <a href="?queue={{ selected_queue }}" class="btn btn-outline" style="padding: 8px 12px; color: var(--text-2);">Clear</a>
+      {% endif %}
+    </div>
+
+    <div style="font-size: 13px; color: var(--text-2);">
+      Showing <strong style="color: var(--text);">{{ total_count }}</strong> case record{{ total_count|pluralize }}
+    </div>
+  </form>
+</div>
+
+<!-- Cases Ledger Table -->
+<div class="card" style="overflow-x: auto;">
+  <table class="table" style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr>
+        <th style="width: 130px;">Case #</th>
+        <th style="min-width: 220px;">Student Information</th>
+        <th style="width: 150px;">Category</th>
+        <th style="width: 110px;">Priority</th>
+        <th style="min-width: 260px;">Subject &amp; Relief</th>
+        <th style="width: 140px;">Hearing / Grant</th>
+        <th style="width: 140px;">Status</th>
+        <th style="width: 130px;">Assigned Officer</th>
+        <th style="width: 100px; text-align: right;">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in cases %}
+        <tr>
+          <td>
+            <a href="{% url 'affairs:case_dossier' c.pk %}" style="font-weight: 600; font-family: var(--font-mono); color: var(--sidebar); text-decoration: none;">
+              {{ c.case_number }}
+            </a>
+            <div style="font-size: 11px; color: var(--text-3); margin-top: 2px;">{{ c.created_at|date:"M d, Y" }}</div>
+          </td>
+          <td>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div class="avatar-circle">
+                {{ c.student.user.first_name|slice:":1" }}{{ c.student.user.last_name|slice:":1" }}
+              </div>
+              <div>
+                <a href="{% url 'students:detail' c.student.pk %}" style="font-weight: 600; color: var(--text); text-decoration: none;">
+                  {{ c.student.full_name }}
+                </a>
+                <div style="font-size: 11px; color: var(--text-2); font-family: var(--font-mono);">
+                  {{ c.student.student_number }} &bull; {{ c.student.program.code }}
+                </div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <span class="badge" style="font-size: 11px; background: var(--inset); color: var(--text-2);">
+              {{ c.get_category_display }}
+            </span>
+          </td>
+          <td>
+            <span class="priority-badge priority-{{ c.priority }}">
+              {{ c.priority|upper }}
+            </span>
+          </td>
+          <td>
+            <div style="font-weight: 500; color: var(--text); margin-bottom: 2px;">{{ c.subject }}</div>
+            {% if c.requested_relief %}
+              <div style="font-size: 12px; color: var(--text-2); display: flex; align-items: center; gap: 4px;">
+                <span class="material-symbols-outlined" style="font-size: 14px; color: var(--sidebar);">help</span>
+                <span style="font-style: italic;">{{ c.requested_relief|truncatechars:45 }}</span>
+              </div>
+            {% endif %}
+          </td>
+          <td>
+            {% if c.grant_amount_approved %}
+              <span class="badge badge-success" style="font-family: var(--font-mono);">
+                ${{ c.grant_amount_approved|floatformat:2 }} Grant
+              </span>
+            {% elif c.hearing_date %}
+              <div style="font-size: 11px; color: #7E22CE; font-weight: 600;">
+                <span class="material-symbols-outlined" style="font-size: 13px; vertical-align: middle;">event</span>
+                {{ c.hearing_date|date:"M d, H:i" }}
+              </div>
+            {% else %}
+              <span style="color: var(--text-3); font-size: 12px;">&mdash;</span>
+            {% endif %}
+          </td>
+          <td>
+            <span class="status-badge status-{{ c.status }}">
+              {{ c.get_status_display }}
+            </span>
+          </td>
+          <td>
+            {% if c.assigned_to %}
+              <span style="font-size: 12px; font-weight: 500;">{{ c.assigned_to.full_name }}</span>
+            {% else %}
+              <span style="font-size: 12px; color: var(--text-3); font-style: italic;">Unassigned</span>
+            {% endif %}
+          </td>
+          <td style="text-align: right;">
+            <a href="{% url 'affairs:case_dossier' c.pk %}" class="btn btn-outline" style="padding: 4px 10px; font-size: 12px;">
+              Dossier &rarr;
+            </a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="9" style="text-align: center; padding: 48px 16px; color: var(--text-2);">
+            <span class="material-symbols-outlined" style="font-size: 40px; color: var(--text-3); display: block; margin-bottom: 12px;">task_alt</span>
+            <div style="font-weight: 600; font-size: 15px; margin-bottom: 4px;">No cases found in this queue</div>
+            <div style="font-size: 13px;">There are currently no matching records for the selected filters.</div>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

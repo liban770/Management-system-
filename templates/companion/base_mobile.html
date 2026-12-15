@@ -1,0 +1,200 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}Mobile Companion{% endblock %} · UniversityOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <style>
+    body {
+      background: #f3f1ef;
+      min-height: 100vh;
+    }
+    .mob-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--page);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 0 1px var(--border), 0 20px 50px rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+    @media (max-width: 520px) {
+      .mob-shell { max-width: 100%; box-shadow: none; }
+    }
+    .mob-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 62px;
+      padding: 0 16px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mob-main {
+      flex: 1;
+      padding: 16px 16px 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .mob-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow-1);
+    }
+    .mob-hero {
+      background: linear-gradient(145deg, #0d0d0e 0%, #1c1b1b 65%, #2b1214 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-2);
+      position: relative;
+      overflow: hidden;
+    }
+    .mob-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scroll-snap-type: x proximity;
+    }
+    .mob-strip > * {
+      min-width: 245px;
+      max-width: 270px;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+    }
+    .mob-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .mob-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .mob-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 66px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 50;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .mob-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-2);
+      transition: color .12s;
+    }
+    .mob-tab .material-symbols-outlined { font-size: 22px; }
+    .mob-tab.active {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .mob-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body>
+<div class="mob-shell">
+  <header class="mob-header">
+    <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+      <div class="brand-mark" style="width:34px;height:34px;background:var(--sidebar);">
+        <span class="material-symbols-outlined" style="font-size:19px;">account_balance</span>
+      </div>
+      <div style="min-width:0;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <b style="font-size:14px;">UniversityOS</b>
+          {% if semester %}
+            <span class="badge badge-muted" style="height:18px;font-size:10px;padding:0 6px;">{{ semester.code|default:semester }}</span>
+          {% endif %}
+        </div>
+        <div class="muted" style="font-size:11px;">{{ page_label|default:"Companion" }}</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <a class="icon-btn" href="{% url 'notifications:list' %}" aria-label="Notifications">
+        <span class="material-symbols-outlined">notifications</span>
+        {% if unread_count %}<span class="dot">{{ unread_count }}</span>{% endif %}
+      </a>
+      <a class="avatar" style="width:32px;height:32px;font-size:11px;" href="{% url 'core:dashboard' %}" title="Desktop Portal">
+        {{ request.user.initials }}
+      </a>
+    </div>
+  </header>
+
+  <main class="mob-main">
+    {% if messages %}
+      <div class="alerts" style="margin-bottom:0;">
+        {% for m in messages %}<div class="alert alert-{% if m.tags == 'error' %}error{% else %}{{ m.tags }}{% endif %}">{{ m }}</div>{% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <nav class="mob-nav" aria-label="Mobile Companion Navigation">
+    <a class="mob-tab{% if active_tab == 'home' %} active{% endif %}" href="{% url 'core:companion_home' %}">
+      <span class="material-symbols-outlined">home</span>
+      <span>Home</span>
+    </a>
+    <a class="mob-tab{% if active_tab == 'schedule' %} active{% endif %}" href="{% url 'core:companion_schedule' %}">
+      <span class="material-symbols-outlined">calendar_month</span>
+      <span>Schedule</span>
+    </a>
+    {% if request.user.student_profile %}
+      <a class="mob-tab" href="{% url 'students:my_digital_id' %}">
+        <span class="material-symbols-outlined">badge</span>
+        <span>Campus ID</span>
+      </a>
+    {% else %}
+      <a class="mob-tab" href="{% url 'attendance:home' %}">
+        <span class="material-symbols-outlined">fact_check</span>
+        <span>Rollcall</span>
+      </a>
+    {% endif %}
+    <a class="mob-tab" href="{% url 'core:dashboard' %}">
+      <span class="material-symbols-outlined">desktop_windows</span>
+      <span>Full Portal</span>
+    </a>
+  </nav>
+</div>
+{% block scripts %}{% endblock %}
+</body>
+</html>

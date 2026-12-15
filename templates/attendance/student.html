@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}My attendance{% endblock %}
+{% block crumb %}Attendance{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>My attendance</h1><p>Rates follow the institution's policy for late and excused sessions. Only closed sessions are counted.</p></div></div>
+<div class="grid g-2">
+{% for r in rows %}
+  <div class="card"><div class="card-head"><div><h2>{{ r.offering.course.code }}</h2><p>{{ r.offering.course.title }}</p></div>
+    <div style="text-align:right"><div class="num" style="font-size:24px;font-weight:600">{% if r.info.rate is not None %}{{ r.info.rate }}%{% else %}—{% endif %}</div>
+    {% if r.info.below %}<span class="badge badge-danger">Below {{ r.info.threshold }}%</span>{% elif r.info.rate is not None %}<span class="badge badge-success">On track</span>{% endif %}</div></div>
+    <div class="card-pad"><div class="bar {% if r.info.below %}warn{% endif %}"><i style="width:{{ r.info.rate|default:0 }}%"></i></div>
+      <p class="muted" style="margin:10px 0 0;font-size:12px">Present {{ r.info.counts.present }} · Late {{ r.info.counts.late }} · Excused {{ r.info.counts.excused }} · Absent {{ r.info.counts.absent }}</p></div>
+    <ul class="timeline">{% for rec in r.recent %}<li style="display:flex;justify-content:space-between"><span>{{ rec.session.session_date|date:"D d M" }}</span><span class="badge {{ rec.status|badge_class }}">{{ rec.get_status_display }}</span></li>
+      {% empty %}<li class="muted">No sessions recorded.</li>{% endfor %}</ul></div>
+{% empty %}<div class="card" style="grid-column:1/-1"><div class="empty">You are not registered for any current courses.</div></div>{% endfor %}
+</div>
+{% endblock %}

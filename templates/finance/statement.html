@@ -1,0 +1,407 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}Fee Statement Workstation — {{ student.full_name }}{% endblock %}
+{% block crumb %}Finance / Statement / {{ student.student_number }}{% endblock %}
+
+{% block head %}
+<style>
+  @media print {
+    body { background: #fff !important; }
+    .sidebar, .topbar, .workstation-tools, .nav-ribbon { display: none !important; }
+    .main { margin-left: 0 !important; width: 100% !important; }
+    .content { padding: 0 !important; max-width: 100% !important; }
+    .balance-hero { background: #111 !important; color: #fff !important; }
+  }
+  .balance-hero {
+    background: var(--sidebar);
+    color: #fff;
+    border-radius: var(--r-card);
+    padding: 28px;
+    box-shadow: var(--shadow-2);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .balance-hero-svg {
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    width: 200px;
+    height: 200px;
+    opacity: 0.05;
+    pointer-events: none;
+    color: #fff;
+  }
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+  }
+  .bento-item {
+    background: var(--inset);
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+  .bento-item .lbl {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--text-2);
+    font-weight: 600;
+  }
+  .bento-item .val {
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Sub-Header Ribbon & Clearances -->
+<div class="page-head nav-ribbon" style="margin-bottom: 20px;">
+  <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+    {% if can_manage %}
+      <a class="btn btn-outline sm" href="{% url 'finance:ledger' %}">
+        <span class="material-symbols-outlined" style="font-size: 16px;">arrow_back</span> Back to Ledger
+      </a>
+      <span class="muted">|</span>
+    {% endif %}
+    <span style="font-size: 13px;"><b>{{ student.full_name }}</b> <span class="muted font-mono">({{ student.student_number }})</span></span>
+    
+    {% if statement.has_financial_hold %}
+      <span class="badge badge-danger">
+        <span class="material-symbols-outlined" style="font-size: 14px;">block</span> Bursar Lock Active
+      </span>
+    {% else %}
+      <span class="badge badge-success">
+        <span class="material-symbols-outlined" style="font-size: 14px;">verified</span> Bursar Clearance Verified
+      </span>
+    {% endif %}
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn btn-outline" onclick="window.print()">
+      <span class="material-symbols-outlined">print</span> Official Statement (PDF)
+    </button>
+  </div>
+</div>
+
+<!-- Identity Bar & Outstanding Balance Hero -->
+<div class="grid g-main" style="align-items: stretch; margin-bottom: 24px;">
+  <!-- Left: Candidate Profile Dossier -->
+  <div class="card card-pad" style="display: flex; flex-direction: column; justify-content: space-between;">
+    <div style="display: flex; gap: 16px; align-items: center;">
+      <div class="avatar" style="width: 60px; height: 60px; font-size: 20px; background: var(--sidebar);">
+        {{ student.user.initials }}
+      </div>
+      <div style="min-width: 0; flex: 1;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+          <div>
+            <h2 style="font-size: 20px; margin: 0;">{{ student.full_name }}</h2>
+            <div class="muted font-mono" style="font-size: 13px;">Matriculation: {{ student.student_number }}</div>
+          </div>
+          <span class="badge badge-success">{{ student.get_enrollment_status_display }}</span>
+        </div>
+        <div style="font-size: 13px; color: var(--accent); font-weight: 600; margin-top: 4px;">
+          {{ student.program.name }} &bull; {{ student.program.department.name }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Bento Metrics -->
+    <div class="bento-grid">
+      <div class="bento-item">
+        <div class="lbl">Cumulative Billed</div>
+        <div class="val">${{ statement.cumulative_billed|floatformat:2 }}</div>
+      </div>
+      <div class="bento-item">
+        <div class="lbl">Total Settled</div>
+        <div class="val" style="color: var(--success);">${{ statement.total_settled|floatformat:2 }}</div>
+      </div>
+      <div class="bento-item">
+        <div class="lbl">Overdue</div>
+        <div class="val" style="color: {% if statement.overdue_amount > 0 %}var(--accent){% else %}var(--text){% endif %};">
+          ${{ statement.overdue_amount|floatformat:2 }}
+        </div>
+      </div>
+      <div class="bento-item">
+        <div class="lbl">Bursar Hold</div>
+        <div class="val">
+          {% if statement.has_financial_hold %}
+            <span class="badge badge-danger">Hold Active</span>
+          {% else %}
+            <span class="badge badge-success">Clear</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Outstanding Balance Hero Card -->
+  <div class="balance-hero">
+    <svg class="balance-hero-svg" viewBox="0 0 200 200" fill="currentColor">
+      <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="100" cy="100" r="50" fill="none" stroke="currentColor" stroke-width="2"/>
+    </svg>
+
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #a3a3a3;">Current Account Balance</span>
+        {% if statement.current_balance == 0 %}
+          <span class="badge badge-success" style="font-size: 11px;">
+            <span class="material-symbols-outlined" style="font-size: 13px;">check_circle</span> Zero Balance &bull; Good Standing
+          </span>
+        {% else %}
+          <span class="badge badge-warn" style="font-size: 11px;">
+            <span class="material-symbols-outlined" style="font-size: 13px;">pending</span> Balance Outstanding
+          </span>
+        {% endif %}
+      </div>
+
+      <div style="margin: 16px 0 6px;">
+        <span style="font-size: 42px; line-height: 1; font-weight: 700; font-family: inherit; font-variant-numeric: tabular-nums;">
+          ${{ statement.current_balance|floatformat:2 }}
+        </span>
+        <span style="font-size: 16px; color: #a3a3a3; margin-left: 6px;">USD</span>
+      </div>
+
+      <p style="font-size: 12px; color: #a3a3a3; margin: 0;">
+        {% if statement.current_balance == 0 %}
+          All institutional tuition and semester fee assessments have been settled and cleared.
+        {% else %}
+          Unpaid fees must be settled prior to examination credential issuance and term registration.
+        {% endif %}
+      </p>
+    </div>
+
+    <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; color: #d4d4d4; display: flex; justify-content: space-between; align-items: center;">
+      <span>Institutional Gateway Direct Settlement Active</span>
+      <span style="color: #fff; font-weight: 600;">ACH &bull; Wire &bull; Card</span>
+    </div>
+  </div>
+</div>
+
+<!-- Main 2-Column Workstation Layout -->
+<div class="grid g-main" style="align-items: start;">
+  <!-- LEFT: Itemized Invoices & Payments History -->
+  <div style="display: flex; flex-direction: column; gap: 24px;">
+    <!-- Invoices Card -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3>Billing Invoices &amp; Charges</h3>
+          <p>Official statements and charges issued to this account.</p>
+        </div>
+        <span class="badge badge-info">{{ statement.invoices|length }} Invoices</span>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Invoice #</th>
+              <th>Description / Term</th>
+              <th class="right">Total</th>
+              <th class="right">Paid</th>
+              <th class="right">Balance</th>
+              <th class="center">Status</th>
+              <th class="right">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for inv in statement.invoices %}
+              <tr>
+                <td style="font-weight: 600; font-family: monospace;">
+                  <a href="{% url 'finance:invoice_detail' inv.pk %}" style="color: inherit;">
+                    {{ inv.invoice_number }}
+                  </a>
+                </td>
+                <td>
+                  <div>{{ inv.title }}</div>
+                  <div class="muted font-mono" style="font-size: 11px;">Due: {{ inv.due_date|date:"M d, Y" }}</div>
+                </td>
+                <td class="right num font-semibold">${{ inv.total_amount|floatformat:2 }}</td>
+                <td class="right num" style="color: var(--success);">${{ inv.paid_amount|floatformat:2 }}</td>
+                <td class="right num" style="font-weight: 700; color: {% if inv.balance_due > 0 %}var(--accent){% else %}var(--text-2){% endif %};">
+                  ${{ inv.balance_due|floatformat:2 }}
+                </td>
+                <td class="center">
+                  <span class="badge {{ inv.status|badge_class }}">{{ inv.get_status_display }}</span>
+                </td>
+                <td class="right">
+                  <a class="btn btn-outline sm" href="{% url 'finance:invoice_detail' inv.pk %}">View</a>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="7">
+                  <div class="empty">
+                    <span class="material-symbols-outlined">receipt_long</span>
+                    No invoices recorded for this student account.
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Payments Card -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3>Payment Receipts &amp; Credits</h3>
+          <p>Chronological register of settled transactions and cashier receipts.</p>
+        </div>
+        <span class="badge badge-success">{{ statement.payments|length }} Cleared</span>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Receipt #</th>
+              <th>Date</th>
+              <th>Method</th>
+              <th>Reference</th>
+              <th class="right">Amount</th>
+              <th class="center">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for pay in statement.payments %}
+              <tr>
+                <td class="font-mono font-semibold">{{ pay.receipt_number }}</td>
+                <td class="muted font-mono" style="font-size: 12px;">{{ pay.received_at|date:"M d, Y H:i" }}</td>
+                <td>{{ pay.get_payment_method_display }}</td>
+                <td class="muted font-mono" style="font-size: 11px;">{{ pay.transaction_reference|default:"—" }}</td>
+                <td class="right num font-semibold" style="color: var(--success); font-size: 15px;">
+                  +${{ pay.amount|floatformat:2 }}
+                </td>
+                <td class="center">
+                  <span class="badge badge-success">{{ pay.get_status_display }}</span>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="6">
+                  <div class="empty">
+                    <span class="material-symbols-outlined">payments</span>
+                    No payments currently on file for this student.
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Administrative Workstation Tools -->
+  <div class="workstation-tools" style="display: flex; flex-direction: column; gap: 24px;">
+    {% if can_manage %}
+      <!-- Record Payment Form -->
+      <div class="card card-pad">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <h3>Record Payment / Credit</h3>
+          <span class="material-symbols-outlined text-outline">add_card</span>
+        </div>
+        <form method="post" action="{% url 'finance:record_payment' student.pk %}">
+          {% csrf_token %}
+          <div class="field">
+            <label>Payment Amount ($ USD)</label>
+            {{ payment_form.amount }}
+            {% if payment_form.amount.errors %}<div class="err">{{ payment_form.amount.errors }}</div>{% endif %}
+          </div>
+          <div class="field">
+            <label>Payment Method</label>
+            {{ payment_form.payment_method }}
+          </div>
+          <div class="field">
+            <label>Transaction Reference / Bank Slip #</label>
+            {{ payment_form.transaction_reference }}
+          </div>
+          <div class="field">
+            <label>Apply to Specific Invoice (Optional)</label>
+            {{ payment_form.invoice }}
+          </div>
+          <div class="field">
+            <label>Administrative Notes</label>
+            {{ payment_form.notes }}
+          </div>
+          <div class="actions" style="margin-top: 16px;">
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <span class="material-symbols-outlined">payments</span> Post Cleared Payment
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Bursar Financial Hold Management -->
+      <div class="card card-pad" style="border: 1px solid {% if statement.has_financial_hold %}var(--error){% else %}var(--border){% endif %};">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h3 style="color: {% if statement.has_financial_hold %}var(--error){% else %}inherit{% endif %};">
+            Bursar Financial Hold
+          </h3>
+          <span class="material-symbols-outlined" style="color: {% if statement.has_financial_hold %}var(--error){% else %}var(--text-3){% endif %};">
+            front_hand
+          </span>
+        </div>
+
+        {% if statement.has_financial_hold %}
+          <div style="background: #fff5f5; border: 1px solid #fecaca; border-radius: 8px; padding: 12px; font-size: 12px; color: var(--error); margin-bottom: 16px;">
+            <b>Hold Active:</b> This student is currently restricted from course registration and official credential issuance due to unsettled financial balances.
+            {% for h in statement.active_holds %}
+              <div style="margin-top: 6px; color: #7f1d1d;">&bull; {{ h.reason }}</div>
+            {% endfor %}
+          </div>
+          <form method="post" action="{% url 'finance:toggle_hold' student.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="resolve">
+            <button type="submit" class="btn btn-outline" style="width: 100%;" onclick="return confirm('Release financial hold for {{ student.full_name }}?');">
+              <span class="material-symbols-outlined">lock_open</span> Lift Financial Hold
+            </button>
+          </form>
+        {% else %}
+          <p class="muted" style="font-size: 12px; margin-bottom: 14px;">
+            No active financial holds. Place a hold to restrict course registration and document issuance if account is delinquent.
+          </p>
+          <form method="post" action="{% url 'finance:toggle_hold' student.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="place">
+            <div class="field">
+              <label>Hold Reason</label>
+              {{ hold_form.reason }}
+            </div>
+            <div class="field">
+              <label>Delinquent Balance ($)</label>
+              {{ hold_form.amount_owed }}
+            </div>
+            <button type="submit" class="btn btn-danger" style="width: 100%;" onclick="return confirm('Place a Bursar financial hold on this student account?');">
+              <span class="material-symbols-outlined">lock</span> Enforce Financial Hold
+            </button>
+          </form>
+        {% endif %}
+      </div>
+    {% else %}
+      <!-- Student self-service assistance card -->
+      <div class="card card-pad" style="background: var(--inset);">
+        <h3 style="font-size: 14px; margin-bottom: 8px;">Payment Assistance</h3>
+        <p class="muted" style="font-size: 12px; margin-bottom: 12px;">
+          For payment plans, wire transfer instructions, or scholarship fee sponsorships, please contact the University Bursar Office:
+        </p>
+        <div style="font-size: 12px; display: flex; flex-direction: column; gap: 6px;">
+          <div><b>Email:</b> bursar@universityos.edu</div>
+          <div><b>Phone:</b> +252 61 555 0199</div>
+          <div><b>Office:</b> Administration Building, Room 104</div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

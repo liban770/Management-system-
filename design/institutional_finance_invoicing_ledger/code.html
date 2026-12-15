@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#000000","outline":"#747878","on-secondary-fixed-variant":"#93000d","surface":"#fcf9f8","surface-container":"#f0eded","on-surface":"#1c1b1b","surface-container-low":"#f6f3f2","error":"#ba1a1a","on-primary-container":"#858383","on-background":"#1c1b1b","on-error-container":"#93000a","inverse-primary":"#c8c6c5","inverse-on-surface":"#f3f0ef","secondary-container":"#db322f","surface-bright":"#fcf9f8","surface-variant":"#e5e2e1","on-primary-fixed-variant":"#474646","secondary-fixed-dim":"#ffb4ac","tertiary-fixed-dim":"#b4c5ff","inverse-surface":"#313030","tertiary-fixed":"#dbe1ff","surface-container-highest":"#e5e2e1","secondary":"#b7131a","on-surface-variant":"#444748","surface-container-lowest":"#ffffff","error-container":"#ffdad6","on-primary-fixed":"#1c1b1b","surface-dim":"#dcd9d9","primary-container":"#1c1b1b","on-tertiary":"#ffffff","on-tertiary-fixed-variant":"#003ea8","background":"#fcf9f8","on-error":"#ffffff","tertiary":"#000000","on-secondary-container":"#fffbff","on-secondary":"#ffffff","on-tertiary-container":"#497cff","secondary-fixed":"#ffdad6","on-secondary-fixed":"#410002","on-primary":"#ffffff","surface-container-high":"#eae7e7","outline-variant":"#c4c7c7","on-tertiary-fixed":"#00174b","surface-tint":"#5f5e5e","primary-fixed":"#e5e2e1","primary-fixed-dim":"#c8c6c5","tertiary-container":"#00174b"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-3xl":"3rem","space-lg":"1rem","space-xl":"1.5rem","margin-desktop":"2rem","space-2xl":"2rem","space-md":"0.75rem","space-2xs":"0.125rem","margin":"1rem","gutter":"1rem","space-xs":"0.25rem","gutter-desktop":"1.5rem","space-sm":"0.5rem"},fontFamily:{"label-sm":["Inter"],"label-md":["Inter"],"body-lg":["Inter"],"numeric-table":["Inter"],"title-lg":["Inter"],"body-sm":["Inter"],"headline-lg":["Inter"],"numeric-metric":["Inter"],"body-md":["Inter"],"headline-md":["Inter"],"title-md":["Inter"],"display-lg":["Inter"]},fontSize:{"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"numeric-table":["13px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"500"}],"title-lg":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"numeric-metric":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"title-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-secondary selection:text-on-secondary"><aside class="fixed left-0 top-0 h-screen w-[250px] bg-primary z-50 flex flex-col border-r border-on-surface-variant/20 shadow-2xl overflow-y-auto"><div class="p-space-lg flex items-center gap-space-md border-b border-on-surface-variant/20"><img alt="UniversityOS Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XSbM-NaVJj1yjxHBuY8ES3TI_lCuP4aqgntrBfHPFbRdEz2q0quM8QtyyN4Qwa_mWNw2oUZvqhyVy4E2S98zo9w_cTQFncTwfC7FOkISqVP9-1a0Bzl5ZtqyB6epuOHhzd7yg0mZl0g3MhFvi3MfSd7T7mVPDYX8zVwPMvV2UFFraHL1z2Ebqo8_yXr4sNnih018y9mUERNWjxAUTcImyWPEmxN5CCEoDWzMZQKMmfGWwpjbvdWKv7nDTH"/><div class="flex flex-col min-w-0"><span class="font-title-lg text-title-lg text-on-primary tracking-tight font-bold truncate">UniversityOS</span><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider truncate">Enterprise Academic</span></div></div><div class="flex-1 py-space-md px-space-sm space-y-space-lg"><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Overview</span></div><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="university-administrator-overview" href="#"><span class="font-body-md text-body-md truncate">Dashboard</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Academic Management</span></div><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="admissions-pipeline-review-board" href="#"><span class="font-body-md text-body-md truncate">Admissions</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="applicant-dossier-decision-review" href="#"><span class="font-body-md text-body-md truncate">Applicant Review</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="students" href="#"><span class="font-body-md text-body-md truncate">Students</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="faculties-and-departments" href="#"><span class="font-body-md text-body-md truncate">Faculties &amp; Depts</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="academic-programs" href="#"><span class="font-body-md text-body-md truncate">Academic Programs</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="courses-and-curriculum" href="#"><span class="font-body-md text-body-md truncate">Courses &amp; Curriculum</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="course-registration" href="#"><span class="font-body-md text-body-md truncate">Course Registration</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="timetable" href="#"><span class="font-body-md text-body-md truncate">Timetable</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="attendance" href="#"><span class="font-body-md text-body-md truncate">Attendance</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="examinations-grade-entry-sheet" href="#"><span class="font-body-md text-body-md truncate">Examinations &amp; Results</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Administration</span></div><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="faculty-and-staff" href="#"><span class="font-body-md text-body-md truncate">Faculty &amp; Staff</span></a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg transition-all group bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]" data-path="finance" href="#"><span class="font-body-md text-body-md truncate">Finance</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="student-affairs" href="#"><span class="font-body-md text-body-md truncate">Student Affairs</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="clubs-and-events" href="#"><span class="font-body-md text-body-md truncate">Clubs &amp; Events</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="announcements" href="#"><span class="font-body-md text-body-md truncate">Announcements</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="documents" href="#"><span class="font-body-md text-body-md truncate">Documents</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Analytics</span></div><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="reports" href="#"><span class="font-body-md text-body-md truncate">Reports</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="analytics" href="#"><span class="font-body-md text-body-md truncate">Analytics</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">System</span></div><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="user-management" href="#"><span class="font-body-md text-body-md truncate">User Management</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="roles-and-permissions" href="#"><span class="font-body-md text-body-md truncate">Roles &amp; Permissions</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="audit-logs" href="#"><span class="font-body-md text-body-md truncate">Audit Logs</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="settings" href="#"><span class="font-body-md text-body-md truncate">Settings</span></a></nav></div><div class="p-space-md border-t border-on-surface-variant/20 flex items-center justify-between text-on-primary-container font-label-sm text-label-sm"><span>Build v4.18.2</span><span class="flex items-center gap-1.5 text-secondary"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>Core Active</span></div></aside><div class="pl-[250px] min-h-screen flex flex-col bg-surface"><header class="fixed top-0 left-[250px] right-0 h-[68px] bg-surface-container-lowest border-b border-surface-variant z-40 px-gutter-desktop flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><span class="hover:text-on-surface cursor-pointer">UniversityOS</span><span class="text-outline-variant">/</span><span class="hover:text-on-surface cursor-pointer">Administration</span><span class="text-outline-variant">/</span><span class="font-title-md text-title-md text-on-surface">Finance</span></div><span class="inline-flex items-center px-space-sm py-space-2xs rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/40"><span class="w-1.5 h-1.5 rounded-full bg-secondary mr-1.5"></span>Fall 2024 - Week 9</span></div><div class="w-80 relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-outline text-[18px] pointer-events-none">search</span><input class="w-full h-[38px] pl-9 pr-12 bg-surface-container-low border border-surface-variant rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:bg-surface-container-lowest transition-all" placeholder="Search records, students, faculties..." type="text"/><kbd class="absolute right-2.5 px-1.5 py-0.5 rounded bg-surface-variant font-label-sm text-label-sm text-on-surface-variant border border-outline-variant/60">⌘K</kbd></div><div class="flex items-center gap-space-md"><button class="h-[38px] px-space-md bg-secondary text-on-secondary hover:bg-secondary-container active:bg-on-secondary-fixed font-title-md text-title-md rounded-lg flex items-center gap-space-xs transition-colors shadow-sm"><span class="material-symbols-outlined text-[18px]">add</span><span>Quick Action</span></button><div class="flex items-center gap-space-xs"><div class="flex items-center gap-1.5 px-space-sm py-1 rounded-md bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm" title="All institutional clusters operational"><span class="w-2 h-2 rounded-full bg-secondary"></span><span>Online</span></div><button class="relative w-9 h-9 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-secondary text-on-secondary font-label-sm text-[10px] flex items-center justify-center font-bold leading-none ring-2 ring-surface-container-lowest">3</span></button><button class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">help_outline</span></button></div><div class="h-6 w-px bg-surface-variant"></div><div class="flex items-center gap-space-sm pl-space-xs cursor-pointer group"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-surface-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvvzAL68CZ4dUZM0k1I7I6BXGhagOQnGHbRDxIN7o1LY01pdlG_qkLI3lJQyVGplAs2Ftftmo6j1Q7N_bfpej_n8HfMOSx5hT5Aq0cDRu0GDOfR97ap6G55-o-TUBKn8Bndl-4rksGSgs4Gd02iMiRiDnoJ_lfi9CEFhwJHMIX2X7b_QysLNYrwTxIopbuE0S3fZ2hrWEpLeItteJbKjAy1_lRAWvc7fzOBAiobZBwEjhye3-5j-t92Q"/><div class="flex flex-col text-left"><span class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors leading-none">Dr. Eleanor Vance</span><span class="font-label-sm text-label-sm text-on-surface-variant mt-1 leading-none">University Administrator</span></div><span class="material-symbols-outlined text-outline group-hover:text-on-surface transition-colors text-[18px]">expand_more</span></div></div></header><main class="relative pt-[68px] flex-1 bg-surface w-full"><div class="flex flex-col w-full space-y-space-xl p-margin-desktop">
+<!-- Header / Breadcrumbs & Page Action Strip -->
+<div class="flex flex-col xl:flex-row xl:items-end justify-between gap-space-lg">
+<div class="flex flex-col max-w-3xl">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-space-xs">
+<span>Administration</span>
+<span class="text-outline-variant">/</span>
+<span>Finance</span>
+<span class="text-outline-variant">/</span>
+<span class="text-secondary font-semibold">Ledger &amp; AR Operations</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight font-bold">
+        Institutional Finance &amp; Invoicing Ledger <span class="font-normal text-on-surface-variant">— Fall 2024 Cycle</span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-2xs">
+        Manage institutional tuition revenues, fee schedules, student accounts receivable, payment gateways, and bursar reconciliations.
+      </p>
+</div>
+<!-- Actions Toolbar -->
+<div class="flex items-center flex-wrap gap-space-sm">
+<button class="h-[38px] px-space-md bg-surface-container-lowest hover:bg-surface-container text-on-surface font-title-md text-title-md rounded-lg flex items-center gap-space-xs shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+<span>Export Ledger (CSV/PDF)</span>
+</button>
+<button class="h-[38px] px-space-md bg-surface-container-lowest hover:bg-surface-container text-on-surface font-title-md text-title-md rounded-lg flex items-center gap-space-xs shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Configure Milestones</span>
+</button>
+<button class="h-[38px] px-space-md bg-secondary hover:bg-secondary-container active:bg-on-secondary-fixed text-on-secondary font-title-md text-title-md rounded-lg flex items-center gap-space-xs shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Create Direct Invoice / Batch Bill</span>
+</button>
+</div>
+</div>
+<!-- KPI Metric Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- Card 1: Total Invoiced -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Total Invoiced</span>
+<span class="material-symbols-outlined text-outline text-[18px]">receipt_long</span>
+</div>
+<div class="my-space-sm">
+<div class="font-numeric-metric text-numeric-metric text-on-surface font-bold tracking-tight">$48,250,400</div>
+<div class="flex items-center gap-space-2xs font-label-md text-label-md text-on-surface-variant mt-space-2xs">
+<span class="text-secondary font-semibold">+6.4% YoY</span>
+<span>vs Budget ($46.8M)</span>
+</div>
+</div>
+<div class="pt-space-xs flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>18,420 Enrolled Accounts</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Fall '24</span>
+</div>
+</div>
+<!-- Card 2: Payments Received -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Payments Received</span>
+<span class="px-space-xs py-space-2xs bg-surface-container-high text-on-surface-variant rounded font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 88.7% Realized
+        </span>
+</div>
+<div class="my-space-sm">
+<div class="font-numeric-metric text-numeric-metric text-on-surface font-bold tracking-tight">$42,810,150</div>
+<div class="flex items-center gap-space-2xs font-label-md text-label-md text-on-surface-variant mt-space-2xs">
+<span>Cleared via ACH, Wire &amp; Stripe</span>
+</div>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full" style="width: 88.7%"></div>
+</div>
+</div>
+<!-- Card 3: Outstanding AR -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Outstanding AR Balances</span>
+<span class="material-symbols-outlined text-outline text-[18px]">pending_actions</span>
+</div>
+<div class="my-space-sm">
+<div class="font-numeric-metric text-numeric-metric text-on-surface font-bold tracking-tight">$5,440,250</div>
+<div class="font-label-md text-label-md text-on-surface-variant mt-space-2xs">
+          1,348 Unsettled Accounts
+        </div>
+</div>
+<div class="pt-space-xs flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>Installments Active: <strong class="text-on-surface">$3.98M</strong></span>
+</div>
+</div>
+<!-- Card 4: Overdue & Holds -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Overdue &amp; Holds</span>
+<span class="px-space-xs py-space-2xs bg-secondary-fixed text-on-secondary-fixed rounded font-label-sm text-label-sm font-semibold">Bursar Lock</span>
+</div>
+<div class="my-space-sm">
+<div class="font-numeric-metric text-numeric-metric text-secondary font-bold tracking-tight">$845,600</div>
+<div class="font-label-md text-label-md text-secondary mt-space-2xs font-medium">
+          162 Accounts on Bursar Hold
+        </div>
+</div>
+<div class="pt-space-xs text-on-surface-variant font-body-sm text-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">block</span>
+<span>Restricts Spring Enrollment</span>
+</div>
+</div>
+<!-- Card 5: Pending Reconciliation -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Pending Recon</span>
+<button class="text-secondary hover:text-secondary-container font-label-sm text-label-sm font-semibold flex items-center gap-0.5">
+          Review →
+        </button>
+</div>
+<div class="my-space-sm">
+<div class="font-numeric-metric text-numeric-metric text-on-surface font-bold tracking-tight">$214,800</div>
+<div class="font-label-md text-label-md text-on-surface-variant mt-space-2xs">
+          38 Unmatched Wires &amp; Checks
+        </div>
+</div>
+<div class="pt-space-xs flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-outline">Chase Direct Sync</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Queue Active</span>
+</div>
+</div>
+</div>
+<!-- Middle Section: Two-Column Trajectory & Directives -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left Column (7 cols): Trajectory & Payment Gateway Performance -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-lg">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface font-bold">Term Collection Trajectory &amp; Fee Allocations</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Realized vs. outstanding balances categorized by institutional fee charters</p>
+</div>
+<span class="px-space-sm py-1 rounded-md bg-surface-container font-label-sm text-label-sm text-on-surface">Target Realization: 95.0%</span>
+</div>
+<!-- Allocation Categories Breakdown -->
+<div class="space-y-space-md">
+<!-- Item 1 -->
+<div>
+<div class="flex justify-between items-baseline text-body-sm font-body-sm mb-1">
+<span class="font-title-md text-title-md text-on-surface">Tuition &amp; Academic Instruction</span>
+<span class="font-numeric-table text-numeric-table text-on-surface font-semibold">$34,944,000 / $38,400,000 <span class="text-on-surface-variant font-normal">(91%)</span></span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-2 rounded-full" style="width: 91%"></div>
+</div>
+</div>
+<!-- Item 2 -->
+<div>
+<div class="flex justify-between items-baseline text-body-sm font-body-sm mb-1">
+<span class="font-title-md text-title-md text-on-surface">Campus Housing &amp; Resident Dining</span>
+<span class="font-numeric-table text-numeric-table text-on-surface font-semibold">$5,712,000 / $6,800,000 <span class="text-on-surface-variant font-normal">(84%)</span></span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-2 rounded-full" style="width: 84%"></div>
+</div>
+</div>
+<!-- Item 3 -->
+<div>
+<div class="flex justify-between items-baseline text-body-sm font-body-sm mb-1">
+<span class="font-title-md text-title-md text-on-surface">Laboratory, Clinical &amp; Tech Subscriptions</span>
+<span class="font-numeric-table text-numeric-table text-on-surface font-semibold">$1,932,000 / $2,100,000 <span class="text-on-surface-variant font-normal">(92%)</span></span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-secondary h-2 rounded-full" style="width: 92%"></div>
+</div>
+</div>
+<!-- Item 4 -->
+<div>
+<div class="flex justify-between items-baseline text-body-sm font-body-sm mb-1">
+<span class="font-title-md text-title-md text-on-surface">Student Life, Health &amp; Recreation Charters</span>
+<span class="font-numeric-table text-numeric-table text-on-surface font-semibold">$912,000 / $950,000 <span class="text-on-surface-variant font-normal">(96%)</span></span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-2 rounded-full" style="width: 96%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Payment Method Share Bar -->
+<div class="mt-space-xl pt-space-md">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block mb-space-sm">Inflow Settlement Channels</span>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm">
+<div class="bg-surface-container-low p-space-sm rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">ACH Direct Debit</span>
+<span class="font-title-lg text-title-lg font-bold text-on-surface">58.4%</span>
+<span class="font-body-sm text-body-sm text-outline block mt-0.5">$25.0M cleared</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Credit Card / Gateway</span>
+<span class="font-title-lg text-title-lg font-bold text-on-surface">26.2%</span>
+<span class="font-body-sm text-body-sm text-outline block mt-0.5">$11.2M Stripe</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Sponsor / Aid Grant</span>
+<span class="font-title-lg text-title-lg font-bold text-on-surface">10.8%</span>
+<span class="font-body-sm text-body-sm text-outline block mt-0.5">$4.62M Title IV</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Flywire / Int'l Wire</span>
+<span class="font-title-lg text-title-lg font-bold text-on-surface">4.6%</span>
+<span class="font-body-sm text-body-sm text-outline block mt-0.5">$1.97M Global</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (5 cols): Directives & Quick Controls -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<!-- Bursar Directive Notice -->
+<div class="bg-primary text-on-primary p-space-xl rounded-xl shadow-md relative overflow-hidden flex flex-col justify-between">
+<div class="relative z-10">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px]">priority_high</span>
+<span>Enforcement Protocol Active</span>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-surface-variant/20 text-on-primary text-[11px] font-label-sm">BUR-2024-F2</span>
+</div>
+<h3 class="font-title-lg text-title-lg font-bold text-on-primary">Fall '24 Installment 2 Deadline Notice</h3>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim mt-space-xs leading-relaxed">
+            Grace window closes Nov 20, 23:59 EST. Accounts with unserviced balances exceeding $500 will automatically incur Financial Hold #BUR-02, instantly suspending Spring 2025 registration and transcript dispatches.
+          </p>
+</div>
+<div class="relative z-10 mt-space-lg pt-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-body-sm text-body-sm text-on-primary">Automated Late Fee Assessment (1.5%/mo)</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase font-bold text-secondary">Active</span>
+</div>
+</div>
+<!-- Quick Action Panels Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm flex-1">
+<button class="bg-surface-container-lowest hover:bg-surface-container p-space-md rounded-xl shadow-sm text-left flex flex-col justify-between transition-colors group">
+<span class="material-symbols-outlined text-secondary text-[22px] mb-space-sm group-hover:scale-105 transition-transform">lock_person</span>
+<div>
+<span class="font-title-md text-title-md text-on-surface block font-semibold leading-tight">Batch Apply Holds</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1 block">162 eligible accounts</span>
+</div>
+</button>
+<button class="bg-surface-container-lowest hover:bg-surface-container p-space-md rounded-xl shadow-sm text-left flex flex-col justify-between transition-colors group">
+<span class="material-symbols-outlined text-on-surface text-[22px] mb-space-sm group-hover:scale-105 transition-transform">account_balance</span>
+<div>
+<span class="font-title-md text-title-md text-on-surface block font-semibold leading-tight">Disburse Aid Tranche</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1 block">$1.42M ready for release</span>
+</div>
+</button>
+<button class="bg-surface-container-lowest hover:bg-surface-container p-space-md rounded-xl shadow-sm text-left flex flex-col justify-between transition-colors group">
+<span class="material-symbols-outlined text-on-surface text-[22px] mb-space-sm group-hover:scale-105 transition-transform">receipt</span>
+<div>
+<span class="font-title-md text-title-md text-on-surface block font-semibold leading-tight">Bank Reconcile</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1 block">Chase Direct feed</span>
+</div>
+</button>
+</div>
+</div>
+</div>
+<!-- Filter & Tab Toolbar for Invoices Ledger -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-md">
+<!-- Segmented Status Tabs -->
+<div class="flex items-center justify-between flex-wrap gap-space-sm pb-space-xs">
+<div class="flex items-center gap-space-xs overflow-x-auto">
+<button class="px-space-md py-1.5 rounded-lg bg-primary text-on-primary font-title-md text-title-md font-semibold flex items-center gap-space-xs shadow-sm">
+<span>All Invoices</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-variant/30 text-on-primary text-[11px] font-label-sm">18,420</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant font-title-md text-title-md flex items-center gap-space-xs transition-colors">
+<span class="text-secondary font-semibold">Overdue / Bursar Hold</span>
+<span class="px-1.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-label-sm font-semibold">162</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant font-title-md text-title-md flex items-center gap-space-xs transition-colors">
+<span>Financial Aid Disbursed</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-[11px] font-label-sm">4,210</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant font-title-md text-title-md flex items-center gap-space-xs transition-colors">
+<span>Pending Wire Cleared</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-[11px] font-label-sm">38</span>
+</button>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span>Cycle: <strong>Fall 2024 (Active)</strong></span>
+</div>
+</div>
+<!-- Search and Select Filters Strip -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-sm items-center">
+<!-- Search Input -->
+<div class="md:col-span-5 relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[18px] pointer-events-none">search</span>
+<input class="w-full h-[38px] pl-9 pr-4 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest transition-all" placeholder="Search student name, ID (e.g. UOS-2022-...), or invoice #..." type="text"/>
+</div>
+<!-- Faculty Filter -->
+<div class="md:col-span-2">
+<select class="w-full h-[38px] px-3 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none">
+<option>All Faculties (8)</option>
+<option>Engineering &amp; Applied Sciences</option>
+<option>Natural &amp; Computational Sciences</option>
+<option>Business &amp; Finance School</option>
+<option>Humanities &amp; Social Sc.</option>
+</select>
+</div>
+<!-- Payment Status Filter -->
+<div class="md:col-span-2">
+<select class="w-full h-[38px] px-3 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none">
+<option>Status: All Records</option>
+<option>Fully Settled</option>
+<option>Installment Pending</option>
+<option>Bursar Overdue Hold</option>
+<option>Aid Waiver Applied</option>
+</select>
+</div>
+<!-- Range & Clear -->
+<div class="md:col-span-3 flex items-center gap-space-sm justify-end">
+<button class="h-[38px] px-space-md bg-surface-container-low hover:bg-surface-container text-on-surface font-title-md text-title-md rounded-lg flex items-center gap-space-xs transition-colors">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+<span>More Filters</span>
+</button>
+<button class="h-[38px] w-[38px] flex items-center justify-center bg-surface-container-low hover:bg-surface-container text-on-surface rounded-lg transition-colors" title="Reset Filters">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+</button>
+</div>
+</div>
+</div>
+<!-- High-Density Institutional Invoicing & Transactions Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high h-[40px] text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="pl-space-lg pr-space-xs w-10">
+<input class="rounded accent-secondary w-4 h-4" type="checkbox"/>
+</th>
+<th class="px-space-md">Invoice ID &amp; Term</th>
+<th class="px-space-md">Student / ID</th>
+<th class="px-space-md">Program &amp; Faculty</th>
+<th class="px-space-md">Invoiced Line Items Breakdown</th>
+<th class="px-space-md text-right">Invoiced</th>
+<th class="px-space-md text-right">Settled</th>
+<th class="px-space-md text-right">Balance Due</th>
+<th class="px-space-md text-center">Status</th>
+<th class="pr-space-lg pl-space-md text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-md text-body-md text-on-surface">
+<!-- Row 1: Julian Chen -->
+<tr class="h-[52px] hover:bg-surface-container-low transition-colors">
+<td class="pl-space-lg pr-space-xs">
+<input class="rounded accent-secondary w-4 h-4" type="checkbox"/>
+</td>
+<td class="px-space-md">
+<div class="font-numeric-table text-numeric-table font-bold text-on-surface">INV-2024-8841</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Fall 2024 • Regular</div>
+</td>
+<td class="px-space-md">
+<div class="font-title-md text-title-md font-semibold text-on-surface">Julian Chen</div>
+<div class="font-label-sm text-label-sm text-outline">UOS-2022-8492</div>
+</td>
+<td class="px-space-md">
+<div class="font-body-sm text-body-sm text-on-surface">B.Sc. Computer Science (Yr 3)</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Computing &amp; Math</div>
+</td>
+<td class="px-space-md">
+<span class="inline-block text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant mr-1">Tuition: $11.2k</span>
+<span class="inline-block text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant mr-1">Lab Tech: $450</span>
+<span class="inline-block text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant">Activity: $800</span>
+</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table font-medium text-on-surface">$12,450.00</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table text-on-surface">$12,450.00</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table font-semibold text-on-surface">$0.00</td>
+<td class="px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-label-sm font-semibold bg-surface-container text-on-surface">
+                Fully Settled
+              </span>
+</td>
+<td class="pr-space-lg pl-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="h-7 px-2 rounded hover:bg-surface-container font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface" title="Receipt REC-9821">Receipt</button>
+<button class="h-7 w-7 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Sophia Martinez -->
+<tr class="h-[52px] hover:bg-surface-container-low transition-colors">
+<td class="pl-space-lg pr-space-xs">
+<input class="rounded accent-secondary w-4 h-4" type="checkbox"/>
+</td>
+<td class="px-space-md">
+<div class="font-numeric-table text-numeric-table font-bold text-on-surface">INV-2024-8842</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Fall 2024 • Housing Incl.</div>
+</td>
+<td class="px-space-md">
+<div class="font-title-md text-title-md font-semibold text-on-surface">Sophia Martinez</div>
+<div class="font-label-sm text-label-sm text-outline">UOS-2022-9011</div>
+</td>
+<td class="px-space-md">
+<div class="font-body-sm text-body-sm text-on-surface">B.Eng. Software Eng (Yr 3)</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Engineering</div>
+</td>
+<td class="px-space-md">
+<span class="inline-block text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant mr-1">Tuition: $11.2k</span>
+<span class="inline-block text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant mr-1">Health: $600</span>
+<span class="inline-block text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant">Housing: $4.2k</span>
+</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table font-medium text-on-surface">$16,000.00</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table text-on-surface">$16,000.00</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table font-semibold text-on-surface">$0.00</td>
+<td class="px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-label-sm font-semibold bg-surface-container text-on-surface">
+                Fully Settled
+              </span>
+</td>
+<td class="pr-space-lg pl-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="h-7 px-2 rounded hover:bg-surface-container font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface">Receipt</button>
+<button class="h-7 w-7 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Liam O'Connor (Bursar Hold) -->
+<tr class="h-[52px] bg-secondary-fixed/20 hover:bg-secondary-fixed/30 transition-colors">
+<td class="pl-space-lg pr-space-xs">
+<input class="rounded accent-secondary w-4 h-4" type="checkbox"/>
+</td>
+<td class="px-space-md">
+<div class="font-numeric-table text-numeric-table font-bold text-secondary">INV-2024-8843</div>
+<div class="font-label-sm text-label-sm text-secondary font-semibold">Fall 2024 • Senior Year</div>
+</td>
+<td class="px-space-md">
+<div class="font-title-md text-title-md font-semibold text-on-surface">Liam O'Connor</div>
+<div class="font-label-sm text-label-sm text-outline">UOS-2021-4309</div>
+</td>
+<td class="px-space-md">
+<div class="font-body-sm text-body-sm text-on-surface">B.Sc. Computer Science (Yr 4)</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Computing &amp; Math</div>
+</td>
+<td class="px-space-md">
+<span class="inline-block text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant mr-1">Tuition: $11.2k</span>
+<span class="inline-block text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant">Grad Fee: $350</span>
+</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table font-medium text-on-surface">$11,550.00</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table text-on-surface">$6,000.00</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table font-bold text-secondary">$5,550.00</td>
+<td class="px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-label-sm font-semibold bg-secondary-fixed text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[13px]">lock</span>
+                Overdue • Hold
+              </span>
+</td>
+<td class="pr-space-lg pl-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="h-7 px-2.5 rounded bg-secondary text-on-secondary font-label-sm text-label-sm hover:bg-secondary-container transition-colors">Notice</button>
+<button class="h-7 w-7 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Elena Rostova (Installment Active) -->
+<tr class="h-[52px] hover:bg-surface-container-low transition-colors">
+<td class="pl-space-lg pr-space-xs">
+<input class="rounded accent-secondary w-4 h-4" type="checkbox"/>
+</td>
+<td class="px-space-md">
+<div class="font-numeric-table text-numeric-table font-bold text-on-surface">INV-2024-8844</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Fall 2024 • Int'l Tier</div>
+</td>
+<td class="px-space-md">
+<div class="font-title-md text-title-md font-semibold text-on-surface">Elena Rostova</div>
+<div class="font-label-sm text-label-sm text-outline">UOS-2023-5541</div>
+</td>
+<td class="px-space-md">
+<div class="font-body-sm text-body-sm text-on-surface">B.Sc. Cyber Security (Yr 2)</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Computing &amp; Math</div>
+</td>
+<td class="px-space-md">
+<span class="inline-block text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant mr-1">Int'l Tuition: $18.4k</span>
+<span class="inline-block text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant">Insurance: $1.2k</span>
+</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table font-medium text-on-surface">$19,600.00</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table text-on-surface">$10,000.00</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table font-bold text-on-surface">$9,600.00</td>
+<td class="px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-label-sm font-semibold bg-surface-container-high text-on-surface">
+                Inst. 2 Due Nov 20
+              </span>
+</td>
+<td class="pr-space-lg pl-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="h-7 px-2 rounded hover:bg-surface-container font-label-sm text-label-sm text-on-surface">View Plan</button>
+<button class="h-7 w-7 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Amara Okafor -->
+<tr class="h-[52px] hover:bg-surface-container-low transition-colors">
+<td class="pl-space-lg pr-space-xs">
+<input class="rounded accent-secondary w-4 h-4" type="checkbox"/>
+</td>
+<td class="px-space-md">
+<div class="font-numeric-table text-numeric-table font-bold text-on-surface">INV-2024-8845</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Fall 2024 • Int'l Tier</div>
+</td>
+<td class="px-space-md">
+<div class="font-title-md text-title-md font-semibold text-on-surface">Amara Okafor</div>
+<div class="font-label-sm text-label-sm text-outline">UOS-2023-1120</div>
+</td>
+<td class="px-space-md">
+<div class="font-body-sm text-body-sm text-on-surface">B.Sc. Data Science (Yr 2)</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Informatics</div>
+</td>
+<td class="px-space-md">
+<span class="inline-block text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant mr-1">Int'l Tuition: $18.4k</span>
+<span class="inline-block text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant">Lab: $450</span>
+</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table font-medium text-on-surface">$18,850.00</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table text-on-surface">$18,850.00</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table font-semibold text-on-surface">$0.00</td>
+<td class="px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-label-sm font-semibold bg-surface-container text-on-surface">
+                Fully Settled
+              </span>
+</td>
+<td class="pr-space-lg pl-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="h-7 px-2 rounded hover:bg-surface-container font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface">Receipt</button>
+<button class="h-7 w-7 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Daniel Zhao (Aid Pending) -->
+<tr class="h-[52px] hover:bg-surface-container-low transition-colors">
+<td class="pl-space-lg pr-space-xs">
+<input class="rounded accent-secondary w-4 h-4" type="checkbox"/>
+</td>
+<td class="px-space-md">
+<div class="font-numeric-table text-numeric-table font-bold text-on-surface">INV-2024-8846</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Fall 2024 • Merit Scholar</div>
+</td>
+<td class="px-space-md">
+<div class="font-title-md text-title-md font-semibold text-on-surface">Daniel Zhao</div>
+<div class="font-label-sm text-label-sm text-outline">UOS-2022-3190</div>
+</td>
+<td class="px-space-md">
+<div class="font-body-sm text-body-sm text-on-surface">B.Sc. CompSci (Yr 3)</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Computing &amp; Math</div>
+</td>
+<td class="px-space-md">
+<span class="inline-block text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant mr-1">Tuition: $11.2k</span>
+<span class="inline-block text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant">Activity: $800</span>
+</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table font-medium text-on-surface">$12,000.00</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table text-on-surface">$0.00</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table font-semibold text-on-surface">$12,000.00</td>
+<td class="px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-label-sm font-semibold bg-tertiary-fixed text-on-tertiary-fixed">
+                Aid Waiver ($12k Merit)
+              </span>
+</td>
+<td class="pr-space-lg pl-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="h-7 px-2 rounded hover:bg-surface-container font-label-sm text-label-sm text-on-surface">Review Aid</button>
+<button class="h-7 w-7 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 7: Marcus Sterling -->
+<tr class="h-[52px] hover:bg-surface-container-low transition-colors">
+<td class="pl-space-lg pr-space-xs">
+<input class="rounded accent-secondary w-4 h-4" type="checkbox"/>
+</td>
+<td class="px-space-md">
+<div class="font-numeric-table text-numeric-table font-bold text-on-surface">INV-2024-8847</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Fall 2024 • Regular</div>
+</td>
+<td class="px-space-md">
+<div class="font-title-md text-title-md font-semibold text-on-surface">Marcus Sterling</div>
+<div class="font-label-sm text-label-sm text-outline">UOS-2022-6519</div>
+</td>
+<td class="px-space-md">
+<div class="font-body-sm text-body-sm text-on-surface">B.Sc. CompSci (Yr 3)</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Computing &amp; Math</div>
+</td>
+<td class="px-space-md">
+<span class="inline-block text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant mr-1">Tuition: $11.2k</span>
+<span class="inline-block text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant">Tech: $450</span>
+</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table font-medium text-on-surface">$11,650.00</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table text-on-surface">$11,650.00</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table font-semibold text-on-surface">$0.00</td>
+<td class="px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-label-sm font-semibold bg-surface-container text-on-surface">
+                Fully Settled
+              </span>
+</td>
+<td class="pr-space-lg pl-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="h-7 px-2 rounded hover:bg-surface-container font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface">Receipt</button>
+<button class="h-7 w-7 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 8: Priya Patel -->
+<tr class="h-[52px] hover:bg-surface-container-low transition-colors">
+<td class="pl-space-lg pr-space-xs">
+<input class="rounded accent-secondary w-4 h-4" type="checkbox"/>
+</td>
+<td class="px-space-md">
+<div class="font-numeric-table text-numeric-table font-bold text-on-surface">INV-2024-8848</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Fall 2024 • Housing Incl.</div>
+</td>
+<td class="px-space-md">
+<div class="font-title-md text-title-md font-semibold text-on-surface">Priya Patel</div>
+<div class="font-label-sm text-label-sm text-outline">UOS-2023-7744</div>
+</td>
+<td class="px-space-md">
+<div class="font-body-sm text-body-sm text-on-surface">B.Sc. Data Science (Yr 2)</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Informatics</div>
+</td>
+<td class="px-space-md">
+<span class="inline-block text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant mr-1">Int'l Tuition: $18.4k</span>
+<span class="inline-block text-[12px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant">Housing: $4.2k</span>
+</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table font-medium text-on-surface">$22,600.00</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table text-on-surface">$22,600.00</td>
+<td class="px-space-md text-right font-numeric-table text-numeric-table font-semibold text-on-surface">$0.00</td>
+<td class="px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-label-sm font-semibold bg-surface-container text-on-surface">
+                Fully Settled
+              </span>
+</td>
+<td class="pr-space-lg pl-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="h-7 px-2 rounded hover:bg-surface-container font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface">Receipt</button>
+<button class="h-7 w-7 rounded hover:bg-surface-container flex items-center justify-center text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="p-space-md bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-md font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-space-md">
+<span>Showing <strong>1 – 8</strong> of <strong>18,420</strong> accounts</span>
+<div class="flex items-center gap-space-xs">
+<span>Rows per page:</span>
+<select class="h-7 px-2 bg-surface-container-lowest rounded text-on-surface font-title-md text-title-md focus:outline-none">
+<option>25</option>
+<option>50</option>
+<option>100</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="h-8 px-2.5 rounded bg-surface-container-lowest text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors disabled:opacity-40" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="h-8 w-8 rounded bg-primary text-on-primary font-title-md text-title-md flex items-center justify-center font-semibold">1</button>
+<button class="h-8 w-8 rounded bg-surface-container-lowest hover:bg-surface-container text-on-surface font-title-md text-title-md flex items-center justify-center">2</button>
+<button class="h-8 w-8 rounded bg-surface-container-lowest hover:bg-surface-container text-on-surface font-title-md text-title-md flex items-center justify-center">3</button>
+<span class="px-1 text-outline">…</span>
+<button class="h-8 w-8 rounded bg-surface-container-lowest hover:bg-surface-container text-on-surface font-title-md text-title-md flex items-center justify-center">737</button>
+<button class="h-8 px-2.5 rounded bg-surface-container-lowest text-on-surface hover:text-primary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Audit Strip -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col md:flex-row items-center justify-between text-on-surface-variant font-label-sm text-label-sm gap-space-sm">
+<div class="flex items-center gap-space-sm flex-wrap">
+<div class="flex items-center gap-1.5 text-on-surface">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-semibold">Core Real-Time Banking &amp; Payment Gateway Sync</span>
+</div>
+<span class="text-outline-variant">•</span>
+<span>Gateway: J.P. Morgan Chase Treasury Direct &amp; Stripe Enterprise Platform</span>
+<span class="text-outline-variant">•</span>
+<span>Last sync completed 2 mins ago</span>
+</div>
+<div class="flex items-center gap-space-sm font-mono text-[11px] text-outline">
+<span>Cryptographic Ledger Anchor</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-semibold">#fin-88b9c2</span>
+</div>
+</div>
+</div></main></div></body></html>

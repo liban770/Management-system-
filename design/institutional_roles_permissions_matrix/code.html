@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#000000","secondary":"#b7131a","outline-variant":"#c4c7c7","tertiary-fixed":"#dbe1ff","on-primary":"#ffffff","on-surface-variant":"#444748","on-error-container":"#93000a","on-primary-container":"#858383","on-secondary-container":"#fffbff","surface-tint":"#5f5e5e","surface-container-lowest":"#ffffff","on-error":"#ffffff","on-tertiary-fixed":"#00174b","inverse-primary":"#c8c6c5","surface-variant":"#e5e2e1","error-container":"#ffdad6","primary-fixed":"#e5e2e1","surface-container":"#f0eded","on-tertiary":"#ffffff","secondary-fixed":"#ffdad6","on-surface":"#1c1b1b","on-secondary":"#ffffff","inverse-surface":"#313030","on-tertiary-container":"#497cff","on-primary-fixed":"#1c1b1b","error":"#ba1a1a","background":"#fcf9f8","on-tertiary-fixed-variant":"#003ea8","on-secondary-fixed":"#410002","primary-fixed-dim":"#c8c6c5","primary-container":"#1c1b1b","surface":"#fcf9f8","secondary-container":"#db322f","tertiary-fixed-dim":"#b4c5ff","surface-container-low":"#f6f3f2","inverse-on-surface":"#f3f0ef","tertiary-container":"#00174b","on-background":"#1c1b1b","surface-dim":"#dcd9d9","tertiary":"#000000","on-primary-fixed-variant":"#474646","outline":"#747878","secondary-fixed-dim":"#ffb4ac","surface-bright":"#fcf9f8","surface-container-high":"#eae7e7","on-secondary-fixed-variant":"#93000d","surface-container-highest":"#e5e2e1"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-2xs":"0.125rem","margin-desktop":"2rem","margin":"1rem","space-3xl":"3rem","space-2xl":"2rem","space-lg":"1rem","gutter-desktop":"1.5rem","space-md":"0.75rem","space-xs":"0.25rem","space-xl":"1.5rem","space-sm":"0.5rem","gutter":"1rem"},fontFamily:{"headline-lg":["Inter"],"label-sm":["Inter"],"body-md":["Inter"],"label-md":["Inter"],"numeric-metric":["Inter"],"numeric-table":["Inter"],"body-lg":["Inter"],"headline-md":["Inter"],"display-lg":["Inter"],"title-lg":["Inter"],"body-sm":["Inter"],"title-md":["Inter"]},fontSize:{"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"numeric-metric":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"600"}],"numeric-table":["13px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"title-lg":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],"title-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"600"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-secondary selection:text-on-secondary"><aside class="fixed left-0 top-0 h-screen w-[250px] bg-primary z-50 flex flex-col border-r border-on-surface-variant/20 shadow-2xl overflow-y-auto"><div class="p-space-lg flex items-center gap-space-md border-b border-on-surface-variant/20"><img alt="UniversityOS Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XSbM-NaVJj1yjxHBuY8ES3TI_lCuP4aqgntrBfHPFbRdEz2q0quM8QtyyN4Qwa_mWNw2oUZvqhyVy4E2S98zo9w_cTQFncTwfC7FOkISqVP9-1a0Bzl5ZtqyB6epuOHhzd7yg0mZl0g3MhFvi3MfSd7T7mVPDYX8zVwPMvV2UFFraHL1z2Ebqo8_yXr4sNnih018y9mUERNWjxAUTcImyWPEmxN5CCEoDWzMZQKMmfGWwpjbvdWKv7nDTH"/><div class="flex flex-col min-w-0"><span class="font-title-lg text-title-lg text-on-primary tracking-tight font-bold truncate">UniversityOS</span><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider truncate">Enterprise Academic</span></div></div><div class="flex-1 py-space-md px-space-sm space-y-space-lg"><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Overview</span></div><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="dashboard" href="#">Dashboard</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="university-administrator-overview" href="#">Administrator Overview</a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Academic Management</span></div><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="admissions" href="#">Admissions</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="students" href="#">Students</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="faculties-and-departments" href="#">Faculties &amp; Depts</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="academic-programs" href="#">Academic Programs</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="courses-and-curriculum" href="#">Courses &amp; Curriculum</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="course-registration" href="#">Course Registration</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="timetable" href="#">Timetable</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="attendance" href="#">Attendance</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="examinations-and-results" href="#">Examinations &amp; Results</a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Administration</span></div><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="student-affairs" href="#">Student Affairs</a><div class="pl-space-md space-y-space-2xs border-l border-on-surface-variant/20 ml-space-md my-space-xs"><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="case-management" href="#">Case Management</a><a class="flex items-center px-space-sm py-1 rounded text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-sm text-body-sm truncate" data-path="welfare-requests" href="#">Welfare Requests</a><a class="flex items-center px-space-sm py-1 rounded text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-sm text-body-sm truncate" data-path="student-service-desk" href="#">Student Service Desk</a></div><div class="pt-space-xs"><div class="px-space-md py-space-2xs flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Access &amp; Security</span></div><div class="pl-space-md space-y-space-2xs border-l border-on-surface-variant/20 ml-space-md my-space-xs"><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="roles-and-permissions" href="#">Roles &amp; Permissions</a><a class="flex items-center px-space-sm py-1 rounded text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-sm text-body-sm truncate" data-path="user-management" href="#">User Directory</a><a class="flex items-center px-space-sm py-1 rounded text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-sm text-body-sm truncate" data-path="audit-logs" href="#">Security &amp; Audit Logs</a></div></div><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="faculty-and-staff" href="#">Faculty &amp; Staff</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="finance" href="#">Finance</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="institutional-finance-and-invoicing-ledger" href="#">Invoicing Ledger</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="student-billing-and-fee-statement-workstation" href="#">Student Billing</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="clubs-and-events" href="#">Clubs &amp; Events</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="announcements" href="#">Announcements</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="documents" href="#">Documents</a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Analytics</span></div><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="reports" href="#">Reports</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="analytics" href="#">Analytics</a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">System</span></div><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all font-body-md text-body-md truncate" data-path="settings" href="#">Settings</a></nav></div><div class="p-space-md border-t border-on-surface-variant/20 flex items-center justify-between text-on-primary-container font-label-sm text-label-sm"><span>Build v4.18.2</span><span class="flex items-center gap-1.5 text-secondary"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>Core Active</span></div></aside><div class="pl-[250px] min-h-screen flex flex-col bg-surface"><header class="fixed top-0 left-[250px] right-0 h-[68px] bg-surface-container-lowest border-b border-surface-variant z-40 px-gutter-desktop flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><span class="hover:text-on-surface cursor-pointer">UniversityOS</span><span class="text-outline-variant">/</span><span class="hover:text-on-surface cursor-pointer">Administration</span><span class="text-outline-variant">/</span><span class="font-title-md text-title-md text-on-surface">Access &amp; Security</span></div><span class="inline-flex items-center px-space-sm py-space-2xs rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/40"><span class="w-1.5 h-1.5 rounded-full bg-secondary mr-1.5"></span>Fall 2024 - Week 9</span></div><div class="w-80 relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-outline text-[18px] pointer-events-none">search</span><input class="w-full h-[38px] pl-9 pr-12 bg-surface-container-low border border-surface-variant rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:bg-surface-container-lowest transition-all" placeholder="Search records, students, faculties..." type="text"/><kbd class="absolute right-2.5 px-1.5 py-0.5 rounded bg-surface-variant font-label-sm text-label-sm text-on-surface-variant border border-outline-variant/60">⌘K</kbd></div><div class="flex items-center gap-space-md"><button class="h-[38px] px-space-md bg-secondary text-on-secondary hover:bg-secondary-container active:bg-on-secondary-fixed font-title-md text-title-md rounded-lg flex items-center gap-space-xs transition-colors shadow-sm"><span class="material-symbols-outlined text-[18px]">add</span><span>Quick Action</span></button><div class="flex items-center gap-space-xs"><div class="flex items-center gap-1.5 px-space-sm py-1 rounded-md bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm" title="All institutional clusters operational"><span class="w-2 h-2 rounded-full bg-secondary"></span><span>Online</span></div><button class="relative w-9 h-9 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-secondary text-on-secondary font-label-sm text-[10px] flex items-center justify-center font-bold leading-none ring-2 ring-surface-container-lowest">3</span></button><button class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">help_outline</span></button></div><div class="h-6 w-px bg-surface-variant"></div><div class="flex items-center gap-space-sm pl-space-xs cursor-pointer group"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-surface-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvvzAL68CZ4dUZM0k1I7I6BXGhagOQnGHbRDxIN7o1LY01pdlG_qkLI3lJQyVGplAs2Ftftmo6j1Q7N_bfpej_n8HfMOSx5hT5Aq0cDRu0GDOfR97ap6G55-o-TUBKn8Bndl-4rksGSgs4Gd02iMiRiDnoJ_lfi9CEFhwJHMIX2X7b_QysLNYrwTxIopbuE0S3fZ2hrWEpLeItteJbKjAy1_lRAWvc7fzOBAiobZBwEjhye3-5j-t92Q"/><div class="flex flex-col text-left"><span class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors leading-none">Dr. Eleanor Vance</span><span class="font-label-sm text-label-sm text-on-surface-variant mt-1 leading-none">University Administrator</span></div><span class="material-symbols-outlined text-outline group-hover:text-on-surface transition-colors text-[18px]">expand_more</span></div></div></header><main class="relative pt-[68px] flex-1 bg-surface w-full"><div class="flex flex-col w-full">
+<!-- Top Command Banner / Sub-Header Strip -->
+<div class="w-full bg-surface-container-low px-gutter-desktop py-space-sm border-b border-surface-variant flex flex-wrap items-center justify-between gap-space-sm text-body-sm">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm tracking-wider uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+        Policy Core Active
+      </span>
+<span class="text-outline-variant font-label-sm">|</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">verified_user</span>
+        FERPA 34 CFR Part 99 • SOC-2 Type II Validated
+      </span>
+<span class="text-outline-variant font-label-sm">|</span>
+<span class="font-mono text-label-sm text-on-surface-variant bg-surface-container-high px-1.5 py-0.5 rounded">
+        POLICY ROOT HASH: 0x89fc..4a91e
+      </span>
+</div>
+<div class="flex items-center gap-space-md text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1 text-on-surface">
+<span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+        Zero Trust Perimeter: 100% Enforced
+      </span>
+<span>Next Recertification Audit: <strong class="text-on-surface font-title-md">12 Days</strong></span>
+</div>
+</div>
+<!-- Primary Workspace Content -->
+<div class="p-gutter-desktop space-y-space-xl">
+<!-- Header Block & Executive Actions -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg pb-space-xs">
+<div class="space-y-space-xs max-w-3xl">
+<div class="flex items-center gap-space-sm">
+<span class="px-2 py-0.5 rounded bg-secondary/10 text-secondary font-label-sm text-label-sm font-semibold tracking-wider uppercase">
+            System Governance &amp; Security Workspace
+          </span>
+<span class="text-on-surface-variant text-label-sm font-label-sm">Build 4.18.2-RBAC</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight leading-tight font-bold">
+          Institutional Roles &amp; Permissions Matrix
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Configure role-based access control (RBAC), multi-factor hardware enforcement policies, and granular module entitlements across 2,418 faculty, staff, and system administrative accounts.
+        </p>
+</div>
+<!-- Action Cluster -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="h-[38px] px-space-md bg-surface-container-lowest text-on-surface hover:bg-surface-container-high rounded-lg font-title-md text-title-md flex items-center gap-1.5 shadow-sm transition-all hover:shadow">
+<span class="material-symbols-outlined text-[18px] text-outline">file_download</span>
+<span>Export Access Audit (CSV)</span>
+</button>
+<button class="h-[38px] px-space-md bg-surface-container-lowest text-on-surface hover:bg-surface-container-high rounded-lg font-title-md text-title-md flex items-center gap-1.5 shadow-sm transition-all hover:shadow group">
+<span class="material-symbols-outlined text-[18px] text-amber-600 group-hover:rotate-12 transition-transform">shield_with_heart</span>
+<span>Session Revocation Panel</span>
+</button>
+<button class="h-[38px] px-space-md bg-secondary text-on-secondary hover:bg-secondary-container active:bg-on-secondary-fixed rounded-lg font-title-md text-title-md flex items-center gap-1.5 shadow-sm transition-all shadow-secondary/20">
+<span class="material-symbols-outlined text-[18px]">add_moderator</span>
+<span>+ Create New Role Archetype</span>
+</button>
+</div>
+</div>
+<!-- Top KPI Performance Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-space-md">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Provisioned Accounts</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+</span>
+</div>
+<div class="my-space-sm">
+<div class="font-numeric-metric text-numeric-metric text-on-surface font-bold tracking-tight">2,418</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">842 Faculty • 416 Staff • 1.1k TAs</div>
+</div>
+<div class="pt-space-xs flex items-center gap-1.5 font-label-sm text-label-sm text-emerald-700 bg-emerald-50 px-2 py-1 rounded w-fit">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>+14 onboarded this week</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Privileged Roles</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[18px]">account_tree</span>
+</span>
+</div>
+<div class="my-space-sm">
+<div class="font-numeric-metric text-numeric-metric text-on-surface font-bold tracking-tight">9 Roles</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Across 42 Academic &amp; Admin Units</div>
+</div>
+<div class="pt-space-xs flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-1 rounded w-fit">
+<span class="material-symbols-outlined text-[14px]">lock_clock</span>
+<span>Matrix v4.8 Canonical</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Elevated Superadmins</span>
+<span class="w-8 h-8 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+</span>
+</div>
+<div class="my-space-sm">
+<div class="font-numeric-metric text-numeric-metric text-secondary font-bold tracking-tight">4 Root</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Vance, Ross, Registrar, VP Acad.</div>
+</div>
+<div class="pt-space-xs flex items-center gap-1.5 font-label-sm text-label-sm text-secondary bg-secondary/10 px-2 py-1 rounded w-fit">
+<span class="material-symbols-outlined text-[14px]">notifications_active</span>
+<span>Recertification due in 12d</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">2FA / WebAuthn</span>
+<span class="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-700">
+<span class="material-symbols-outlined text-[18px]">key</span>
+</span>
+</div>
+<div class="my-space-sm">
+<div class="font-numeric-metric text-numeric-metric text-on-surface font-bold tracking-tight">99.4%</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">FIDO2 Hardware Key Tier-1 Lock</div>
+</div>
+<div class="pt-space-xs flex items-center gap-1.5 font-label-sm text-label-sm text-amber-700 bg-amber-50 px-2 py-1 rounded w-fit">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+<span>14 Contractor Accounts Pending</span>
+</div>
+</div>
+<!-- KPI 5 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Break-Glass Escalations</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[18px]">crisis_alert</span>
+</span>
+</div>
+<div class="my-space-sm">
+<div class="font-numeric-metric text-numeric-metric text-on-surface font-bold tracking-tight">3 Active</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Timed Overrides (Avg 4h 15m exp)</div>
+</div>
+<div class="pt-space-xs flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface font-medium bg-surface-container px-2 py-1 rounded w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Dual Quorum Audit Logged</span>
+</div>
+</div>
+</div>
+<!-- Active Break-Glass Emergency Warning / Live Monitor Strip -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm border-l-4 border-secondary flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-start md:items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[22px]">emergency</span>
+</div>
+<div class="space-y-0.5">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-title-md text-title-md text-on-surface font-bold">Active Break-Glass Elevation In Progress</span>
+<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] animate-spin">sync</span>
+              Expires in 02h : 44m : 18s
+            </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">TOKEN: BG-CS402-991A</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong>Prof. David Sterling</strong> granted temporary override to modify <span class="underline font-semibold text-on-surface">CS402 Fall Exam Rubric</span>. Authorization: <em class="text-on-surface">Senate Curricular Statute §12.3 (Resolution #88)</em>.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0 self-end md:self-center">
+<button class="h-[32px] px-3 bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-title-md text-title-md rounded-lg flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>View Session Audit</span>
+</button>
+<button class="h-[32px] px-3 bg-secondary text-on-secondary hover:bg-secondary-container font-title-md text-title-md rounded-lg flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">cancel</span>
+<span>Revoke Now</span>
+</button>
+</div>
+</div>
+<!-- Main Workspace Split: Roles Drawer (Left) & Permissions Matrix (Right) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-xl items-start">
+<!-- Left Panel: Role Archetype Directory & Scope Inspector (4 Columns) -->
+<div class="xl:col-span-4 space-y-space-lg">
+<!-- Role Archetypes List Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg space-y-space-md">
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-variant">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface font-bold tracking-tight">Institutional Archetypes</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Select an archetype to scope matrix view</p>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">9 Active</span>
+</div>
+<!-- Search archetype input -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-[16px]">search</span>
+<input class="w-full h-[34px] pl-8 pr-3 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary transition-all" placeholder="Filter archetypes or groups..." type="text"/>
+</div>
+<!-- Archetypes Interactive List -->
+<div class="space-y-space-xs pt-space-xs" id="archetype-list">
+<!-- Archetype 1 (Selected) -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container-high border-l-4 border-secondary transition-all cursor-pointer group shadow-sm" role="button" tabindex="0">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-8 h-8 rounded-lg bg-secondary/15 text-secondary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold group-hover:text-secondary transition-colors">University Administrator</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Super Root System Authorities</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary/10 text-secondary font-label-sm text-label-sm font-bold">4 Root</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-label-sm text-on-surface-variant pt-2 border-t border-surface-variant/60">
+<span class="flex items-center gap-1 font-mono text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Hardware MFA Required
+                </span>
+<span class="font-semibold text-on-surface">Tier-0 Security</span>
+</div>
+</div>
+<!-- Archetype 2 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-low border-l-4 border-transparent hover:border-outline-variant transition-all cursor-pointer group" role="button" tabindex="0">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">school</span>
+</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold group-hover:text-primary transition-colors">Department Chair &amp; Dean</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Academic oversight &amp; faculty sign-off</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">28 Users</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-label-sm text-on-surface-variant pt-2 border-t border-surface-variant/40">
+<span>Scope: Faculty Division Level</span>
+<span class="text-on-surface">Tier-1 Approved</span>
+</div>
+</div>
+<!-- Archetype 3 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-low border-l-4 border-transparent hover:border-outline-variant transition-all cursor-pointer group" role="button" tabindex="0">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">cast_for_education</span>
+</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold group-hover:text-primary transition-colors">Faculty &amp; Course Lecturer</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Grade submission &amp; course registries</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">624 Users</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-label-sm text-on-surface-variant pt-2 border-t border-surface-variant/40">
+<span>Scope: Assigned Syllabus Only</span>
+<span class="text-on-surface">Standard Duo MFA</span>
+</div>
+</div>
+<!-- Archetype 4 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-low border-l-4 border-transparent hover:border-outline-variant transition-all cursor-pointer group" role="button" tabindex="0">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold group-hover:text-primary transition-colors">Bursar &amp; Finance Officer</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Billing, disbursements &amp; fiscal holds</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">42 Users</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-label-sm text-on-surface-variant pt-2 border-t border-surface-variant/40">
+<span>Scope: Treasury Ledger Accounts</span>
+<span class="text-on-surface">Tier-1 PCI FIDO</span>
+</div>
+</div>
+<!-- Archetype 5 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-low border-l-4 border-transparent hover:border-outline-variant transition-all cursor-pointer group" role="button" tabindex="0">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">how_to_reg</span>
+</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold group-hover:text-primary transition-colors">Admissions Officer</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Applicant screening &amp; offer queues</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">68 Users</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-label-sm text-on-surface-variant pt-2 border-t border-surface-variant/40">
+<span>Scope: Intake Pipelines</span>
+<span class="text-on-surface">FERPA Encrypted</span>
+</div>
+</div>
+<!-- Archetype 6 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-low border-l-4 border-transparent hover:border-outline-variant transition-all cursor-pointer group" role="button" tabindex="0">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold group-hover:text-primary transition-colors">Student Affairs Counselor</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Welfare stipends &amp; conduct records</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">34 Users</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-label-sm text-on-surface-variant pt-2 border-t border-surface-variant/40">
+<span>Scope: Confidentially Masked</span>
+<span class="text-on-surface">HIPAA/FERPA</span>
+</div>
+</div>
+<!-- Archetype 7 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-low border-l-4 border-transparent hover:border-outline-variant transition-all cursor-pointer group" role="button" tabindex="0">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold group-hover:text-primary transition-colors">Registrar Specialist</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Graduation seals &amp; transcript audits</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">56 Users</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-label-sm text-on-surface-variant pt-2 border-t border-surface-variant/40">
+<span>Scope: Permanent SIS Registry</span>
+<span class="text-on-surface">Cryptographic Signer</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Role Delegation & Quarantine Summary -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg space-y-space-md">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface font-bold">Policy Governance Quorum</span>
+<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-bold">Healthy</span>
+</div>
+<div class="space-y-space-sm text-body-sm text-on-surface-variant">
+<div class="flex justify-between items-center py-1 border-b border-surface-variant">
+<span>Dual-Authorization Threshold</span>
+<span class="font-title-md text-title-md text-on-surface">2 of 3 SuperAdmins</span>
+</div>
+<div class="flex justify-between items-center py-1 border-b border-surface-variant">
+<span>Automatic Session Invalidation</span>
+<span class="font-title-md text-title-md text-on-surface">15 mins idle</span>
+</div>
+<div class="flex justify-between items-center py-1 border-b border-surface-variant">
+<span>Contractor Ephemeral TTL</span>
+<span class="font-title-md text-title-md text-on-surface">7 days max</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span>Shadow Privilege Detection</span>
+<span class="text-emerald-700 font-title-md text-title-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                Zero Drift
+              </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: High-Density Entitlement Matrix Table (8 Columns) -->
+<div class="xl:col-span-8 space-y-space-lg">
+<!-- Table Control & Filter Header Strip -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md pb-space-sm border-b border-surface-variant">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Entitlement Matrix Workstation</h2>
+<span class="px-2 py-0.5 rounded bg-secondary/10 text-secondary font-mono text-label-sm text-label-sm font-bold">SUPERADMIN-PERSPECTIVE</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Configured operations across university systemic databases and ledger services.
+              </p>
+</div>
+<div class="flex items-center gap-space-xs self-start sm:self-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Density:</span>
+<button class="px-2 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">Dense</button>
+<button class="px-2 py-1 rounded hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Standard</button>
+<div class="w-px h-4 bg-surface-variant mx-1"></div>
+<button class="p-1 rounded hover:bg-surface-container-high text-on-surface-variant" title="Filter columns">
+<span class="material-symbols-outlined text-[18px]">view_column</span>
+</button>
+</div>
+</div>
+<!-- Quick Filters & Search within table -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="px-3 py-1 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-semibold">
+                All 6 Core Modules
+              </button>
+<button class="px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors">
+                FERPA Restricted (3)
+              </button>
+<button class="px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors">
+                Financial Nodes (2)
+              </button>
+<button class="px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors">
+                Dual Quorum Enforced (4)
+              </button>
+</div>
+<div class="flex items-center gap-space-xs text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span> Unrestricted</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span> Scoped/Cond</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span> Dual-Auth</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-surface-dim"></span> Explicit Denied</span>
+</div>
+</div>
+<!-- High Precision Matrix Table -->
+<div class="overflow-x-auto -mx-space-lg">
+<table class="w-full text-left border-collapse min-w-[760px]">
+<thead>
+<tr class="bg-surface-container-low border-y border-surface-variant">
+<th class="py-2.5 px-space-lg font-label-sm text-label-sm text-on-surface uppercase tracking-wider w-72">
+                    Module &amp; Sub-Namespace
+                  </th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">
+                    Read (View)
+                  </th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">
+                    Write (Mutate)
+                  </th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">
+                    Approve (Sign)
+                  </th>
+<th class="py-2.5 px-space-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">
+                    Export (ETL)
+                  </th>
+<th class="py-2.5 px-space-lg font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">
+                    Audit Trail
+                  </th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant font-body-sm text-body-sm">
+<!-- ROW 1: Academic Records -->
+<tr class="hover:bg-surface-container-low/70 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">folder_special</span>
+<div>
+<div class="font-title-md text-title-md text-on-surface font-semibold flex items-center gap-1.5">
+                          Academic Records &amp; Transcripts
+                          <span class="px-1.5 py-0.2 rounded bg-secondary/10 text-secondary font-label-sm text-[10px] uppercase font-bold">FERPA</span>
+</div>
+<div class="font-mono text-label-sm text-on-surface-variant text-[11px]">sys.records.transcript_vault</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">check</span> Allowed
+                    </span>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-100 text-amber-900 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">tune</span> Registrar Only
+                    </span>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-secondary/15 text-secondary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[13px]">verified</span> Dean Seal
+                    </span>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-secondary/15 text-secondary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[13px]">lock</span> Super Admin
+                    </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="font-mono text-label-sm text-on-surface font-semibold">SHA-256</div>
+<div class="text-label-sm text-emerald-700 font-label-sm">Immutable Vault</div>
+</td>
+</tr>
+<!-- ROW 2: Examinations & Grades -->
+<tr class="hover:bg-surface-container-low/70 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">fact_check</span>
+<div>
+<div class="font-title-md text-title-md text-on-surface font-semibold flex items-center gap-1.5">
+                          Examinations &amp; Grade Entry
+                          <span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-[10px] uppercase font-bold">CS402 Cohort</span>
+</div>
+<div class="font-mono text-label-sm text-on-surface-variant text-[11px]">sys.curriculum.grades_eval</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">check</span> Faculty/Dean
+                    </span>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-100 text-amber-900 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">person</span> Assigned Instr.
+                    </span>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-100 text-amber-900 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">gavel</span> Dept Chair
+                    </span>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">block</span> Restricted
+                    </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="font-mono text-label-sm text-on-surface font-semibold">Keystroke Log</div>
+<div class="text-label-sm text-on-surface-variant font-label-sm">IP-Bound Sync</div>
+</td>
+</tr>
+<!-- ROW 3: Institutional Finance -->
+<tr class="hover:bg-surface-container-low/70 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">account_balance_wallet</span>
+<div>
+<div class="font-title-md text-title-md text-on-surface font-semibold flex items-center gap-1.5">
+                          Institutional Financial Ledger &amp; AR
+                          <span class="px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 font-label-sm text-[10px] uppercase font-bold">PCI DSS</span>
+</div>
+<div class="font-mono text-label-sm text-on-surface-variant text-[11px]">fin.core.gl_master_entries</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-100 text-amber-900 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">visibility</span> Bursar &amp; Exec
+                    </span>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-100 text-amber-900 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">edit</span> Bursar Officer
+                    </span>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-secondary/15 text-secondary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[13px]">verified_user</span> VP Finance
+                    </span>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">receipt_long</span> CSV/XML
+                    </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="font-mono text-label-sm text-on-surface font-semibold">Daily JP Morgan</div>
+<div class="text-label-sm text-emerald-700 font-label-sm">Reconciliation Active</div>
+</td>
+</tr>
+<!-- ROW 4: Student Welfare Grants -->
+<tr class="hover:bg-surface-container-low/70 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">volunteer_activism</span>
+<div>
+<div class="font-title-md text-title-md text-on-surface font-semibold flex items-center gap-1.5">
+                          Student Welfare Grants &amp; Hardship
+                          <span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-[10px] uppercase font-bold">CONFIDENTIAL</span>
+</div>
+<div class="font-mono text-label-sm text-on-surface-variant text-[11px]">st.affairs.hardship_relief</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-100 text-amber-900 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">lock_person</span> Counselor/Dean
+                    </span>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-100 text-amber-900 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">badge</span> Welfare Lead
+                    </span>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-secondary/15 text-secondary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[13px]">shield</span> Senate §12.3
+                    </span>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">close</span> Denied
+                    </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="font-mono text-label-sm text-on-surface font-semibold">Pseudonymized</div>
+<div class="text-label-sm text-on-surface-variant font-label-sm">FERPA Guarded</div>
+</td>
+</tr>
+<!-- ROW 5: Admissions Decision Engine -->
+<tr class="hover:bg-surface-container-low/70 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">rule</span>
+<div>
+<div class="font-title-md text-title-md text-on-surface font-semibold flex items-center gap-1.5">
+                          Admissions Decision &amp; Offer Issuance
+                        </div>
+<div class="font-mono text-label-sm text-on-surface-variant text-[11px]">adm.pipeline.offer_generation</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">groups</span> Review Board
+                    </span>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-100 text-amber-900 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">rate_review</span> Evaluator
+                    </span>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-secondary/15 text-secondary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[13px]">verified</span> Dean of Adm.
+                    </span>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-100 text-amber-900 font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">filter_alt</span> Masked Export
+                    </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="font-mono text-label-sm text-on-surface font-semibold">Batch Hashed</div>
+<div class="text-label-sm text-on-surface-variant font-label-sm">Fall 2025 Cycle</div>
+</td>
+</tr>
+<!-- ROW 6: System Configuration & API Keys -->
+<tr class="hover:bg-surface-container-low/70 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">terminal</span>
+<div>
+<div class="font-title-md text-title-md text-on-surface font-semibold flex items-center gap-1.5">
+                          System Kernel &amp; Master API Keys
+                          <span class="px-1.5 py-0.2 rounded bg-secondary text-on-secondary font-label-sm text-[10px] uppercase font-bold">ROOT SEC</span>
+</div>
+<div class="font-mono text-label-sm text-on-surface-variant text-[11px]">core.infra.hsm_secrets_vault</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-secondary/15 text-secondary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[13px]">key</span> Super Admin
+                    </span>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-secondary/15 text-secondary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[13px]">vpn_key</span> Super Admin
+                    </span>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-secondary text-on-secondary font-label-sm text-label-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[13px]">vpn_lock</span> Dual Quorum
+                    </span>
+</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">lock</span> Hardware Locked
+                    </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="font-mono text-label-sm text-secondary font-bold">HSM Hardware Log</div>
+<div class="text-label-sm text-on-surface-variant font-label-sm">Zero Knowledge Proof</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Matrix Footer Batch Action Bar -->
+<div class="pt-space-sm flex flex-col sm:flex-row items-center justify-between gap-space-sm border-t border-surface-variant">
+<div class="flex items-center gap-space-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-emerald-700">lock_clock</span>
+<span>All mutations trigger an immediate administrative sync across LDAP, Canvas LMS, and Workday SIS.</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="h-[34px] px-3 bg-surface-container-high hover:bg-surface-container-highest text-on-surface rounded font-title-md text-title-md transition-colors">
+                Discard Staged Changes
+              </button>
+<button class="h-[34px] px-4 bg-primary hover:bg-primary-container text-on-primary rounded font-title-md text-title-md flex items-center gap-1.5 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">save</span>
+<span>Commit Policy Revision (v4.19)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Security Intelligence & Real-Time Auth Traps -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Sec Feed 1: Failed 2FA Anomaly -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-start gap-space-md">
+<div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-900 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">warning_amber</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface font-bold">Authentication Challenge Warning</span>
+<span class="font-mono text-label-sm text-on-surface-variant">14m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+                3 failed biometric 2FA challenges recorded for Bursar Associate account (ID: <code class="bg-surface-container px-1 py-0.5 rounded text-on-surface font-mono">usr_mcollins</code>) originating from Campus Gateway VPN.
+              </p>
+<div class="pt-1 flex items-center gap-space-sm">
+<button class="font-label-sm text-label-sm text-secondary hover:underline font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">lock_reset</span> Force Credential Reset
+                </button>
+<span class="text-outline-variant">•</span>
+<button class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface">Review Origin IP</button>
+</div>
+</div>
+</div>
+<!-- Sec Feed 2: Privilege Recertification Watcher -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-start gap-space-md">
+<div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface font-bold">Q4 Statutory FERPA Attestation</span>
+<span class="px-2 py-0.2 rounded bg-emerald-100 text-emerald-800 font-label-sm text-label-sm font-bold">COMPLIANT</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+                Office of the Registrar has completed cryptographic re-signing of all 56 permanent record signing keys. Next mandatory audit cycle begins in 78 days.
+              </p>
+<div class="pt-1 flex items-center gap-space-sm">
+<button class="font-label-sm text-label-sm text-on-surface hover:underline font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">history_edu</span> View Attestation Document
+                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Elevated Superadmin Accounts Directory Drawer -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm border-b border-surface-variant">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface font-bold">Active Elevated Superadmin Accounts (Root Pool)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Accounts with unrestricted quorum or break-glass provisioning capabilities</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-2 py-1 rounded bg-secondary/10 text-secondary font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">shield</span>
+            Zero Standing Root Privilege Rule Active
+          </span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- SuperAdmin 1: Dr. Eleanor Vance -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors space-y-space-sm">
+<div class="flex items-center gap-space-sm">
+<img alt="Dr. Eleanor Vance" class="w-10 h-10 rounded-full object-cover ring-2 ring-secondary/30" data-alt="Corporate headshot of university chancellor Dr. Eleanor Vance in academic attire, sharp lighting, confident authoritative posture, university office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnOF5vwS4CR9ldmNbzc7f8r0J1Et7LeTaaEeKzv89c5g7mGYqXYiXZU5TOZ-4ykBDgq9oQbysiw-G76Hq2ne040m-kLld7f2ahfwjR7bg1q2GkWL9Q-bIf59ZB_mSKxT0rbq5dzsH0oyRdZdrtIzYqUkw9gqimw_-wdUW-EbmQ1r8qOhDzoM2dp3MRX4-QsuMFpXZ2eEP3_ZS9cpH6GEjY8FvCIioE72uPaFT75o9-wuqzk6JJa0tM3w"/>
+<div>
+<div class="font-title-md text-title-md text-on-surface font-bold">Dr. Eleanor Vance</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">University Administrator</div>
+</div>
+</div>
+<div class="space-y-1 text-label-sm text-on-surface-variant">
+<div class="flex justify-between"><span>Status:</span> <span class="text-emerald-700 font-semibold">Active Session</span></div>
+<div class="flex justify-between"><span>Key Type:</span> <span class="font-mono text-on-surface font-medium">YubiKey 5C NFC</span></div>
+<div class="flex justify-between"><span>Last Challenge:</span> <span class="text-on-surface">3 mins ago</span></div>
+</div>
+<button class="w-full h-7 rounded bg-surface-container-highest hover:bg-primary hover:text-on-primary font-label-sm text-label-sm font-semibold transition-colors">
+            Inspect Delegation Scope
+          </button>
+</div>
+<!-- SuperAdmin 2: Mark Ross -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors space-y-space-sm">
+<div class="flex items-center gap-space-sm">
+<img alt="Mark Ross" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/20" data-alt="Professional portrait of male IT security chief Mark Ross, glasses, neutral modern university server room backdrop, high-contrast studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwhNzCiXSwsPi4oIxjLOyIMKUBWj6fGw0tCe_bN4rnG7JzDtjr74gEgkmuxYunLVsdGIEP0yf1xr2OpntG2EcNspecq2BUM96E3oAPu7RweR1XMbnlcHRGJFbkUJr6V5YlDMkzTKItrY9reoQJ7dUjp40pBhI1oLHNMG-INGvEEim9_FzUFkT6mphWdRFVZk2CbePIRTlWMhHssTnxDaemfLF2dmoa_Eg50kiHswSOvoIZJ8UBsYX15w"/>
+<div>
+<div class="font-title-md text-title-md text-on-surface font-bold">Mark Ross</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">IT Security Lead &amp; CISO</div>
+</div>
+</div>
+<div class="space-y-1 text-label-sm text-on-surface-variant">
+<div class="flex justify-between"><span>Status:</span> <span class="text-emerald-700 font-semibold">Standby (HSM Node)</span></div>
+<div class="flex justify-between"><span>Key Type:</span> <span class="font-mono text-on-surface font-medium">FIDO2 WebAuthn</span></div>
+<div class="flex justify-between"><span>Last Challenge:</span> <span class="text-on-surface">1h 12m ago</span></div>
+</div>
+<button class="w-full h-7 rounded bg-surface-container-highest hover:bg-primary hover:text-on-primary font-label-sm text-label-sm font-semibold transition-colors">
+            Inspect Delegation Scope
+          </button>
+</div>
+<!-- SuperAdmin 3: Sarah Jenkins -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors space-y-space-sm">
+<div class="flex items-center gap-space-sm">
+<img alt="Sarah Jenkins" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/20" data-alt="Headshot of university chief registrar Sarah Jenkins in professional gray blazer, university library backdrop, warm academic executive styling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYTFc_6iH88f7XitpYC9RvN8nPku6IE4m76auPGD25pfszgMQs_IPgYQucZH1hXw83CQHZMO9bj6dyEYO7qVWNMvDJ5-mO9dZ0onxxUz65tUTNiBrUir3ma1FQlmmBePBIEVzxNkLm505wGiaXKQJGIZe356oF7ia4dDYUu1gS0AR3G9fkCfju4p5m0g1lJqjNVwjL98Y84b-zypwbOBNxwSKyp70cA0rxa9SMJbHaO27_S8VT46gIzQ"/>
+<div>
+<div class="font-title-md text-title-md text-on-surface font-bold">Sarah Jenkins</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Registrar General</div>
+</div>
+</div>
+<div class="space-y-1 text-label-sm text-on-surface-variant">
+<div class="flex justify-between"><span>Status:</span> <span class="text-emerald-700 font-semibold">Active Session</span></div>
+<div class="flex justify-between"><span>Key Type:</span> <span class="font-mono text-on-surface font-medium">Titan Sec Key</span></div>
+<div class="flex justify-between"><span>Last Challenge:</span> <span class="text-on-surface">26 mins ago</span></div>
+</div>
+<button class="w-full h-7 rounded bg-surface-container-highest hover:bg-primary hover:text-on-primary font-label-sm text-label-sm font-semibold transition-colors">
+            Inspect Delegation Scope
+          </button>
+</div>
+<!-- SuperAdmin 4: Prof. Julian Albright -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors space-y-space-sm">
+<div class="flex items-center gap-space-sm">
+<img alt="Prof. Julian Albright" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/20" data-alt="Distinguished university vice president academic affairs Prof Julian Albright with silver hair, dark suit, university board room in soft blur, professional editorial portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWIPYqs6hdTxSWdGOHSPZ7xCx6LT-br_nexH7tktOCDia_BtJKrT90tCqlrPOIrpCnOlKqUiM2_bjbZqmZ-QHKkGMa7Wzt2-u_SnIRThbiInRF-Y2XUW95Fk36-J8Owin_Hee0KViO2p0VDe8LNu32fY0oIiVrEMuOiBZIdmKWABnrU1xIDSNptGZbVIhQo4bvmFuF9xlmnlJe-7IQUhQe4UNG6Zx-Z5VX7m_XJ4HH33SpjxytI5oOOw"/>
+<div>
+<div class="font-title-md text-title-md text-on-surface font-bold">Prof. Julian Albright</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">VP Academic Affairs</div>
+</div>
+</div>
+<div class="space-y-1 text-label-sm text-on-surface-variant">
+<div class="flex justify-between"><span>Status:</span> <span class="text-on-surface-variant font-semibold">Offline</span></div>
+<div class="flex justify-between"><span>Key Type:</span> <span class="font-mono text-on-surface font-medium">YubiKey 5Ci</span></div>
+<div class="flex justify-between"><span>Last Challenge:</span> <span class="text-on-surface">4h 30m ago</span></div>
+</div>
+<button class="w-full h-7 rounded bg-surface-container-highest hover:bg-primary hover:text-on-primary font-label-sm text-label-sm font-semibold transition-colors">
+            Inspect Delegation Scope
+          </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+    // Micro-interactions for archetype selector
+    document.addEventListener('DOMContentLoaded', () => {
+      const archetypeItems = document.querySelectorAll('#archetype-list > div[role="button"]');
+      archetypeItems.forEach(item => {
+        item.addEventListener('click', () => {
+          archetypeItems.forEach(el => {
+            el.classList.remove('bg-surface-container-low', 'border-secondary', 'shadow-sm');
+            el.classList.add('bg-surface-container-lowest', 'border-transparent');
+          });
+          item.classList.remove('bg-surface-container-lowest', 'border-transparent');
+          item.classList.add('bg-surface-container-low', 'border-secondary', 'shadow-sm');
+        });
+      });
+    });
+  </script>
+</div></main></div></body></html>

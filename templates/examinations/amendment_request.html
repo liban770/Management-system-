@@ -1,0 +1,56 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}Petition Grade Amendment — {{ course_grade.student.full_name }}{% endblock %}
+{% block crumb %}Examinations / Amendment Request{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Petition Grade Amendment</h1>
+    <p>File an auditable request to amend an officially published course examination grade.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-outline" href="{% url 'examinations:sheet_detail' course_grade.grade_sheet_id %}">
+      <span class="material-symbols-outlined">arrow_back</span> Return to Grade Sheet
+    </a>
+  </div>
+</div>
+
+<div class="grid g-main" style="align-items: start;">
+  <div class="card card-pad">
+    <h3 style="margin-bottom: 16px;">Amendment Petition Details</h3>
+    <form method="post">
+      {% csrf_token %}
+      <div class="field">
+        <label>New Composite Percentage Score (%)</label>
+        {{ form.new_score }}
+        {% if form.new_score.errors %}<div class="err">{{ form.new_score.errors }}</div>{% endif %}
+        <div class="help">Enter the recalculated final composite percentage between 0.00 and 100.00.</div>
+      </div>
+      <div class="field">
+        <label>Academic Justification &amp; Clerical Reason</label>
+        {{ form.reason }}
+        {% if form.reason.errors %}<div class="err">{{ form.reason.errors }}</div>{% endif %}
+        <div class="help">Explain in detail why this grade was incorrectly recorded (e.g. calculation typo, regrading petition).</div>
+      </div>
+      <div class="actions" style="margin-top: 24px;">
+        <button type="submit" class="btn btn-primary">Submit Petition for Approval</button>
+        <a class="btn btn-outline" href="{% url 'examinations:sheet_detail' course_grade.grade_sheet_id %}">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+  <div class="card card-pad" style="background: var(--inset);">
+    <h3 style="font-size: 14px; margin-bottom: 12px;">Current Published Record</h3>
+    <div style="font-size: 13px; display: flex; flex-direction: column; gap: 8px;">
+      <div><span class="muted">Student:</span><br><b>{{ course_grade.student.full_name }}</b> ({{ course_grade.student.student_number }})</div>
+      <div><span class="muted">Course:</span><br><b>{{ course_grade.offering.course.code }}</b> — {{ course_grade.offering.course.title }}</div>
+      <div><span class="muted">Semester:</span><br><b>{{ course_grade.offering.semester.name }}</b></div>
+      <div><span class="muted">Current Score:</span><br><b class="num" style="font-size: 16px;">{{ course_grade.total_score }}%</b></div>
+      <div><span class="muted">Current Letter Grade:</span><br><span class="badge badge-success" style="font-size: 14px;">{{ course_grade.letter_grade }}</span> ({{ course_grade.grade_point }} GP)</div>
+      <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-2);">
+        <strong>Audit Notice:</strong> All submissions are immutably logged with actor identity, timestamp, and previous values in the system audit trail.
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

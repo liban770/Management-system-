@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#000000","outline":"#747878","on-secondary-fixed-variant":"#93000d","surface":"#fcf9f8","surface-container":"#f0eded","on-surface":"#1c1b1b","surface-container-low":"#f6f3f2","error":"#ba1a1a","on-primary-container":"#858383","on-background":"#1c1b1b","on-error-container":"#93000a","inverse-primary":"#c8c6c5","inverse-on-surface":"#f3f0ef","secondary-container":"#db322f","surface-bright":"#fcf9f8","surface-variant":"#e5e2e1","on-primary-fixed-variant":"#474646","secondary-fixed-dim":"#ffb4ac","tertiary-fixed-dim":"#b4c5ff","inverse-surface":"#313030","tertiary-fixed":"#dbe1ff","surface-container-highest":"#e5e2e1","secondary":"#b7131a","on-surface-variant":"#444748","surface-container-lowest":"#ffffff","error-container":"#ffdad6","on-primary-fixed":"#1c1b1b","surface-dim":"#dcd9d9","primary-container":"#1c1b1b","on-tertiary":"#ffffff","on-tertiary-fixed-variant":"#003ea8","background":"#fcf9f8","on-error":"#ffffff","tertiary":"#000000","on-secondary-container":"#fffbff","on-secondary":"#ffffff","on-tertiary-container":"#497cff","secondary-fixed":"#ffdad6","on-secondary-fixed":"#410002","on-primary":"#ffffff","surface-container-high":"#eae7e7","outline-variant":"#c4c7c7","on-tertiary-fixed":"#00174b","surface-tint":"#5f5e5e","primary-fixed":"#e5e2e1","primary-fixed-dim":"#c8c6c5","tertiary-container":"#00174b"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-3xl":"3rem","space-lg":"1rem","space-xl":"1.5rem","margin-desktop":"2rem","space-2xl":"2rem","space-md":"0.75rem","space-2xs":"0.125rem","margin":"1rem","gutter":"1rem","space-xs":"0.25rem","gutter-desktop":"1.5rem","space-sm":"0.5rem"},fontFamily:{"label-sm":["Inter"],"label-md":["Inter"],"body-lg":["Inter"],"numeric-table":["Inter"],"title-lg":["Inter"],"body-sm":["Inter"],"headline-lg":["Inter"],"numeric-metric":["Inter"],"body-md":["Inter"],"headline-md":["Inter"],"title-md":["Inter"],"display-lg":["Inter"]},fontSize:{"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"numeric-table":["13px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"500"}],"title-lg":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"numeric-metric":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"title-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-secondary selection:text-on-secondary"><aside class="fixed left-0 top-0 h-screen w-[250px] bg-primary z-50 flex flex-col border-r border-on-surface-variant/20 shadow-2xl overflow-y-auto"><div class="p-space-lg flex items-center gap-space-md border-b border-on-surface-variant/20"><img alt="UniversityOS Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XSbM-NaVJj1yjxHBuY8ES3TI_lCuP4aqgntrBfHPFbRdEz2q0quM8QtyyN4Qwa_mWNw2oUZvqhyVy4E2S98zo9w_cTQFncTwfC7FOkISqVP9-1a0Bzl5ZtqyB6epuOHhzd7yg0mZl0g3MhFvi3MfSd7T7mVPDYX8zVwPMvV2UFFraHL1z2Ebqo8_yXr4sNnih018y9mUERNWjxAUTcImyWPEmxN5CCEoDWzMZQKMmfGWwpjbvdWKv7nDTH"/><div class="flex flex-col min-w-0"><span class="font-title-lg text-title-lg text-on-primary tracking-tight font-bold truncate">UniversityOS</span><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider truncate">Enterprise Academic</span></div></div><div class="flex-1 py-space-md px-space-sm space-y-space-lg"><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Overview</span></div><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">dashboard</span><span class="font-body-md text-body-md truncate">Dashboard</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Academic Management</span></div><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="admissions" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">how_to_reg</span><span class="font-body-md text-body-md truncate">Admissions</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="students" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">school</span><span class="font-body-md text-body-md truncate">Students</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="faculties-and-departments" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">account_balance</span><span class="font-body-md text-body-md truncate">Faculties &amp; Depts</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="academic-programs" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">auto_stories</span><span class="font-body-md text-body-md truncate">Academic Programs</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="courses-and-curriculum" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">menu_book</span><span class="font-body-md text-body-md truncate">Courses &amp; Curriculum</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="course-registration" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">app_registration</span><span class="font-body-md text-body-md truncate">Course Registration</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="timetable" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">calendar_clock</span><span class="font-body-md text-body-md truncate">Timetable</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="attendance" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">fact_check</span><span class="font-body-md text-body-md truncate">Attendance</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="examinations-and-results" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">assignment_turned_in</span><span class="font-body-md text-body-md truncate">Examinations &amp; Results</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Administration</span></div><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="faculty-and-staff" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">badge</span><span class="font-body-md text-body-md truncate">Faculty &amp; Staff</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="finance" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">payments</span><span class="font-body-md text-body-md truncate">Finance</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="student-affairs" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">support_agent</span><span class="font-body-md text-body-md truncate">Student Affairs</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="clubs-and-events" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">celebration</span><span class="font-body-md text-body-md truncate">Clubs &amp; Events</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="announcements" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">campaign</span><span class="font-body-md text-body-md truncate">Announcements</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="documents" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">folder_shared</span><span class="font-body-md text-body-md truncate">Documents</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Analytics</span></div><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="reports" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">assessment</span><span class="font-body-md text-body-md truncate">Reports</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="analytics" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">monitoring</span><span class="font-body-md text-body-md truncate">Analytics</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">System</span></div><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="user-management" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">manage_accounts</span><span class="font-body-md text-body-md truncate">User Management</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="roles-and-permissions" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">admin_panel_settings</span><span class="font-body-md text-body-md truncate">Roles &amp; Permissions</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="audit-logs" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">receipt_long</span><span class="font-body-md text-body-md truncate">Audit Logs</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">settings</span><span class="font-body-md text-body-md truncate">Settings</span></a></nav></div><div class="p-space-md border-t border-on-surface-variant/20 flex items-center justify-between text-on-primary-container font-label-sm text-label-sm"><span>Build v4.18.2</span><span class="flex items-center gap-1.5 text-secondary"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>Core Active</span></div></aside><div class="pl-[250px] min-h-screen flex flex-col bg-surface"><header class="fixed top-0 left-[250px] right-0 h-[68px] bg-surface-container-lowest border-b border-surface-variant z-40 px-gutter-desktop flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><span class="hover:text-on-surface cursor-pointer">UniversityOS</span><span class="text-outline-variant">/</span><span class="hover:text-on-surface cursor-pointer">Administration</span><span class="text-outline-variant">/</span><span class="font-title-md text-title-md text-on-surface">Overview</span></div><span class="inline-flex items-center px-space-sm py-space-2xs rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/40"><span class="w-1.5 h-1.5 rounded-full bg-secondary mr-1.5"></span>Fall 2024 - Week 9</span></div><div class="w-80 relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-outline text-[18px] pointer-events-none">search</span><input class="w-full h-[38px] pl-9 pr-12 bg-surface-container-low border border-surface-variant rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:bg-surface-container-lowest transition-all" placeholder="Search records, students, faculties..." type="text"/><kbd class="absolute right-2.5 px-1.5 py-0.5 rounded bg-surface-variant font-label-sm text-label-sm text-on-surface-variant border border-outline-variant/60">⌘K</kbd></div><div class="flex items-center gap-space-md"><button class="h-[38px] px-space-md bg-secondary text-on-secondary hover:bg-secondary-container active:bg-on-secondary-fixed font-title-md text-title-md rounded-lg flex items-center gap-space-xs transition-colors shadow-sm"><span class="material-symbols-outlined text-[18px]">add</span><span>Quick Action</span></button><div class="flex items-center gap-space-xs"><div class="flex items-center gap-1.5 px-space-sm py-1 rounded-md bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm" title="All institutional clusters operational"><span class="w-2 h-2 rounded-full bg-secondary"></span><span>Online</span></div><button class="relative w-9 h-9 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-secondary text-on-secondary font-label-sm text-[10px] flex items-center justify-center font-bold leading-none ring-2 ring-surface-container-lowest">3</span></button><button class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">help_outline</span></button></div><div class="h-6 w-px bg-surface-variant"></div><div class="flex items-center gap-space-sm pl-space-xs cursor-pointer group"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-surface-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvvzAL68CZ4dUZM0k1I7I6BXGhagOQnGHbRDxIN7o1LY01pdlG_qkLI3lJQyVGplAs2Ftftmo6j1Q7N_bfpej_n8HfMOSx5hT5Aq0cDRu0GDOfR97ap6G55-o-TUBKn8Bndl-4rksGSgs4Gd02iMiRiDnoJ_lfi9CEFhwJHMIX2X7b_QysLNYrwTxIopbuE0S3fZ2hrWEpLeItteJbKjAy1_lRAWvc7fzOBAiobZBwEjhye3-5j-t92Q"/><div class="flex flex-col text-left"><span class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors leading-none">Dr. Eleanor Vance</span><span class="font-label-sm text-label-sm text-on-surface-variant mt-1 leading-none">University Administrator</span></div><span class="material-symbols-outlined text-outline group-hover:text-on-surface transition-colors text-[18px]">expand_more</span></div></div></header><main class="relative pt-[68px] flex-1 bg-surface w-full"><div class="flex flex-col w-full">
+<!-- Interactive Master Schedule Wrapper -->
+<div class="px-margin-desktop py-space-xl space-y-space-lg">
+<!-- Top Control Bar & Header Module -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-lg">
+<!-- Title & Academic Context Info -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="space-y-space-2xs min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Institutional Timetable &amp; Master Schedule</h1>
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-1.5"></span>Live Sync Active
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+            Faculty of Engineering &amp; Technology • Department of Computer Science &amp; Engineering • Fall 2024 / Week 9
+          </p>
+</div>
+<!-- Master Actions -->
+<div class="flex items-center gap-space-sm flex-wrap shrink-0">
+<button class="h-[38px] px-space-md bg-surface-container text-on-surface hover:bg-surface-variant transition-colors rounded-lg font-title-md text-title-md flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">file_download</span>
+<span>Export (iCal/PDF)</span>
+</button>
+<button class="h-[38px] px-space-md bg-primary text-on-primary hover:bg-surface-tint active:bg-primary-container transition-colors rounded-lg font-title-md text-title-md flex items-center gap-space-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Schedule Session</span>
+</button>
+</div>
+</div>
+<!-- Navigation Views Tabs & Timeline Pagination Controls -->
+<div class="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-space-md pt-space-xs">
+<!-- View Segmentation Pills -->
+<div class="flex items-center gap-space-xs p-1 bg-surface-container rounded-lg overflow-x-auto max-w-full">
+<button class="px-space-md py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors whitespace-nowrap">
+            Department Master
+          </button>
+<button class="px-space-md py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors whitespace-nowrap">
+            Lecturer View
+          </button>
+<button class="px-space-md py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors whitespace-nowrap">
+            Classrooms &amp; Labs
+          </button>
+<button class="px-space-md py-1.5 rounded-md font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-xs font-semibold whitespace-nowrap flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            Student Cohort (Yr 3 CS)
+          </button>
+<button class="px-space-md py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors whitespace-nowrap">
+            My Timetable
+          </button>
+</div>
+<!-- Academic Term Selector & Grid View Mode Switcher -->
+<div class="flex items-center gap-space-md flex-wrap w-full xl:w-auto justify-between xl:justify-end">
+<!-- Week Navigator -->
+<div class="flex items-center bg-surface-container rounded-lg p-1">
+<button class="w-8 h-8 flex items-center justify-center rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-colors" title="Previous Week">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<div class="px-space-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary">calendar_today</span>
+<span class="font-title-md text-title-md text-on-surface whitespace-nowrap">Fall 2024 (W9: Nov 11 - 15)</span>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-colors" title="Next Week">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+<button class="ml-1 px-space-sm py-1 rounded font-label-sm text-label-sm bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-colors">
+              Today
+            </button>
+</div>
+<!-- View Mode (Week / Day / List) -->
+<div class="flex items-center bg-surface-container p-1 rounded-lg">
+<button class="px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-xs font-semibold">
+              Week
+            </button>
+<button class="px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors">
+              Day
+            </button>
+<button class="px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors">
+              List
+            </button>
+</div>
+<!-- Filter Search & Quick Dropdowns -->
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-2.5 text-outline text-[16px] pointer-events-none">filter_list</span>
+<input class="h-8 pl-8 pr-3 text-body-sm font-body-sm bg-surface-container-low rounded-lg text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest transition-all w-48" placeholder="Filter room, faculty, code..." type="text"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Conflict Detection Alert Strip -->
+<div class="bg-error-container text-on-error-container rounded-xl p-space-md shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md min-w-0">
+<div class="w-9 h-9 rounded-lg bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+<div class="flex flex-col space-y-0.5 min-w-0">
+<div class="flex items-center gap-space-sm">
+<span class="font-title-md text-title-md text-error tracking-tight uppercase">1 Detected Schedule Conflict</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-lowest text-error font-bold">URGENT</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+<span class="font-semibold text-error">Room Conflict:</span> Room 304 (Systems Lab) is double-booked on <span class="font-semibold">Thursday 14:00 - 15:30</span> between <span class="underline decoration-secondary">CS205 Lab</span> (Prof. David Sterling) and <span class="underline decoration-secondary">EE310 Signals Lab</span> (Prof. Alvarez).
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0 self-end md:self-center">
+<button class="h-8 px-space-md bg-secondary text-on-secondary hover:bg-secondary-container transition-colors rounded-lg font-label-md text-label-md shadow-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">build_circle</span>
+<span>Resolve Conflict</span>
+</button>
+<button class="h-8 px-space-sm bg-surface-container-lowest text-on-surface-variant hover:text-on-surface transition-colors rounded-lg font-label-md text-label-md">
+          Reassign Room
+        </button>
+</div>
+</div>
+<!-- Main Schedule Grid & Inspector Flex Canvas -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- Left / Center: Weekly Timetable Matrix Grid (9 Columns wide on XL) -->
+<div class="xl:col-span-9 bg-surface-container-lowest rounded-xl shadow-sm p-space-md overflow-hidden flex flex-col">
+<!-- Grid Header: Day Columns -->
+<div class="grid grid-cols-6 gap-space-xs pb-space-sm bg-surface-container-low/60 p-space-xs rounded-lg text-center items-center">
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-outline text-left pl-space-sm">Time UTC</div>
+<div class="flex flex-col items-center py-1 rounded bg-surface-container-lowest shadow-xs">
+<span class="font-label-sm text-label-sm text-outline uppercase">Mon</span>
+<span class="font-title-md text-title-md text-on-surface font-bold">Nov 11</span>
+</div>
+<div class="flex flex-col items-center py-1 rounded">
+<span class="font-label-sm text-label-sm text-outline uppercase">Tue</span>
+<span class="font-title-md text-title-md text-on-surface font-bold">Nov 12</span>
+</div>
+<div class="flex flex-col items-center py-1 rounded">
+<span class="font-label-sm text-label-sm text-outline uppercase">Wed</span>
+<span class="font-title-md text-title-md text-on-surface font-bold">Nov 13</span>
+</div>
+<div class="flex flex-col items-center py-1 rounded relative">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase flex items-center gap-1">
+              Thu <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</span>
+<span class="font-title-md text-title-md text-secondary font-bold">Nov 14</span>
+</div>
+<div class="flex flex-col items-center py-1 rounded">
+<span class="font-label-sm text-label-sm text-outline uppercase">Fri</span>
+<span class="font-title-md text-title-md text-on-surface font-bold">Nov 15</span>
+</div>
+</div>
+<!-- Master Matrix Canvas (10 Hour Rows: 08:00 to 18:00) -->
+<div class="relative mt-space-sm space-y-space-xs">
+<!-- Time Row: 08:00 -->
+<div class="grid grid-cols-6 gap-space-xs min-h-[58px] rounded-lg hover:bg-surface-container-low/40 transition-colors p-space-2xs">
+<div class="font-numeric-table text-numeric-table text-outline pt-1 pl-space-sm">08:00</div>
+<div class="col-span-5 bg-surface-container-low/20 rounded-md"></div>
+</div>
+<!-- Time Row: 09:00 -->
+<div class="grid grid-cols-6 gap-space-xs min-h-[82px] rounded-lg p-space-2xs">
+<div class="font-numeric-table text-numeric-table text-outline pt-1 pl-space-sm">09:00</div>
+<!-- Mon 09:00 - 10:30: CS301 Algorithms & Complexity -->
+<div class="relative bg-surface-container-low rounded-lg p-space-sm shadow-xs flex flex-col justify-between group cursor-pointer hover:bg-surface-container-high transition-all">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary rounded-l-lg"></div>
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-sm text-label-sm font-bold text-on-surface bg-surface-container-lowest px-1.5 py-0.5 rounded shadow-2xs">CS301</span>
+<span class="font-label-sm text-label-sm text-outline">09:00 - 10:30</span>
+</div>
+<div class="min-w-0 my-1">
+<div class="font-title-md text-title-md text-on-surface font-semibold truncate leading-tight">Algorithms &amp; Complexity</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5 truncate">
+<span class="material-symbols-outlined text-[13px]">location_on</span> LH 4B • Prof. S. Jenkins
+                </div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-1">
+<span class="text-on-surface-variant">68 Enrolled</span>
+<span class="material-symbols-outlined text-[15px] opacity-0 group-hover:opacity-100 transition-opacity">open_in_new</span>
+</div>
+</div>
+<!-- Tue Empty -->
+<div class="bg-surface-container-low/20 rounded-md"></div>
+<!-- Wed 09:00 - 10:30: CS301 Tutorial -->
+<div class="relative bg-surface-container-low rounded-lg p-space-sm shadow-xs flex flex-col justify-between group cursor-pointer hover:bg-surface-container-high transition-all">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-on-surface-variant rounded-l-lg"></div>
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-sm text-label-sm font-bold text-on-surface bg-surface-container-lowest px-1.5 py-0.5 rounded shadow-2xs">CS301-T</span>
+<span class="font-label-sm text-label-sm text-outline">09:00 - 10:30</span>
+</div>
+<div class="min-w-0 my-1">
+<div class="font-title-md text-title-md text-on-surface font-semibold truncate leading-tight">Algorithms Tutorial</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5 truncate">
+<span class="material-symbols-outlined text-[13px]">meeting_room</span> Room 102 • Dr. E. Reed
+                </div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-1">
+<span class="text-on-surface-variant">34 Enrolled</span>
+<span class="material-symbols-outlined text-[15px] opacity-0 group-hover:opacity-100 transition-opacity">open_in_new</span>
+</div>
+</div>
+<!-- Thu Empty -->
+<div class="bg-surface-container-low/20 rounded-md"></div>
+<!-- Fri Empty -->
+<div class="bg-surface-container-low/20 rounded-md"></div>
+</div>
+<!-- Time Row: 10:00 -->
+<div class="grid grid-cols-6 gap-space-xs min-h-[82px] rounded-lg p-space-2xs">
+<div class="font-numeric-table text-numeric-table text-outline pt-1 pl-space-sm">10:00</div>
+<!-- Mon Empty -->
+<div class="bg-surface-container-low/20 rounded-md"></div>
+<!-- Tue Empty -->
+<div class="bg-surface-container-low/20 rounded-md"></div>
+<!-- Wed Empty -->
+<div class="bg-surface-container-low/20 rounded-md"></div>
+<!-- Thu Empty -->
+<div class="bg-surface-container-low/20 rounded-md"></div>
+<!-- Fri 10:00 - 12:00: CS608 Graduate Research Seminar -->
+<div class="relative bg-surface-container-low rounded-lg p-space-sm shadow-xs flex flex-col justify-between group cursor-pointer hover:bg-surface-container-high transition-all">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary rounded-l-lg"></div>
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-sm text-label-sm font-bold text-on-surface bg-surface-container-lowest px-1.5 py-0.5 rounded shadow-2xs">CS608</span>
+<span class="font-label-sm text-label-sm text-outline">10:00 - 12:00</span>
+</div>
+<div class="min-w-0 my-1">
+<div class="font-title-md text-title-md text-on-surface font-semibold truncate leading-tight">Grad Research Seminar</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5 truncate">
+<span class="material-symbols-outlined text-[13px]">domain</span> Boardroom Alpha • Prof. Sterling
+                </div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-1">
+<span class="text-on-surface-variant">Postgrad Focus</span>
+<span class="material-symbols-outlined text-[15px] opacity-0 group-hover:opacity-100 transition-opacity">open_in_new</span>
+</div>
+</div>
+</div>
+<!-- Time Row: 11:00 -->
+<div class="grid grid-cols-6 gap-space-xs min-h-[82px] rounded-lg p-space-2xs">
+<div class="font-numeric-table text-numeric-table text-outline pt-1 pl-space-sm">11:00</div>
+<!-- Mon Empty -->
+<div class="bg-surface-container-low/20 rounded-md"></div>
+<!-- Tue 11:00 - 12:30: CS342 Database Systems (Lab) -->
+<div class="relative bg-surface-container-low rounded-lg p-space-sm shadow-xs flex flex-col justify-between group cursor-pointer hover:bg-surface-container-high transition-all">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-outline rounded-l-lg"></div>
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-sm text-label-sm font-bold text-on-surface bg-surface-container-lowest px-1.5 py-0.5 rounded shadow-2xs">CS342-L</span>
+<span class="font-label-sm text-label-sm text-outline">11:00 - 12:30</span>
+</div>
+<div class="min-w-0 my-1">
+<div class="font-title-md text-title-md text-on-surface font-semibold truncate leading-tight">Database Systems Lab</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5 truncate">
+<span class="material-symbols-outlined text-[13px]">computer</span> Comp Lab 2 • Dr. T. Al-Mansoor
+                </div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-1">
+<span class="text-on-surface-variant">Sec A (34 Enr)</span>
+<span class="material-symbols-outlined text-[15px] opacity-0 group-hover:opacity-100 transition-opacity">open_in_new</span>
+</div>
+</div>
+<!-- Wed 11:30 - 13:00: MATH210 Linear Algebra -->
+<div class="relative bg-surface-container-low rounded-lg p-space-sm shadow-xs flex flex-col justify-between group cursor-pointer hover:bg-surface-container-high transition-all">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary rounded-l-lg"></div>
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-sm text-label-sm font-bold text-on-surface bg-surface-container-lowest px-1.5 py-0.5 rounded shadow-2xs">MATH210</span>
+<span class="font-label-sm text-label-sm text-outline">11:30 - 13:00</span>
+</div>
+<div class="min-w-0 my-1">
+<div class="font-title-md text-title-md text-on-surface font-semibold truncate leading-tight">Linear Algebra &amp; Opt.</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5 truncate">
+<span class="material-symbols-outlined text-[13px]">location_on</span> Hall 101 • Prof. M. Gupta
+                </div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-1">
+<span class="text-on-surface-variant">Core Cohort</span>
+<span class="material-symbols-outlined text-[15px] opacity-0 group-hover:opacity-100 transition-opacity">open_in_new</span>
+</div>
+</div>
+<!-- Thu 11:00 - 12:30: CS342 Database Systems (Lecture) -->
+<div class="relative bg-surface-container-low rounded-lg p-space-sm shadow-xs flex flex-col justify-between group cursor-pointer hover:bg-surface-container-high transition-all">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary rounded-l-lg"></div>
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-sm text-label-sm font-bold text-on-surface bg-surface-container-lowest px-1.5 py-0.5 rounded shadow-2xs">CS342</span>
+<span class="font-label-sm text-label-sm text-outline">11:00 - 12:30</span>
+</div>
+<div class="min-w-0 my-1">
+<div class="font-title-md text-title-md text-on-surface font-semibold truncate leading-tight">Database Systems</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5 truncate">
+<span class="material-symbols-outlined text-[13px]">location_on</span> LH 4B • Dr. T. Al-Mansoor
+                </div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-1">
+<span class="text-on-surface-variant">68 Enrolled</span>
+<span class="material-symbols-outlined text-[15px] opacity-0 group-hover:opacity-100 transition-opacity">open_in_new</span>
+</div>
+</div>
+<!-- Fri Seminar Extension -->
+<div class="bg-surface-container-low/20 rounded-md"></div>
+</div>
+<!-- Time Row: 12:00 (Lunch Period) -->
+<div class="grid grid-cols-6 gap-space-xs min-h-[48px] rounded-lg p-space-2xs bg-surface-container-low/20">
+<div class="font-numeric-table text-numeric-table text-outline pt-1 pl-space-sm">12:00</div>
+<div class="col-span-5 flex items-center justify-center font-label-sm text-label-sm text-outline tracking-wider uppercase">
+              • Academic Recess / Midday Common Slot •
+            </div>
+</div>
+<!-- Time Row: 13:00 -->
+<div class="grid grid-cols-6 gap-space-xs min-h-[58px] rounded-lg hover:bg-surface-container-low/40 transition-colors p-space-2xs">
+<div class="font-numeric-table text-numeric-table text-outline pt-1 pl-space-sm">13:00</div>
+<div class="col-span-5 bg-surface-container-low/20 rounded-md"></div>
+</div>
+<!-- Time Row: 14:00 (Peak Afternoon Scheduling & Active Conflict Slot) -->
+<div class="grid grid-cols-6 gap-space-xs min-h-[96px] rounded-lg p-space-2xs">
+<div class="font-numeric-table text-numeric-table text-outline pt-1 pl-space-sm">14:00</div>
+<!-- Mon 14:00 - 15:30: CS402 Distributed Systems (Currently Selected in Inspector) -->
+<div class="relative bg-surface-container-high rounded-lg p-space-sm shadow-md flex flex-col justify-between group cursor-pointer transition-all">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary rounded-l-lg"></div>
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-sm text-label-sm font-bold text-on-surface bg-surface-container-lowest px-1.5 py-0.5 rounded shadow-2xs">CS402</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">14:00 - 15:30</span>
+</div>
+<div class="min-w-0 my-1">
+<div class="font-title-md text-title-md text-on-surface font-bold truncate leading-tight">Distributed Systems</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5 truncate">
+<span class="material-symbols-outlined text-[13px] text-secondary">location_on</span> LT C • Prof. D. Sterling
+                </div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-1">
+<span class="font-semibold text-secondary">Active Inspector Selection</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">arrow_forward</span>
+</div>
+</div>
+<!-- Tue 14:30 - 16:00: CS205 Advanced Data Structures Lab -->
+<div class="relative bg-surface-container-low rounded-lg p-space-sm shadow-xs flex flex-col justify-between group cursor-pointer hover:bg-surface-container-high transition-all">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-outline rounded-l-lg"></div>
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-sm text-label-sm font-bold text-on-surface bg-surface-container-lowest px-1.5 py-0.5 rounded shadow-2xs">CS205-L</span>
+<span class="font-label-sm text-label-sm text-outline">14:30 - 16:00</span>
+</div>
+<div class="min-w-0 my-1">
+<div class="font-title-md text-title-md text-on-surface font-semibold truncate leading-tight">Adv. Data Structures Lab</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5 truncate">
+<span class="material-symbols-outlined text-[13px]">computer</span> Room 304 (Systems Lab)
+                </div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-1">
+<span class="text-on-surface-variant">Prof. Sterling</span>
+<span class="material-symbols-outlined text-[15px] opacity-0 group-hover:opacity-100 transition-opacity">open_in_new</span>
+</div>
+</div>
+<!-- Wed Empty -->
+<div class="bg-surface-container-low/20 rounded-md"></div>
+<!-- Thu 14:00 - 15:30: CONFLICT DETECTED BLOCK -->
+<div class="relative bg-error-container text-on-error-container rounded-lg p-space-sm shadow-md flex flex-col justify-between cursor-pointer animate-pulse transition-all">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary rounded-l-lg"></div>
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-sm text-label-sm font-bold bg-secondary text-on-secondary px-1.5 py-0.5 rounded uppercase">Conflict</span>
+<span class="font-label-sm text-label-sm font-bold text-error">14:00 - 15:30</span>
+</div>
+<div class="min-w-0 my-1">
+<div class="font-title-md text-title-md text-error font-bold leading-tight">CS205 vs EE310 Double Book!</div>
+<div class="font-body-sm text-body-sm text-error flex items-center gap-1 mt-0.5 truncate">
+<span class="material-symbols-outlined text-[14px]">error</span> Room 304 Overlap
+                </div>
+</div>
+<div class="flex items-center justify-between text-error font-label-sm text-label-sm pt-1 font-bold">
+<span>Action Needed</span>
+<span class="material-symbols-outlined text-[16px]">priority_high</span>
+</div>
+</div>
+<!-- Fri 14:00 - 16:00: Department Faculty Colloquium -->
+<div class="relative bg-surface-container-low rounded-lg p-space-sm shadow-xs flex flex-col justify-between group cursor-pointer hover:bg-surface-container-high transition-all">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary rounded-l-lg"></div>
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-sm text-label-sm font-bold text-on-surface bg-surface-container-lowest px-1.5 py-0.5 rounded shadow-2xs">COLLOQ</span>
+<span class="font-label-sm text-label-sm text-outline">14:00 - 16:00</span>
+</div>
+<div class="min-w-0 my-1">
+<div class="font-title-md text-title-md text-on-surface font-semibold truncate leading-tight">Faculty Colloquium</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5 truncate">
+<span class="material-symbols-outlined text-[13px]">groups</span> Auditorium 1 • All Dept
+                </div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-1">
+<span class="text-on-surface-variant">Open Attendance</span>
+<span class="material-symbols-outlined text-[15px] opacity-0 group-hover:opacity-100 transition-opacity">open_in_new</span>
+</div>
+</div>
+</div>
+<!-- Time Row: 16:00 -->
+<div class="grid grid-cols-6 gap-space-xs min-h-[58px] rounded-lg hover:bg-surface-container-low/40 transition-colors p-space-2xs">
+<div class="font-numeric-table text-numeric-table text-outline pt-1 pl-space-sm">16:00</div>
+<div class="col-span-5 bg-surface-container-low/20 rounded-md"></div>
+</div>
+<!-- Time Row: 17:00 -->
+<div class="grid grid-cols-6 gap-space-xs min-h-[58px] rounded-lg hover:bg-surface-container-low/40 transition-colors p-space-2xs">
+<div class="font-numeric-table text-numeric-table text-outline pt-1 pl-space-sm">17:00</div>
+<div class="col-span-5 bg-surface-container-low/20 rounded-md"></div>
+</div>
+</div>
+</div>
+<!-- Right Column: Schedule Inspector / Session Drawer (3 Columns wide on XL) -->
+<div class="xl:col-span-3 space-y-space-md">
+<!-- Active Selected Session Inspector Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col space-y-space-md relative overflow-hidden">
+<!-- Top Accent Header Indicator -->
+<div class="flex items-center justify-between">
+<span class="px-space-sm py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+              Session Inspector
+            </span>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Selected Node</span>
+</div>
+</div>
+<!-- Session Main Identification -->
+<div class="space-y-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-primary text-on-primary font-bold">CS402</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Section A • Core Module</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Distributed Systems Architecture</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              In-depth analysis of consensus protocols, RPC mechanics, distributed transactions, and cloud primitives.
+            </p>
+</div>
+<!-- Session Temporal Specs -->
+<div class="bg-surface-container-low rounded-lg p-space-md space-y-space-xs">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">schedule</span> Slot Timing
+              </span>
+<span class="font-title-md text-title-md text-on-surface">14:00 - 15:30 (90 min)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">repeat</span> Recurrence
+              </span>
+<span class="text-on-surface font-medium">Mon &amp; Thu Weekly</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">fact_check</span> Attendance Rate
+              </span>
+<span class="font-title-md text-title-md text-on-surface">91.8% Validated</span>
+</div>
+</div>
+<!-- Facility & AV Capabilities -->
+<div class="space-y-space-xs">
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Facility Specifications</div>
+<div class="bg-surface-container-low rounded-lg p-space-md space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Lecture Theatre C</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-medium">Tiered Amphitheater</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>Maximum Capacity</span>
+<span class="font-semibold text-on-surface">120 Seats (56% Fill)</span>
+</div>
+<div class="pt-space-2xs space-y-1">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px] text-secondary">videocam</span>
+<span>Dual 4K Laser Projectors + Presenter Tracker</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px] text-secondary">mic</span>
+<span>Ceiling Beamforming Mic Array (Operational)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Faculty Instructor Profile -->
+<div class="space-y-space-xs">
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Assigned Faculty</div>
+<div class="flex items-center gap-space-md bg-surface-container-low p-space-sm rounded-lg">
+<img class="w-11 h-11 rounded-full object-cover shrink-0" data-alt="Close up professional portrait of a distinguished university engineering professor in his late forties with glasses and academic attire, clean ambient academic lighting, high contrast corporate academic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGa1RQxq4IwPY9PpYU6B_Y46cb8m0OnRLZ_bKchEK9vQXMYanu09VqIKQBRoXbYlrMyPKwrlherxS7u8fQDek8dr3l5TPUwBCvw_KX-3Czwf8lXpGc1l21U5-3vNkuwt7aYQy44TtzcLOGV-8Hv-95GZ6Wg7HmrGvhA_T6kkGECXVQW5Yclh8vBsVuSwqJVbRzNMutCnK4GlAiMh_ct9EkSmlLrM7D6QUjHUkPr7JDF6esVbU9CTX7Gw"/>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Prof. David K. Sterling</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Associate Professor &amp; Chair</span>
+<span class="font-label-sm text-label-sm text-outline">d.sterling@universityos.edu</span>
+</div>
+</div>
+</div>
+<!-- Cohort Registration Data -->
+<div class="space-y-space-xs">
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Enrolled Cohort</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-outline">school</span>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Yr 3 B.Sc. CompSci</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Major Specialization Core</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-numeric-metric text-numeric-metric text-on-surface leading-none">68</div>
+<div class="font-label-sm text-label-sm text-outline">Students</div>
+</div>
+</div>
+</div>
+<!-- Session Quick Action Suite -->
+<div class="pt-space-xs space-y-space-xs">
+<button class="w-full h-[38px] px-space-md bg-surface-container text-on-surface hover:bg-surface-variant transition-colors rounded-lg font-title-md text-title-md flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">edit_calendar</span>
+<span>Edit Time or Venue</span>
+</button>
+<button class="w-full h-[38px] px-space-md bg-surface-container text-on-surface hover:bg-surface-variant transition-colors rounded-lg font-title-md text-title-md flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">qr_code_2</span>
+<span>Assign Substitute Lecturer</span>
+</button>
+<button class="w-full h-[38px] px-space-md bg-surface-container-lowest text-error hover:bg-error-container transition-colors rounded-lg font-title-md text-title-md flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">event_busy</span>
+<span>Cancel Session &amp; Broadcast</span>
+</button>
+</div>
+</div>
+<!-- Mini Utilization Graphic Widget -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Weekly Department Load</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">142 Total Hrs</span>
+</div>
+<!-- Inline Sparkline Distribution SVG -->
+<div class="w-full h-16 flex items-end gap-1.5 pt-2">
+<div class="flex-1 bg-surface-container hover:bg-secondary transition-colors rounded-t h-[65%]" title="Mon: 28 hrs"></div>
+<div class="flex-1 bg-surface-container hover:bg-secondary transition-colors rounded-t h-[90%]" title="Tue: 36 hrs"></div>
+<div class="flex-1 bg-surface-container hover:bg-secondary transition-colors rounded-t h-[75%]" title="Wed: 30 hrs"></div>
+<div class="flex-1 bg-surface-container hover:bg-secondary transition-colors rounded-t h-[95%]" title="Thu: 38 hrs"></div>
+<div class="flex-1 bg-surface-container hover:bg-secondary transition-colors rounded-t h-[40%]" title="Fri: 16 hrs"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-outline px-1">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Room Utilization Efficiency & Capacity Summary Bar -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col lg:flex-row items-center justify-between gap-space-md">
+<!-- Left: Key Metric Stat -->
+<div class="flex items-center gap-space-lg flex-wrap">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">bar_chart</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-numeric-metric text-numeric-metric text-on-surface leading-tight">84.2%</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold">
+                +3.1% vs W8
+              </span>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Room Utilization Across 32 Classrooms &amp; Labs</div>
+</div>
+</div>
+<div class="h-8 w-px bg-surface-variant hidden md:block"></div>
+<!-- Submetric: Peak Hours -->
+<div class="space-y-0.5">
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Peak Demand Window</div>
+<div class="font-title-md text-title-md text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">schedule</span>
+<span>10:00 - 14:00 Daily</span>
+</div>
+</div>
+<div class="h-8 w-px bg-surface-variant hidden md:block"></div>
+<!-- Submetric: Facility Health -->
+<div class="space-y-0.5">
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Audio-Visual Health</div>
+<div class="font-title-md text-title-md text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>31 of 32 Auditoriums Online</span>
+</div>
+</div>
+</div>
+<!-- Right: Secondary Quick Links / Facility Nav -->
+<div class="flex items-center gap-space-xs shrink-0 w-full lg:w-auto justify-end">
+<button class="px-space-md py-2 bg-surface-container text-on-surface hover:bg-surface-variant transition-colors rounded-lg font-title-md text-title-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">analytics</span>
+<span>Utilization Audit Report</span>
+</button>
+<button class="px-space-md py-2 bg-surface-container text-on-surface hover:bg-surface-variant transition-colors rounded-lg font-title-md text-title-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Room Constraints</span>
+</button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

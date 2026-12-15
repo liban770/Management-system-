@@ -1,0 +1,76 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}Dashboard{% endblock %}
+{% block crumb %}Overview{% endblock %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ institution.name }}</h1>
+    <p>{% if semester %}{{ semester }} · {% endif %}Welcome back, {{ request.user.first_name }}.</p>
+  </div>
+  <div class="actions">
+    {% if can_students %}<a class="btn btn-outline" href="{% url 'students:list' %}"><span class="material-symbols-outlined">school</span> Students</a>{% endif %}
+    {% if can_verification %}<a class="btn btn-outline" href="{% url 'verification:ledger' %}"><span class="material-symbols-outlined">fingerprint</span> Verification</a>{% endif %}
+    {% if can_finance %}<a class="btn btn-outline" href="{% url 'finance:ledger' %}"><span class="material-symbols-outlined">payments</span> Finance</a>{% endif %}
+    {% if can_affairs %}<a class="btn btn-outline" href="{% url 'affairs:ledger' %}"><span class="material-symbols-outlined">diversity_3</span> Affairs</a>{% endif %}
+    {% if can_admissions %}<a class="btn btn-primary" href="{% url 'admissions:list' %}"><span class="material-symbols-outlined">how_to_reg</span> Admissions</a>{% endif %}
+  </div>
+</div>
+
+<div class="grid g-4">
+  <div class="card metric"><div class="label">Active students <span class="material-symbols-outlined">school</span></div><div class="value num">{{ active_students }}</div><div class="sub">{{ programs }} active programs across faculties</div></div>
+  <div class="card metric"><div class="label">Pending admissions <span class="material-symbols-outlined">how_to_reg</span></div><div class="value num">{{ pending_admissions }}</div><div class="sub">{{ awaiting_enrollment }} accepted, awaiting enrollment</div></div>
+  <div class="card metric"><div class="label">Active welfare cases <span class="material-symbols-outlined">diversity_3</span></div><div class="value num">{{ active_affairs }}</div><div class="sub">{{ pending_registrations }} reg approvals &middot; {{ pending_sheets }} open grade sheets</div></div>
+  <div class="card metric"><div class="label">Verified credentials <span class="material-symbols-outlined">verified_user</span></div><div class="value num">{{ verified_creds }}</div><div class="sub">Outstanding AR: ${{ fin_kpis.outstanding_ar|floatformat:2 }}</div></div>
+</div>
+
+<div class="grid g-main" style="margin-top:24px">
+  <div class="stack">
+    <div class="card">
+      <div class="card-head"><div><h2>Students by faculty</h2><p>Count of students on record. Not an official statistic.</p></div></div>
+      {% if chart_faculty.data %}<div class="chart-box"><canvas id="facultyChart" aria-label="Students by faculty" role="img"></canvas></div>
+      {% else %}<div class="empty">No faculty data yet.</div>{% endif %}
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Recent applications</h2>{% if can_admissions %}<a class="btn btn-ghost sm" href="{% url 'admissions:list' %}">View all</a>{% endif %}</div>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Applicant</th><th>Program</th><th>Number</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for a in recent_apps %}
+          <tr><td>{% if can_admissions %}<a href="{% url 'admissions:detail' a.pk %}"><b>{{ a.full_name }}</b></a>{% else %}<b>{{ a.full_name }}</b>{% endif %}</td><td>{{ a.desired_program.code }}</td><td>{{ a.application_number }}</td>
+              <td><span class="badge {{ a.status|badge_class }}">{{ a.get_status_display }}</span></td></tr>
+        {% empty %}<tr><td colspan="4"><div class="empty">No pending applications.</div></td></tr>{% endfor %}
+        </tbody></table></div>
+    </div>
+  </div>
+  <div class="stack">
+    <div class="card">
+      <div class="card-head"><div><h2>Student status</h2><p>Distribution of enrollment status</p></div></div>
+      {% if chart_status.data %}<div class="chart-box" style="height:220px"><canvas id="statusChart" aria-label="Student status" role="img"></canvas></div>
+      {% else %}<div class="empty">No students yet.</div>{% endif %}
+    </div>
+    {% if events %}
+    <div class="card">
+      <div class="card-head"><h2>Audit stream</h2><a class="btn btn-ghost sm" href="{% url 'audit:list' %}">View log</a></div>
+      <ul class="timeline">
+        {% for e in events %}<li><b>{{ e.action }}</b><div class="muted">{{ e.actor_email|default:"system" }} · {{ e.created_at|date:"d M H:i" }}</div></li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+{{ chart_faculty|json_script:"d-faculty" }}{{ chart_status|json_script:"d-status" }}
+<script>
+(function(){
+  if (!window.Chart) return;
+  var ink='#111111', red='#e53935';
+  var f=JSON.parse(document.getElementById('d-faculty').textContent), s=JSON.parse(document.getElementById('d-status').textContent);
+  var fe=document.getElementById('facultyChart');
+  if(fe) new Chart(fe,{type:'bar',data:{labels:f.labels,datasets:[{data:f.data,backgroundColor:ink,borderRadius:4}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0},grid:{color:'#eee'}},x:{grid:{display:false}}}}});
+  var se=document.getElementById('statusChart');
+  if(se) new Chart(se,{type:'doughnut',data:{labels:s.labels,datasets:[{data:s.data,backgroundColor:[ink,red,'#737373','#d97706','#16a34a','#2563eb','#a3a3a3'],borderWidth:0}]},options:{maintainAspectRatio:false,cutout:'68%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}}}}});
+})();
+</script>
+{% endblock %}

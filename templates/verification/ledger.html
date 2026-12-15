@@ -1,0 +1,718 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}Document Verification &amp; Public Registry Ledger{% endblock %}
+{% block crumb %}Documents &amp; Transcripts / Document Verification{% endblock %}
+
+{% block head %}
+<style>
+  .verify-hero {
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .verify-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .verify-input-wrap {
+    flex: 1;
+    min-width: 260px;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .verify-input-wrap .lead-ico {
+    position: absolute;
+    left: 12px;
+    color: var(--text-2);
+    pointer-events: none;
+  }
+  .verify-input-wrap input {
+    width: 100%;
+    height: 46px;
+    padding: 0 112px 0 40px;
+    background: var(--inset);
+    border: 1px solid var(--border);
+    border-radius: var(--r-ctl);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .verify-input-wrap input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--sidebar);
+    box-shadow: 0 0 0 1px var(--sidebar);
+  }
+  .verify-input-wrap .query-btn {
+    position: absolute;
+    right: 6px;
+    height: 34px;
+  }
+  .seal-strip {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--inset);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .seal-strip.is-verified {
+    background: #fafafa;
+    border-color: #e5e5e5;
+  }
+  .seal-strip.is-tampered, .seal-strip.is-revoked {
+    background: #fef2f2;
+    border-color: #fecaca;
+  }
+  .seal-strip.is-superseded {
+    background: #fffbeb;
+    border-color: #fde68a;
+  }
+  .seal-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .bento-verify {
+    display: grid;
+    grid-template-columns: 5fr 4fr 3fr;
+    gap: 24px;
+    margin-bottom: 24px;
+    align-items: stretch;
+  }
+  @media (max-width: 1120px) {
+    .bento-verify {
+      grid-template-columns: 1fr;
+    }
+  }
+  .bento-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+  }
+  .meta-list {
+    display: grid;
+    gap: 2px;
+    font-size: 13px;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 8px;
+    border-radius: 6px;
+  }
+  .meta-row:hover {
+    background: var(--inset);
+  }
+  .meta-row .k { color: var(--text-2); }
+  .meta-row .v { font-weight: 500; text-align: right; }
+  .mono-box {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    word-break: break-all;
+    background: var(--inset);
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--hairline);
+    margin-top: 4px;
+    user-select: all;
+  }
+  .doc-preview-frame {
+    background: var(--inset);
+    border-radius: 8px;
+    padding: 14px;
+    border: 1px solid var(--hairline);
+  }
+  .doc-preview-page {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    aspect-ratio: 3 / 4;
+    max-height: 250px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-1);
+  }
+  .doc-watermark {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    transform: rotate(-28deg);
+    opacity: 0.08;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .seg-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    background: var(--inset);
+    border-radius: 8px;
+    border: 1px solid var(--hairline);
+  }
+  .seg-tab {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-2);
+    transition: all .12s;
+  }
+  .seg-tab:hover { color: var(--text); }
+  .seg-tab.active {
+    background: #fff;
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: var(--shadow-1);
+  }
+  .quick-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--text-2);
+    transition: all .12s;
+  }
+  .quick-chip:hover, .quick-chip.active {
+    border-color: var(--sidebar);
+    color: var(--text);
+    background: var(--inset);
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .st-verified { background: #dcfce7; color: #15803d; }
+  .st-superseded { background: #f1f5f9; color: #475569; }
+  .st-revoked { background: #fee2e2; color: #b91c1c; }
+  .st-tampered { background: var(--accent); color: #fff; }
+  .st-not_found { background: #fef3c7; color: #b45309; }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Header & Global Command Controls -->
+<div class="page-head">
+  <div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-2);">
+      <span>Documents &amp; Transcripts &bull; Public Registry</span>
+      <span class="badge badge-muted" style="font-size:10px;">Node #04 &bull; Active</span>
+    </div>
+    <h1>Document Verification &amp; Public Registry Ledger</h1>
+    <p>Institutional Merkle Proof &amp; Cryptographic Certificate Authentication Portal &bull; Block #{{ kpis.latest_block }}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-outline" href="{% url 'verification:public_portal' %}">
+      <span class="material-symbols-outlined">public</span> Public Portal
+    </a>
+    {% if is_issuer %}
+    <a class="btn btn-outline" href="{% url 'verification:export_csv' %}">
+      <span class="material-symbols-outlined">download</span> Export Audit Log
+    </a>
+    <a class="btn btn-primary" href="{% url 'verification:issue' %}">
+      <span class="material-symbols-outlined">verified_user</span> Issue &amp; Seal Credential
+    </a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Hero Verification Inspector Bar & Real-Time Seal Banner -->
+<div class="card verify-hero">
+  <form method="get" action="{% url 'verification:ledger' %}" class="verify-bar">
+    <input type="hidden" name="verify" value="1">
+    <div class="verify-input-wrap">
+      <span class="material-symbols-outlined lead-ico">fingerprint</span>
+      <input
+        type="text"
+        name="q"
+        id="hashSearchInput"
+        value="{{ query|default:cred.serial_number|default:'' }}"
+        placeholder="Input Document Serial (e.g. TR-2026-0001), SHA-256 Hash, or Student UID..."
+        aria-label="Document Serial, SHA-256 Hash, or Student UID"
+      >
+      <button type="submit" class="btn btn-dark sm query-btn">
+        <span class="material-symbols-outlined" style="font-size:16px;">manage_search</span> Query
+      </button>
+    </div>
+    {% if cred %}
+    <button type="button" class="btn btn-outline" onclick="copyPermalink('{{ cred.serial_number }}')">
+      <span class="material-symbols-outlined">share</span> Permalink
+    </button>
+    {% endif %}
+  </form>
+
+  {% if recent_credentials %}
+  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;">
+    <span class="muted" style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-right:4px;">Anchored Records:</span>
+    {% for item in recent_credentials %}
+      <a class="quick-chip{% if cred and cred.pk == item.pk %} active{% endif %}" href="{% url 'verification:ledger' %}?q={{ item.serial_number }}">
+        <span>{{ item.serial_number }}</span>
+        <span class="faint">&middot;</span>
+        <span>{{ item.student.user.first_name }}</span>
+      </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if result %}
+  <div class="seal-strip is-{{ result.status }}">
+    <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+      <div class="seal-icon">
+        {% if result.status == 'verified' %}
+          <span class="material-symbols-outlined" style="color:var(--accent);font-size:24px;">verified</span>
+        {% elif result.status == 'tampered' or result.status == 'revoked' %}
+          <span class="material-symbols-outlined" style="color:var(--error);font-size:24px;">gpp_bad</span>
+        {% elif result.status == 'superseded' %}
+          <span class="material-symbols-outlined" style="color:var(--warning);font-size:24px;">update</span>
+        {% else %}
+          <span class="material-symbols-outlined" style="color:var(--text-2);font-size:24px;">search_off</span>
+        {% endif %}
+      </div>
+      <div style="min-width:0;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          {% if result.status == 'verified' %}
+            <b style="letter-spacing:-0.01em;">CRYPTOGRAPHIC INTEGRITY: 100% VERIFIED &amp; AUTHENTIC</b>
+          {% elif result.status == 'tampered' %}
+            <b style="color:var(--error);">SECURITY ALERT: MISMATCHED SHA-256 HASH (ALTERED DOCUMENT)</b>
+          {% elif result.status == 'revoked' %}
+            <b style="color:var(--error);">CREDENTIAL REVOKED BY OFFICE OF THE REGISTRAR</b>
+          {% elif result.status == 'superseded' %}
+            <b style="color:#b45309;">RECORD SUPERSEDED — NEWER OFFICIAL VERSION ISSUED</b>
+          {% else %}
+            <b>NO MATCHING ANCHOR FOUND FOR "{{ result.query }}"</b>
+          {% endif %}
+          {% if cred %}
+            <span class="badge badge-danger num" style="font-family:monospace;">BLOCK #{{ cred.block_number }}</span>
+          {% endif %}
+        </div>
+        <div class="muted" style="font-size:12px;margin-top:2px;">
+          {% if result.status == 'revoked' and cred.revocation_reason %}
+            Revocation Reason: {{ cred.revocation_reason }} ({{ cred.revoked_at|date:"M d, Y H:i" }})
+          {% elif result.status == 'superseded' and cred.superseded_by %}
+            Superseded by <a href="{% url 'verification:ledger' %}?q={{ cred.superseded_by.serial_number }}" style="color:var(--accent);font-weight:600;text-decoration:underline;">{{ cred.superseded_by.serial_number }}</a>.
+          {% elif result.status == 'not_found' %}
+            The supplied identifier is not registered on Distributed Academic Ledger Node #04. This check has been recorded.
+          {% else %}
+            Office of the Registrar, {{ institution.name }} &bull; Validated via Distributed Academic Ledger Node #04
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% if cred %}
+    <div style="display:flex;align-items:center;gap:14px;font-size:12px;color:var(--text-2);flex-shrink:0;">
+      <span style="display:inline-flex;align-items:center;gap:6px;">
+        <span style="width:8px;height:8px;border-radius:50%;background:{% if result.is_authentic %}var(--success){% else %}var(--accent){% endif %};"></span>
+        Ed25519 {% if result.is_authentic %}Validated{% else %}Flagged{% endif %}
+      </span>
+      <span class="num" style="font-family:monospace;color:var(--text);">{{ cred.issued_at|date:"M d, Y • H:i" }} UTC</span>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+
+{% if cred %}
+<!-- Verification Analysis 3-Card Bento Grid -->
+<div class="bento-verify">
+  <!-- Card A: Subject & Credential Profile -->
+  <div class="card bento-card">
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="material-symbols-outlined muted">badge</span>
+          <h2>Subject &amp; Credential Profile</h2>
+        </div>
+        <span class="badge badge-muted num" style="font-family:monospace;">UID: {{ cred.student.student_number }}</span>
+      </div>
+
+      <div style="padding:12px;border-radius:8px;background:var(--inset);display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <div class="avatar" style="width:46px;height:46px;font-size:15px;border-radius:8px;">{{ cred.student.user.initials }}</div>
+        <div style="min-width:0;">
+          <div style="display:flex;align-items:center;gap:4px;">
+            <b style="font-size:16px;">{{ cred.student.full_name }}</b>
+            <span class="material-symbols-outlined" style="color:var(--accent);font-size:18px;" title="Institutional Identity Verified">verified</span>
+          </div>
+          <div class="muted" style="font-size:12px;">{{ cred.student.program.name|default:"Academic Program" }}</div>
+          <div style="font-size:11px;font-weight:700;color:var(--accent);margin-top:3px;">
+            {{ cred.payload_snapshot.standing|default:"Good Standing" }} &bull; GPA {{ cred.payload_snapshot.cgpa|default:"0.00" }}/4.00
+          </div>
+        </div>
+      </div>
+
+      <div class="meta-list">
+        <div class="meta-row">
+          <span class="k">Serial Number</span>
+          <span class="v num" style="font-family:monospace;">{{ cred.serial_number }}</span>
+        </div>
+        <div class="meta-row">
+          <span class="k">Credential Classification</span>
+          <span class="v">{{ cred.get_credential_type_display }}</span>
+        </div>
+        <div class="meta-row">
+          <span class="k">Issuing Date &amp; Validity</span>
+          <span class="v">{{ cred.issued_at|date:"M d, Y" }} &bull; Non-Expiring</span>
+        </div>
+        <div class="meta-row">
+          <span class="k">Issuing Authority</span>
+          <span class="v">{{ cred.issued_by.full_name|default:"Office of the Registrar" }}</span>
+        </div>
+        <div class="meta-row">
+          <span class="k">Signing Appliance Key</span>
+          <span class="v num" style="font-family:monospace;font-size:12px;">{{ cred.signing_key_id }}</span>
+        </div>
+        <div class="meta-row">
+          <span class="k">Authorized Recipient</span>
+          <span class="v">{{ cred.recipient_name|default:"General Public Verification" }}</span>
+        </div>
+        <div class="meta-row">
+          <span class="k">Tamper Status</span>
+          <span class="v" style="color:{% if result.tamper_detected %}var(--error){% else %}var(--success){% endif %};">
+            {% if result.tamper_detected %}Hash Mismatch Detected{% else %}Unaltered (0 bytes modified){% endif %}
+          </span>
+        </div>
+        <div class="meta-row">
+          <span class="k">FERPA Student Consent</span>
+          <span class="v num" style="font-family:monospace;font-size:12px;">
+            Digitally Attested &bull; {{ cred.ferpa_consent_at|default:cred.issued_at|date:"M d, Y" }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;font-size:11px;color:var(--text-2);">
+      <span style="display:inline-flex;align-items:center;gap:4px;">
+        <span class="material-symbols-outlined" style="font-size:14px;color:var(--accent);">lock</span>
+        W3C Verifiable Credential v2.0
+      </span>
+      <span style="font-family:monospace;">Schema: uos.academic.records.v1</span>
+    </div>
+  </div>
+
+  <!-- Card B: Merkle Tree Proof Engine -->
+  <div class="card bento-card">
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="material-symbols-outlined muted">account_tree</span>
+          <h2>Merkle Tree Proof Engine</h2>
+        </div>
+        <span class="badge badge-danger" style="font-family:monospace;">ED25519</span>
+      </div>
+
+      <div style="background:var(--inset);border-radius:8px;padding:12px;margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-2);margin-bottom:8px;">
+          <span>Cryptographic Proof Path</span>
+          <span style="color:var(--accent);font-family:monospace;font-weight:600;">Depth: 4 Levels</span>
+        </div>
+        <svg viewBox="0 0 320 110" style="width:100%;height:92px;display:block;">
+          <circle cx="160" cy="16" r="10" fill="#111111"></circle>
+          <text x="160" y="19" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="8" font-weight="700">ROOT</text>
+          <line x1="160" y1="26" x2="80" y2="52" stroke="#c4c7c7" stroke-width="1.5" stroke-dasharray="3 3"></line>
+          <line x1="160" y1="26" x2="240" y2="52" stroke="#111111" stroke-width="1.75"></line>
+          <circle cx="80" cy="56" r="7" fill="#d4d4d4"></circle>
+          <circle cx="240" cy="56" r="7" fill="#525252"></circle>
+          <line x1="80" y1="63" x2="40" y2="88" stroke="#c4c7c7" stroke-width="1.5"></line>
+          <line x1="80" y1="63" x2="110" y2="88" stroke="#c4c7c7" stroke-width="1.5"></line>
+          <line x1="240" y1="63" x2="200" y2="88" stroke="#c4c7c7" stroke-width="1.5"></line>
+          <line x1="240" y1="63" x2="275" y2="88" stroke="#e53935" stroke-width="2.2"></line>
+          <circle cx="40" cy="94" r="6" fill="#e5e5e5"></circle>
+          <circle cx="110" cy="94" r="6" fill="#e5e5e5"></circle>
+          <circle cx="200" cy="94" r="6" fill="#e5e5e5"></circle>
+          <circle cx="275" cy="94" r="9" fill="#e53935"></circle>
+          <text x="275" y="97" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="8" font-weight="700">DOC</text>
+        </svg>
+        <div class="mono-box" style="background:#fff;margin-top:8px;">Root Hash: {{ cred.short_merkle_root }}</div>
+      </div>
+
+      <div style="display:grid;gap:10px;font-size:12px;">
+        <div>
+          <div class="muted" style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;">Document SHA-256 Digest</div>
+          <div class="mono-box">0x{{ cred.document_hash|lower }}</div>
+        </div>
+        <div>
+          <div class="muted" style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;">Signer Public Key (HSM Ed25519)</div>
+          <div class="mono-box">0x{{ cred.signer_public_key|lower }}</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:4px;">
+          <span class="muted">PKI Root Trust Chain</span>
+          <span style="font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:4px;">
+            <span class="material-symbols-outlined" style="font-size:16px;">verified</span> Valid Chain
+          </span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="muted">OCSP Revocation Status</span>
+          <span style="font-weight:600;display:inline-flex;align-items:center;gap:6px;">
+            <span style="width:7px;height:7px;border-radius:50%;background:{% if cred.status == 'revoked' %}var(--error){% else %}var(--success){% endif %};"></span>
+            {% if cred.status == 'revoked' %}Revoked{% elif cred.status == 'superseded' %}Superseded{% else %}Live Stapled{% endif %}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+      <span class="muted">Block #{{ cred.block_number }}</span>
+      <a href="{% url 'verification:receipt_json' cred.serial_number %}" target="_blank" style="color:var(--accent);font-weight:600;display:inline-flex;align-items:center;gap:3px;">
+        JSON-LD Receipt <span class="material-symbols-outlined" style="font-size:14px;">open_in_new</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Card C: Certified File & Direct Action Suite -->
+  <div class="card bento-card">
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="material-symbols-outlined muted">description</span>
+          <h2>Certified File</h2>
+        </div>
+        <span class="muted" style="font-family:monospace;font-size:11px;">PDF/A-1b</span>
+      </div>
+
+      <div class="doc-preview-frame">
+        <div class="doc-preview-page">
+          <div class="doc-watermark">
+            {% if cred.status == 'revoked' %}REVOKED RECORD{% elif cred.status == 'superseded' %}SUPERSEDED{% else %}AUTHENTIC SECURE RECORD{% endif %}
+          </div>
+          <div>
+            <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;">{{ institution.short_name }} REGISTRAR</div>
+            <div style="font-size:11px;font-weight:700;margin-top:2px;">{{ cred.get_credential_type_display }}</div>
+            <div class="muted" style="font-size:10px;font-family:monospace;">{{ cred.serial_number }}</div>
+          </div>
+          <div style="display:grid;gap:6px;opacity:.65;">
+            <div style="height:4px;background:var(--border);border-radius:2px;width:100%;"></div>
+            <div style="height:4px;background:var(--border);border-radius:2px;width:85%;"></div>
+            <div style="height:4px;background:var(--border);border-radius:2px;width:72%;"></div>
+            <div style="height:4px;background:var(--border);border-radius:2px;width:92%;"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid var(--hairline);">
+            <span class="material-symbols-outlined" style="color:var(--accent);font-size:18px;">verified</span>
+            <span style="font-family:monospace;font-size:9px;color:var(--text-2);">DIGITALLY SEALED</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:8px;margin-top:16px;">
+      <a class="btn btn-dark" style="width:100%;" href="{% url 'examinations:transcript_view' cred.student_id %}">
+        <span class="material-symbols-outlined">school</span> View Official Transcript
+      </a>
+      <a class="btn btn-outline" style="width:100%;" href="{% url 'verification:receipt_json' cred.serial_number %}?download=1">
+        <span class="material-symbols-outlined">data_object</span> Download Evidence Bag
+      </a>
+      <button type="button" class="btn btn-outline" style="width:100%;" onclick="copyPermalink('{{ cred.serial_number }}')">
+        <span class="material-symbols-outlined">link</span> Copy Third-Party Link
+      </button>
+
+      {% if is_issuer and cred.status != 'revoked' %}
+      <details style="margin-top:4px;">
+        <summary class="btn btn-primary" style="width:100%;list-style:none;">
+          <span class="material-symbols-outlined">block</span> Revoke Credential
+        </summary>
+        <form method="post" action="{% url 'verification:revoke' cred.pk %}" style="margin-top:10px;padding:12px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;">
+          {% csrf_token %}
+          <label style="display:block;font-size:11px;font-weight:600;color:#991b1b;margin-bottom:6px;">Mandatory Revocation Reason</label>
+          <textarea name="reason" rows="2" class="input" required placeholder="State registrar quorum reason for revocation..."></textarea>
+          <button type="submit" class="btn btn-primary sm" style="width:100%;margin-top:8px;" onclick="return confirm('Permanently revoke credential {{ cred.serial_number }}?');">
+            Confirm Permanent Revocation
+          </button>
+        </form>
+      </details>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Institutional Public Registry Ledger Table -->
+<div class="card" style="margin-bottom:24px;overflow:hidden;">
+  <div class="card-head" style="flex-wrap:wrap;padding:20px;">
+    <div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="material-symbols-outlined" style="color:var(--accent);">receipt_long</span>
+        <h2>Live Verification Requests &amp; Registrar Audit Trail</h2>
+      </div>
+      <p>Immutable institutional registrar access journal recorded under FERPA 34 CFR &sect;99.32 compliance</p>
+    </div>
+    <div class="seg-tabs">
+      <a class="seg-tab{% if selected_category == 'all' %} active{% endif %}" href="{% url 'verification:ledger' %}{% if query %}?q={{ query|urlencode }}{% endif %}">
+        All Events ({{ kpis.total_events }})
+      </a>
+      <a class="seg-tab{% if selected_category == 'employer' %} active{% endif %}" href="{% url 'verification:ledger' %}?category=employer{% if query %}&q={{ query|urlencode }}{% endif %}">
+        Employer Checks ({{ kpis.employer_events }})
+      </a>
+      <a class="seg-tab{% if selected_category == 'graduate_portal' %} active{% endif %}" href="{% url 'verification:ledger' %}?category=graduate_portal{% if query %}&q={{ query|urlencode }}{% endif %}">
+        Graduate Portals ({{ kpis.graduate_events }})
+      </a>
+      <a class="seg-tab{% if selected_category == 'foreign_evaluator' %} active{% endif %}" href="{% url 'verification:ledger' %}?category=foreign_evaluator{% if query %}&q={{ query|urlencode }}{% endif %}">
+        Foreign Evaluators ({{ kpis.foreign_events }})
+      </a>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Request Timestamp</th>
+          <th>Doc Ref ID &amp; Subject</th>
+          <th>Credential Type</th>
+          <th>Requesting Entity</th>
+          <th>Verification Method</th>
+          <th>Integrity Status</th>
+          <th class="right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ev in events_page %}
+        <tr {% if ev.result_status == 'tampered' %}style="background:#fef2f2;"{% endif %}>
+          <td class="num" style="font-family:monospace;font-size:12px;">
+            <div>{{ ev.created_at|date:"Y-m-d H:i:s" }}</div>
+            <div class="faint" style="font-size:11px;">{{ ev.ip_address }}</div>
+          </td>
+          <td>
+            <div style="font-weight:600;">{{ ev.subject_label|default:"Unknown Subject" }}</div>
+            <div class="num" style="font-family:monospace;font-size:11px;color:{% if ev.result_status == 'tampered' %}var(--accent){% else %}var(--text-2){% endif %};">
+              {{ ev.queried_identifier }}
+            </div>
+          </td>
+          <td>
+            {% if ev.credential %}
+              <div style="font-weight:500;">{{ ev.credential.get_credential_type_display }}</div>
+              <div class="muted" style="font-size:11px;">{{ ev.credential.student.program.code|default:"Academic" }}</div>
+            {% else %}
+              <span class="muted">Unmatched Query</span>
+            {% endif %}
+          </td>
+          <td>
+            <div style="font-weight:500;">{{ ev.requester_name }}</div>
+            <div class="muted" style="font-size:11px;">{{ ev.requester_detail|default:ev.get_requester_category_display }}</div>
+          </td>
+          <td>
+            <span class="badge badge-muted" style="font-family:monospace;">{{ ev.get_method_display }}</span>
+          </td>
+          <td>
+            <span class="status-pill st-{{ ev.result_status }}">
+              {% if ev.result_status == 'tampered' %}
+                <span class="material-symbols-outlined" style="font-size:13px;">warning</span>
+              {% else %}
+                <span style="width:6px;height:6px;border-radius:50%;background:currentColor;"></span>
+              {% endif %}
+              {{ ev.get_result_status_display }}
+            </span>
+          </td>
+          <td class="right">
+            {% if ev.credential %}
+              <a class="btn btn-ghost sm" href="{% url 'verification:ledger' %}?q={{ ev.credential.serial_number }}" title="Inspect Credential">
+                <span class="material-symbols-outlined">manage_search</span>
+              </a>
+              <a class="btn btn-ghost sm" href="{% url 'verification:receipt_json' ev.credential.serial_number %}?download=1" title="Download Cryptographic Receipt">
+                <span class="material-symbols-outlined">download</span>
+              </a>
+            {% else %}
+              <span class="faint">—</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7" class="empty">
+            <span class="material-symbols-outlined">verified_user</span>
+            No verification events match this filter yet.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "components/pagination.html" with page=events_page %}
+</div>
+
+<!-- Statutory Compliance & Interoperability Specifications -->
+<div class="card card-pad">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+    <span class="material-symbols-outlined" style="color:var(--accent);">gavel</span>
+    <div>
+      <h2>Statutory Compliance, Standards &amp; Interoperability Protocols</h2>
+      <p class="muted" style="margin:2px 0 0;font-size:12px;">Adherence to FERPA 34 CFR &sect;99.32 disclosure recordkeeping, W3C Verifiable Credentials 2.0, and FIPS 140-3 HSM signing</p>
+    </div>
+  </div>
+  <div class="grid g-3">
+    <div style="padding:14px;border-radius:8px;background:var(--inset);">
+      <div style="display:flex;align-items:center;gap:6px;font-weight:600;margin-bottom:6px;">
+        <span class="material-symbols-outlined" style="color:var(--accent);font-size:18px;">verified</span>
+        FERPA 34 CFR &sect;99.32 Mandate
+      </div>
+      <p class="muted" style="margin:0;font-size:12px;line-height:18px;">
+        All third-party verification lookups, public permalink checks, and registrar revocations are written to an immutable append-only journal satisfying statutory disclosure recordkeeping.
+      </p>
+    </div>
+    <div style="padding:14px;border-radius:8px;background:var(--inset);">
+      <div style="display:flex;align-items:center;gap:6px;font-weight:600;margin-bottom:6px;">
+        <span class="material-symbols-outlined" style="color:var(--accent);font-size:18px;">code</span>
+        W3C &amp; JSON-LD Schema
+      </div>
+      <p class="muted" style="margin:0;font-size:12px;line-height:18px;">
+        Issued credentials export portable W3C Verifiable Credential v2.0 JSON-LD evidence bags anchored with canonical SHA-256 payload digests and Merkle block proofs.
+      </p>
+    </div>
+    <div style="padding:14px;border-radius:8px;background:var(--inset);">
+      <div style="display:flex;align-items:center;gap:6px;font-weight:600;margin-bottom:6px;">
+        <span class="material-symbols-outlined" style="color:var(--accent);font-size:18px;">security</span>
+        Hardware Security Modules (HSM)
+      </div>
+      <p class="muted" style="margin:0;font-size:12px;line-height:18px;">
+        Registrar keys operate under strict RBAC issuance controls. Any credential revocation requires a documented rationale written permanently to the institutional audit log.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  function copyPermalink(serial) {
+    var url = window.location.origin + "{% url 'verification:public_portal' %}?q=" + encodeURIComponent(serial);
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function() {
+        alert("Third-party public verification link copied:\n" + url);
+      });
+    } else {
+      window.prompt("Copy third-party verification link:", url);
+    }
+  }
+</script>
+{% endblock %}

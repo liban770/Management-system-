@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Permission matrix{% endblock %}
+{% block crumb %}Permission Matrix{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Permission matrix</h1><p>Which roles can open which areas. The backend enforces these rules on every request; hiding a link is only a convenience.</p></div></div>
+<div class="card"><div class="table-wrap"><table class="table matrix compact">
+  <thead><tr><th scope="col">Role</th>{% for it in items %}<th scope="col" title="{{ it.label }}">{{ it.label }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for r in matrix %}
+    <tr><td><b>{{ r.name }}</b><div class="muted" style="font-size:11px;max-width:320px;white-space:normal">{{ r.desc }}</div></td>
+      {% for c in r.cells %}<td>{% if c %}<span class="material-symbols-outlined yes" aria-label="Allowed">check_circle</span>{% else %}<span class="material-symbols-outlined no" aria-label="Not allowed">remove</span>{% endif %}</td>{% endfor %}</tr>
+  {% endfor %}
+  </tbody></table></div></div>
+{% endblock %}

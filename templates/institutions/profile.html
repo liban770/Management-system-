@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Institution settings{% endblock %}
+{% block crumb %}Institution{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Institution settings</h1><p>Identity and academic policies. Changes are audited.</p></div></div>
+{% include "components/tabs.html" with app="institutions" active="profile" %}
+<form method="post" class="card card-pad" style="max-width:900px" novalidate>{% csrf_token %}
+  {% include "components/form_fields.html" with form=form %}
+  <button class="btn btn-primary">Save settings</button>
+</form>
+{% endblock %}

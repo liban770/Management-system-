@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}{{ target.full_name }}{% endblock %}
+{% block crumb %}Users & Roles{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ target.full_name }}</h1><p>{{ target.email }}</p></div>
+  <form method="post" action="{% url 'accounts:toggle_active' target.pk %}" data-confirm="{% if target.is_active %}Disable this account and revoke its sessions?{% else %}Re-enable this account?{% endif %}">{% csrf_token %}
+    <button class="btn {% if target.is_active %}btn-danger{% else %}btn-outline{% endif %}">{% if target.is_active %}Disable account{% else %}Enable account{% endif %}</button></form></div>
+<div class="grid g-main">
+  <div class="card">
+    <div class="card-head"><h2>Role assignments</h2></div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Role</th><th>Scope</th><th>Expires</th><th>State</th><th></th></tr></thead><tbody>
+    {% for a in assignments %}
+      <tr><td><b>{{ a.role.name }}</b></td><td>{{ a.get_scope_type_display }}{% if a.scope_id %} #{{ a.scope_id }}{% endif %}</td><td>{{ a.expires_at|date:"d M Y H:i"|default:"—" }}</td>
+        <td>{% if a.revoked_at %}<span class="badge badge-muted">Revoked</span>{% elif a.is_active %}<span class="badge badge-success">Active</span>{% else %}<span class="badge badge-muted">Expired</span>{% endif %}</td>
+        <td class="right">{% if a.is_active %}<form method="post" action="{% url 'accounts:revoke_role' a.pk %}" data-confirm="Revoke this role?">{% csrf_token %}<button class="btn btn-danger sm">Revoke</button></form>{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="5"><div class="empty">No roles assigned.</div></td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+  <div class="card card-pad">
+    <h2 style="margin-bottom:12px">Assign a role</h2>
+    <form method="post" novalidate>{% csrf_token %}
+      {% include "components/form_fields.html" with form=form %}
+      <button class="btn btn-primary" name="assign" value="1">Assign</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

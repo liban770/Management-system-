@@ -1,0 +1,107 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}Grade Amendment Petitions{% endblock %}
+{% block crumb %}Examinations / Grade Amendments{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Grade Amendment Petitions</h1>
+    <p>Auditable, formal grade alteration requests for published examination records (BR-009).</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-outline" href="{% url 'examinations:list' %}">
+      <span class="material-symbols-outlined">arrow_back</span> Back to Grade Sheets
+    </a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div>
+      <h3>Petitions Register</h3>
+      <p>All alterations to finalized results require academic justification and multi-tier approval.</p>
+    </div>
+    <span class="badge badge-info">{{ amendments|length }} Records</span>
+  </div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Student</th>
+          <th>Course</th>
+          <th>Grade Shift</th>
+          <th>Score Shift</th>
+          <th>Justification</th>
+          <th>Requested By</th>
+          <th>Status</th>
+          {% if can_decide %}
+            <th class="right">Decision</th>
+          {% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in amendments %}
+          <tr>
+            <td class="font-mono">#{{ a.pk }}</td>
+            <td>
+              <div style="font-weight: 600;">{{ a.course_grade.student.full_name }}</div>
+              <div class="muted font-mono" style="font-size: 11px;">{{ a.course_grade.student.student_number }}</div>
+            </td>
+            <td>
+              <div style="font-weight: 600;">{{ a.course_grade.offering.course.code }}</div>
+              <div class="muted" style="font-size: 11px;">{{ a.course_grade.offering.semester.name }}</div>
+            </td>
+            <td>
+              <span class="badge badge-muted">{{ a.old_grade }}</span> &rarr;
+              <span class="badge badge-success">{{ a.new_grade }}</span>
+            </td>
+            <td class="num font-semibold">
+              {{ a.old_score }}% &rarr; {{ a.new_score }}%
+            </td>
+            <td style="max-width: 250px; font-size: 12px;">
+              {{ a.reason }}
+            </td>
+            <td class="muted" style="font-size: 12px;">
+              {{ a.requested_by.full_name|default:"System" }}<br>
+              <span class="faint">{{ a.created_at|date:"M d, Y" }}</span>
+            </td>
+            <td>
+              <span class="badge {{ a.status|badge_class }}">
+                {{ a.get_status_display }}
+              </span>
+            </td>
+            {% if can_decide %}
+              <td class="right">
+                {% if a.status == 'pending' %}
+                  <form method="post" style="display: inline-flex; gap: 6px;">
+                    {% csrf_token %}
+                    <input type="hidden" name="amendment_id" value="{{ a.pk }}">
+                    <button type="submit" name="decision" value="approve" class="btn btn-primary sm" onclick="return confirm('Approve grade amendment #{{ a.pk }}?');">
+                      Approve
+                    </button>
+                    <button type="submit" name="decision" value="reject" class="btn btn-outline sm" onclick="return confirm('Reject grade amendment #{{ a.pk }}?');">
+                      Reject
+                    </button>
+                  </form>
+                {% else %}
+                  <span class="muted" style="font-size: 12px;">{{ a.approved_by.full_name|default:"Decided" }}</span>
+                {% endif %}
+              </td>
+            {% endif %}
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="9">
+              <div class="empty">
+                <span class="material-symbols-outlined">rule</span>
+                No grade amendment petitions currently filed.
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

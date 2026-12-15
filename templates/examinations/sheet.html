@@ -1,0 +1,441 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}Grade Entry Sheet — {{ offering.course.code }}{% endblock %}
+{% block crumb %}Examinations / {{ offering.course.code }}{% endblock %}
+
+{% block head %}
+<style>
+  .wf-pipeline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 20px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+    font-size: 12px;
+    overflow-x: auto;
+    margin-bottom: 24px;
+  }
+  .wf-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    background: var(--inset);
+    color: var(--text-2);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .wf-step.active {
+    background: var(--sidebar);
+    color: #fff;
+    font-weight: 600;
+  }
+  .wf-step.completed {
+    background: var(--accent-wash);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .wf-arrow {
+    color: var(--text-3);
+    font-size: 14px;
+    user-select: none;
+  }
+  .dist-bar-wrap {
+    height: 12px;
+    border-radius: 6px;
+    background: var(--inset);
+    display: flex;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .dist-seg {
+    height: 100%;
+    transition: width 0.3s ease;
+  }
+  .dist-seg.a { background: #e53935; }
+  .dist-seg.b { background: #2563eb; }
+  .dist-seg.c { background: #059669; }
+  .dist-seg.d { background: #d97706; }
+  .dist-seg.f { background: #dc2626; }
+  .mark-input {
+    width: 76px;
+    height: 32px;
+    padding: 2px 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    transition: border-color .12s, box-shadow .12s;
+  }
+  .mark-input:focus {
+    outline: none;
+    border-color: var(--sidebar);
+    box-shadow: 0 0 0 1px var(--sidebar);
+  }
+  .mark-input.error {
+    border-color: var(--error);
+    background: #fff5f5;
+    color: var(--error);
+  }
+  .score-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .score-badge.grade-a { background: #fdecec; color: #b71c1c; }
+  .score-badge.grade-b { background: #eff6ff; color: #1d4ed8; }
+  .score-badge.grade-c { background: #ecfdf5; color: #047857; }
+  .score-badge.grade-d { background: #fffbeb; color: #b45309; }
+  .score-badge.grade-f { background: #fef2f2; color: #b91c1c; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-2); margin-bottom: 4px;">
+      {{ offering.course.department.name }} &bull; {{ offering.semester.academic_year.name }} &bull; {{ offering.semester.name }}
+    </div>
+    <h1>Grade Entry &amp; Evaluation Sheet — {{ offering.course.code }}</h1>
+    <p>{{ offering.course.title }} ({{ offering.course.credit_hours }} Credit Hours) &bull; {{ eval_data.total_candidates }} Registered Candidates</p>
+  </div>
+  <div class="actions">
+    {% if is_editable %}
+      <button type="button" class="btn btn-outline" onclick="document.getElementById('addAssessmentCard').style.display='block'">
+        <span class="material-symbols-outlined">add</span> Add Assessment
+      </button>
+      <button type="submit" form="gradeEntryForm" name="action" value="auto_calc" class="btn btn-outline">
+        <span class="material-symbols-outlined">calculate</span> Auto-Calculate
+      </button>
+      <button type="submit" form="gradeEntryForm" name="action" value="save_marks" class="btn btn-outline">
+        <span class="material-symbols-outlined">save</span> Save Draft
+      </button>
+    {% endif %}
+
+    <!-- Workflow Step Actions -->
+    {% if sheet.status == 'draft' and is_instructor or is_registrar %}
+      <form method="post" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit" name="action" value="submit_to_hod" class="btn btn-primary" onclick="return confirm('Submit this grade sheet to the Head of Department for endorsement?');">
+          <span class="material-symbols-outlined">lock_clock</span> Submit to Dept Head
+        </button>
+      </form>
+    {% elif sheet.status == 'submitted' and is_hod or is_registrar %}
+      <form method="post" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit" name="action" value="endorse_by_hod" class="btn btn-primary" onclick="return confirm('Endorse this grade sheet and forward to the Dean for formal approval?');">
+          <span class="material-symbols-outlined">verified</span> Endorse as HOD
+        </button>
+      </form>
+    {% elif sheet.status == 'endorsed' and is_dean or is_registrar %}
+      <form method="post" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit" name="action" value="approve_by_dean" class="btn btn-primary" onclick="return confirm('Authorize and approve this grade sheet for Registrar publication?');">
+          <span class="material-symbols-outlined">approval</span> Approve as Dean
+        </button>
+      </form>
+    {% elif sheet.status == 'approved' and is_registrar %}
+      <form method="post" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit" name="action" value="publish_results" class="btn btn-primary" onclick="return confirm('Publish official examination results? This will update authoritative student transcripts and course prerequisites.');">
+          <span class="material-symbols-outlined">publish</span> Publish Results
+        </button>
+      </form>
+    {% elif sheet.status == 'published' %}
+      <span class="badge badge-success" style="padding: 8px 12px; font-size: 13px;">
+        <span class="material-symbols-outlined" style="font-size: 16px;">verified_user</span> Published Officially
+      </span>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Workflow Protocol Pipeline -->
+<div class="wf-pipeline">
+  <div class="wf-step {% if sheet.status == 'draft' %}active{% elif sheet.status != 'draft' %}completed{% endif %}">
+    <span class="material-symbols-outlined" style="font-size: 16px;">
+      {% if sheet.status != 'draft' %}check_circle{% else %}edit_note{% endif %}
+    </span>
+    1. Draft &amp; Validation
+  </div>
+  <span class="wf-arrow">&rarr;</span>
+  <div class="wf-step {% if sheet.status == 'submitted' %}active{% elif sheet.status in 'endorsed approved published' %}completed{% endif %}">
+    <span class="material-symbols-outlined" style="font-size: 16px;">
+      {% if sheet.status in 'endorsed approved published' %}check_circle{% else %}account_circle{% endif %}
+    </span>
+    2. Dept Head Endorsement
+  </div>
+  <span class="wf-arrow">&rarr;</span>
+  <div class="wf-step {% if sheet.status == 'endorsed' %}active{% elif sheet.status in 'approved published' %}completed{% endif %}">
+    <span class="material-symbols-outlined" style="font-size: 16px;">
+      {% if sheet.status in 'approved published' %}check_circle{% else %}workspace_premium{% endif %}
+    </span>
+    3. Dean Approval
+  </div>
+  <span class="wf-arrow">&rarr;</span>
+  <div class="wf-step {% if sheet.status == 'approved' %}active{% elif sheet.status == 'published' %}completed{% endif %}">
+    <span class="material-symbols-outlined" style="font-size: 16px;">
+      {% if sheet.status == 'published' %}verified_user{% else %}publish{% endif %}
+    </span>
+    4. Registrar Publishing
+  </div>
+</div>
+
+<!-- 5-Column KPI Row -->
+<div class="grid g-4" style="grid-template-columns: repeat(5, minmax(0, 1fr)); margin-bottom: 24px;">
+  <div class="card metric">
+    <div class="label">Class Average <span class="material-symbols-outlined">analytics</span></div>
+    <div class="value num">{{ eval_data.class_avg|default:"—" }}{% if eval_data.class_avg %}%{% endif %}</div>
+    <div class="sub">Weighted composite mean</div>
+  </div>
+  <div class="card metric">
+    <div class="label">Highest Score <span class="material-symbols-outlined">military_tech</span></div>
+    <div class="value num" style="color: var(--success);">{{ eval_data.highest|default:"—" }}{% if eval_data.highest %}%{% endif %}</div>
+    <div class="sub">Top candidate score</div>
+  </div>
+  <div class="card metric">
+    <div class="label">Lowest Score <span class="material-symbols-outlined">trending_down</span></div>
+    <div class="value num" style="color: var(--accent);">{{ eval_data.lowest|default:"—" }}{% if eval_data.lowest %}%{% endif %}</div>
+    <div class="sub">Bottom candidate score</div>
+  </div>
+  <div class="card metric">
+    <div class="label">Grades Evaluated <span class="material-symbols-outlined">group</span></div>
+    <div class="value num">{{ eval_data.grades_entered }} / {{ eval_data.total_candidates }}</div>
+    <div class="sub">Complete student profiles</div>
+  </div>
+  <div class="card metric">
+    <div class="label">Validation Issues <span class="material-symbols-outlined">warning</span></div>
+    <div class="value num" style="color: {% if eval_data.errors_count > 0 or eval_data.missing_count > 0 %}var(--accent){% else %}var(--success){% endif %};">
+      {{ eval_data.errors_count }} <span style="font-size: 14px; font-weight: normal; color: var(--text-2);">errors</span>
+    </div>
+    <div class="sub">{{ eval_data.missing_count }} missing assessment marks</div>
+  </div>
+</div>
+
+<!-- Cohort Grade Band Distribution -->
+<div class="card card-pad" style="margin-bottom: 24px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+    <h3 style="font-size: 14px;">Cohort Grade Distribution</h3>
+    <div style="display: flex; gap: 16px; font-size: 12px;">
+      <span><b style="color: #e53935;">A:</b> {{ eval_data.distribution.A }} ({{ eval_data.dist_pct.A }}%)</span>
+      <span><b style="color: #2563eb;">B:</b> {{ eval_data.distribution.B }} ({{ eval_data.dist_pct.B }}%)</span>
+      <span><b style="color: #059669;">C:</b> {{ eval_data.distribution.C }} ({{ eval_data.dist_pct.C }}%)</span>
+      <span><b style="color: #d97706;">D:</b> {{ eval_data.distribution.D }} ({{ eval_data.dist_pct.D }}%)</span>
+      <span><b style="color: #dc2626;">F:</b> {{ eval_data.distribution.F }} ({{ eval_data.dist_pct.F }}%)</span>
+    </div>
+  </div>
+  <div class="dist-bar-wrap">
+    <div class="dist-seg a" style="width: {{ eval_data.dist_pct.A }}%;" title="A: {{ eval_data.dist_pct.A }}%"></div>
+    <div class="dist-seg b" style="width: {{ eval_data.dist_pct.B }}%;" title="B: {{ eval_data.dist_pct.B }}%"></div>
+    <div class="dist-seg c" style="width: {{ eval_data.dist_pct.C }}%;" title="C: {{ eval_data.dist_pct.C }}%"></div>
+    <div class="dist-seg d" style="width: {{ eval_data.dist_pct.D }}%;" title="D: {{ eval_data.dist_pct.D }}%"></div>
+    <div class="dist-seg f" style="width: {{ eval_data.dist_pct.F }}%;" title="F: {{ eval_data.dist_pct.F }}%"></div>
+  </div>
+</div>
+
+<!-- Defined Assessments Bar -->
+<div class="card card-pad" style="margin-bottom: 24px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <h3 style="font-size: 14px;">Course Assessment Weightings</h3>
+      <span class="badge {% if eval_data.total_weight == 100 %}badge-success{% else %}badge-danger{% endif %}">
+        Total Weight: {{ eval_data.total_weight }}% {% if eval_data.total_weight != 100 %}(Must equal 100%){% endif %}
+      </span>
+    </div>
+  </div>
+  <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+    {% for asm in eval_data.assessments %}
+      <div style="background: var(--inset); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; gap: 12px;">
+        <div>
+          <div style="font-weight: 600;">{{ asm.title }}</div>
+          <div class="muted" style="font-size: 12px;">
+            {{ asm.get_assessment_type_display }} &bull; Max {{ asm.maximum_marks }} pts &bull; <b>{{ asm.weight }}% Weight</b>
+          </div>
+        </div>
+        {% if is_editable %}
+          <form method="post" style="display: inline;" onsubmit="return confirm('Delete assessment \'{{ asm.title }}\'? Existing marks will be removed.');">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="delete_assessment">
+            <input type="hidden" name="assessment_id" value="{{ asm.id }}">
+            <button type="submit" class="icon-btn sm" style="width: 24px; height: 24px; color: var(--error);" title="Delete assessment">
+              <span class="material-symbols-outlined" style="font-size: 16px;">delete</span>
+            </button>
+          </form>
+        {% endif %}
+      </div>
+    {% empty %}
+      <div class="muted" style="font-size: 13px;">No assessments defined for this course offering yet. Use 'Add Assessment' to set up midterms, quizzes, or final exams.</div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Add Assessment Modal/Card (Hidden by default) -->
+{% if is_editable %}
+<div id="addAssessmentCard" class="card card-pad" style="display: none; margin-bottom: 24px; border: 2px solid var(--sidebar);">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <h3>Define New Assessment</h3>
+    <button type="button" class="btn btn-ghost sm" onclick="document.getElementById('addAssessmentCard').style.display='none'">Cancel</button>
+  </div>
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="add_assessment">
+    <div class="form-grid">
+      <div class="field">
+        <label>Assessment Title</label>
+        {{ assessment_form.title }}
+      </div>
+      <div class="field">
+        <label>Assessment Type</label>
+        {{ assessment_form.assessment_type }}
+      </div>
+      <div class="field">
+        <label>Maximum Marks</label>
+        {{ assessment_form.maximum_marks }}
+      </div>
+      <div class="field">
+        <label>Weight Contribution (%)</label>
+        {{ assessment_form.weight }}
+      </div>
+      <div class="field wide">
+        <label>Deadline (Optional)</label>
+        {{ assessment_form.deadline }}
+      </div>
+    </div>
+    <div class="actions" style="justify-content: flex-end;">
+      <button type="submit" class="btn btn-primary">Create Assessment</button>
+    </div>
+  </form>
+</div>
+{% endif %}
+
+<!-- Candidate Assessment Grade Roster Form -->
+<form id="gradeEntryForm" method="post">
+  {% csrf_token %}
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h3>Candidate Mark Roster</h3>
+        <p>Enter raw marks obtained out of each assessment's maximum points. Weighted contribution is automatically calculated.</p>
+      </div>
+      <div class="actions">
+        {% if is_editable %}
+          <button type="submit" name="action" value="save_marks" class="btn btn-primary sm">
+            <span class="material-symbols-outlined" style="font-size: 16px;">save</span> Save Changes
+          </button>
+        {% endif %}
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Student #</th>
+            <th>Candidate Name</th>
+            <th>Program</th>
+            {% for asm in eval_data.assessments %}
+              <th class="right" style="min-width: 100px;">
+                <div>{{ asm.title }}</div>
+                <div class="muted font-normal" style="font-size: 11px;">Max {{ asm.maximum_marks }} ({{ asm.weight }}%)</div>
+              </th>
+            {% endfor %}
+            <th class="right">Total %</th>
+            <th class="center">Grade</th>
+            <th class="right">GP</th>
+            <th class="center">Status</th>
+            {% if sheet.status == 'published' %}
+              <th class="right">Amendment</th>
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in eval_data.rows %}
+            <tr {% if row.has_error %}style="background: #fff5f5;"{% endif %}>
+              <td class="num" style="font-weight: 600;">{{ row.student.student_number }}</td>
+              <td>{{ row.student.full_name }}</td>
+              <td class="muted" style="font-size: 12px;">{{ row.student.program.code|default:row.student.program.name }}</td>
+
+              <!-- Assessment Marks Inputs -->
+              {% for res in row.results %}
+                <td class="right">
+                  {% if is_editable %}
+                    <input type="number" step="0.01" min="0" max="{{ res.assessment.maximum_marks }}"
+                           name="mark_{{ row.student.id }}_{{ res.assessment.id }}"
+                           value="{{ res.mark|default_if_none:'' }}"
+                           class="mark-input {% if res.mark and res.mark > res.assessment.maximum_marks %}error{% endif %}"
+                           placeholder="0.00">
+                  {% else %}
+                    <span class="num" style="font-weight: 600;">{{ res.mark|default:"—" }}</span>
+                  {% endif %}
+                </td>
+              {% endfor %}
+
+              <!-- Total Weighted Score -->
+              <td class="right num" style="font-weight: 700;">
+                {{ row.total_weighted|default:"—" }}{% if row.total_weighted %}%{% endif %}
+              </td>
+
+              <!-- Grade Band Letter -->
+              <td class="center">
+                {% if row.band %}
+                  <span class="score-badge grade-{{ row.band.letter|lower|slice:':1' }}">
+                    {{ row.band.letter }}
+                  </span>
+                {% else %}
+                  <span class="muted">—</span>
+                {% endif %}
+              </td>
+
+              <!-- Grade Point -->
+              <td class="right num">
+                {{ row.band.grade_point|default:"0.00" }}
+              </td>
+
+              <!-- Status -->
+              <td class="center">
+                {% if row.has_error %}
+                  <span class="badge badge-danger" title="{{ row.error_msg }}">Out of Range</span>
+                {% elif not row.is_complete %}
+                  <span class="badge badge-warn">Incomplete</span>
+                {% else %}
+                  <span class="badge badge-success">Valid</span>
+                {% endif %}
+              </td>
+
+              <!-- Amendment Link if Published -->
+              {% if sheet.status == 'published' %}
+                <td class="right">
+                  {% if row.existing_grade %}
+                    <a class="btn btn-outline sm" href="{% url 'examinations:amendment_request' row.existing_grade.pk %}">
+                      <span class="material-symbols-outlined" style="font-size: 14px;">edit_note</span> Amend
+                    </a>
+                  {% endif %}
+                </td>
+              {% endif %}
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="{{ eval_data.assessments|length|add:7 }}">
+                <div class="empty">
+                  <span class="material-symbols-outlined">group_off</span>
+                  No students currently registered in this course offering.
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</form>
+{% endblock %}

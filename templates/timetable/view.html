@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Timetable{% endblock %}
+{% block crumb %}Timetable{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ label }}</h1><p>Weekly view. Conflicts are blocked when sessions are scheduled.</p></div>
+  {% if can_manage %}<div class="actions"><a class="btn btn-primary" href="{% url 'timetable:session_create' %}"><span class="material-symbols-outlined">add</span> Schedule class</a></div>{% endif %}</div>
+{% if can_manage %}{% include "components/tabs.html" with app="timetable" active="view" %}{% endif %}
+<form class="card toolbar" method="get" style="margin-bottom:20px">
+  <select class="input select" name="view" aria-label="View">
+    <option value="mine" {% if view == 'mine' %}selected{% endif %}>My timetable</option>
+    <option value="all" {% if view == 'all' %}selected{% endif %}>University-wide</option>
+    <option value="room" {% if view == 'room' %}selected{% endif %}>By room</option>
+    <option value="department" {% if view == 'department' %}selected{% endif %}>By department</option></select>
+  <select class="input select" name="room" aria-label="Room"><option value="">Room…</option>{% for r in rooms %}<option value="{{ r.pk }}" {% if f.room == r.pk|stringformat:"s" %}selected{% endif %}>{{ r }}</option>{% endfor %}</select>
+  <select class="input select" name="department" aria-label="Department"><option value="">Department…</option>{% for d in departments %}<option value="{{ d.pk }}" {% if f.department == d.pk|stringformat:"s" %}selected{% endif %}>{{ d }}</option>{% endfor %}</select>
+  <button class="btn btn-outline">Show</button></form>
+<div class="week">
+{% for d in days %}
+  <section class="day{% if d.num == today %} today{% endif %}" aria-label="{{ d.name }}">
+    <h3>{{ d.name }}{% if d.num == today %}<span style="color:var(--accent)">Today</span>{% endif %}</h3>
+    {% for s in d.sessions %}
+      <div class="slot"><b>{{ s.offering.course.code }}</b><span class="num">{{ s.start_time|time:"H:i" }}–{{ s.end_time|time:"H:i" }}</span><div class="muted">{{ s.room }} · Grp {{ s.offering.class_group }}</div><div class="muted">{{ s.offering.lecturer|default:"TBA" }}</div></div>
+    {% empty %}<div class="empty" style="padding:28px 8px;font-size:12px">No classes</div>{% endfor %}
+  </section>
+{% endfor %}
+</div>
+{% endblock %}

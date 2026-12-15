@@ -1,0 +1,110 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}My Academic Results{% endblock %}
+{% block crumb %}Academic Records / My Results{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>My Academic Results</h1>
+    <p>Official examination results, semester grade point averages, and cumulative standing.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary" href="{% url 'examinations:transcript_view' student.pk %}">
+      <span class="material-symbols-outlined">description</span> Official Academic Transcript
+    </a>
+  </div>
+</div>
+
+<!-- Student Academic Standing Bento -->
+<div class="grid g-4" style="margin-bottom: 24px;">
+  <div class="card metric">
+    <div class="label">Cumulative GPA (CGPA) <span class="material-symbols-outlined">school</span></div>
+    <div class="value num" style="color: var(--accent);">{{ gpa_data.cgpa }} <span style="font-size: 14px; font-weight: normal; color: var(--text-2);">/ 4.00</span></div>
+    <div class="sub">All completed academic terms</div>
+  </div>
+  <div class="card metric">
+    <div class="label">Academic Standing <span class="material-symbols-outlined">military_tech</span></div>
+    <div style="margin-top: 10px;">
+      <span class="badge {{ gpa_data.standing_badge }}" style="font-size: 14px; padding: 6px 12px;">
+        {{ gpa_data.standing }}
+      </span>
+    </div>
+    <div class="sub" style="margin-top: 12px;">Senate academic classification</div>
+  </div>
+  <div class="card metric">
+    <div class="label">Earned Credits <span class="material-symbols-outlined">verified</span></div>
+    <div class="value num">{{ gpa_data.total_earned_credits }} <span style="font-size: 14px; font-weight: normal; color: var(--text-2);">/ {{ gpa_data.total_attempted_credits }} Att.</span></div>
+    <div class="sub">Credits counting toward degree</div>
+  </div>
+  <div class="card metric">
+    <div class="label">Quality Points <span class="material-symbols-outlined">functions</span></div>
+    <div class="value num">{{ gpa_data.quality_points }}</div>
+    <div class="sub">Cumulative Grade Points &times; Credits</div>
+  </div>
+</div>
+
+<!-- Term-by-Term Results -->
+{% for term in gpa_data.terms %}
+  <div class="card" style="margin-bottom: 24px;">
+    <div class="card-head">
+      <div>
+        <h3>{{ term.semester.academic_year.name }} — {{ term.semester.name }}</h3>
+        <p>Attempted: <b>{{ term.credits_attempted }} cr</b> &bull; Earned: <b>{{ term.credits_earned }} cr</b> &bull; Quality Points: <b>{{ term.quality_points }}</b></p>
+      </div>
+      <div>
+        <span class="badge badge-info" style="font-size: 13px; padding: 6px 12px;">
+          Term GPA: <b>{{ term.term_gpa }}</b>
+        </span>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Course Code</th>
+            <th>Course Title</th>
+            <th>Department</th>
+            <th class="right">Credit Hours</th>
+            <th class="right">Score %</th>
+            <th class="center">Grade</th>
+            <th class="right">Grade Point</th>
+            <th class="center">Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for grade in term.grades %}
+            <tr>
+              <td style="font-weight: 600;">{{ grade.offering.course.code }}</td>
+              <td>{{ grade.offering.course.title }}</td>
+              <td class="muted">{{ grade.offering.course.department.name }}</td>
+              <td class="right num">{{ grade.credits }}</td>
+              <td class="right num font-semibold">{{ grade.total_score }}%</td>
+              <td class="center">
+                <span class="badge {% if grade.passed %}badge-success{% else %}badge-danger{% endif %}" style="font-weight: 700;">
+                  {{ grade.letter_grade }}
+                </span>
+              </td>
+              <td class="right num">{{ grade.grade_point }}</td>
+              <td class="center">
+                {% if grade.passed %}
+                  <span class="badge badge-success">Passed</span>
+                {% else %}
+                  <span class="badge badge-danger">Failed</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% empty %}
+  <div class="card card-pad">
+    <div class="empty">
+      <span class="material-symbols-outlined">history_edu</span>
+      No officially published examination results found for your account. Results appear once approved and released by the Registrar.
+    </div>
+  </div>
+{% endfor %}
+
+{% endblock %}

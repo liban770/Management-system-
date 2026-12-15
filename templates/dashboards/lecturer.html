@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}Dashboard{% endblock %}
+{% block crumb %}Lecturer Portal{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Welcome, {{ request.user.first_name }}</h1><p>{{ today|date:"l, d F Y" }}</p></div>
+  <div class="actions">
+    <a class="btn btn-outline" href="{% url 'core:companion_home' %}"><span class="material-symbols-outlined">smartphone</span> Mobile Workstation</a>
+    <a class="btn btn-outline" href="{% url 'examinations:list' %}"><span class="material-symbols-outlined">assignment_turned_in</span> Grade Sheets</a>
+    <a class="btn btn-primary" href="{% url 'attendance:home' %}"><span class="material-symbols-outlined">fact_check</span> Attendance</a>
+  </div>
+</div>
+<div class="grid g-4">
+  <div class="card metric"><div class="label">Assigned courses</div><div class="value num">{{ offerings|length }}</div><div class="sub">Active term offerings</div></div>
+  <div class="card metric"><div class="label">Classes today</div><div class="value num">{{ today_sessions|length }}</div><div class="sub"><a href="{% url 'core:companion_schedule' %}" style="color:var(--accent);font-weight:600">Daily schedule</a></div></div>
+  <div class="card metric"><div class="label">Attendance sessions open</div><div class="value num">{{ open_sessions|length }}</div><div class="sub">Awaiting completion</div></div>
+  <div class="card metric"><div class="label">Grade sheets</div><div class="value num">{{ grade_sheets|length }}</div><div class="sub"><a href="{% url 'examinations:list' %}" style="color:var(--accent);font-weight:600">Manage marks</a></div></div>
+</div>
+<div class="grid g-2" style="margin-top:24px">
+  <div class="card"><div class="card-head"><h2>Today's classes</h2><a class="btn btn-ghost sm" href="{% url 'timetable:view' %}">Full week</a></div>
+    {% for s in today_sessions %}<div class="list-row"><div><b>{{ s.offering.course.code }}</b> <span class="muted">Group {{ s.offering.class_group }} · {{ s.room }}</span></div><span class="num">{{ s.start_time|time:"H:i" }}–{{ s.end_time|time:"H:i" }}</span></div>
+    {% empty %}<div class="empty">No classes today.</div>{% endfor %}</div>
+  <div class="card"><div class="card-head"><h2>Open attendance &amp; grade sheets</h2></div>
+    {% for s in open_sessions %}<div class="list-row"><div><b>{{ s.offering.course.code }}</b> <span class="muted">Attendance · {{ s.session_date }}</span></div><a class="btn btn-outline sm" href="{% url 'attendance:session' s.pk %}">Continue</a></div>{% endfor %}
+    {% for gs in grade_sheets %}<div class="list-row"><div><b>{{ gs.offering.course.code }}</b> <span class="muted">Grade Sheet · {{ gs.get_status_display }}</span></div><a class="btn btn-outline sm" href="{% url 'examinations:sheet_detail' gs.pk %}">Open Sheet</a></div>{% endfor %}
+    {% if not open_sessions and not grade_sheets %}<div class="empty">Nothing pending.</div>{% endif %}
+  </div>
+  <div class="card" style="grid-column:1/-1"><div class="card-head"><h2>My courses</h2></div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Course</th><th>Semester</th><th>Group</th><th>Registered</th><th></th></tr></thead><tbody>
+    {% for o in offerings %}<tr><td><b>{{ o.course.code }}</b> {{ o.course.title }}</td><td>{{ o.semester }}</td><td>{{ o.class_group }}</td><td class="num">{{ o.registrations.count }}/{{ o.capacity }}</td><td class="right"><a class="btn btn-outline sm" href="{% url 'attendance:offering' o.pk %}">Attendance</a></td></tr>
+    {% empty %}<tr><td colspan="5"><div class="empty">No courses assigned this term.</div></td></tr>{% endfor %}</tbody></table></div></div>
+</div>
+{% endblock %}

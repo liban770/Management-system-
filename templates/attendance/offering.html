@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}{{ o.course.code }} attendance{% endblock %}
+{% block crumb %}Attendance{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ o.course.code }} · {{ o.course.title }}</h1><p>{{ o.semester }} · Group {{ o.class_group }} · {{ o.lecturer|default:"No lecturer" }}</p></div>
+  <div class="actions"><a class="btn btn-outline" href="{% url 'attendance:export' o.pk %}"><span class="material-symbols-outlined">download</span> Export CSV</a></div></div>
+<div class="grid g-main">
+  <div class="stack">
+    <div class="card"><div class="card-head"><h2>Student attendance rates</h2></div>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Student</th><th>P</th><th>L</th><th>E</th><th>A</th><th>Rate</th></tr></thead><tbody>
+      {% for r in report %}<tr><td><b>{{ r.student.user.full_name }}</b><div class="muted" style="font-size:12px">{{ r.student.student_number }}</div></td>
+        <td>{{ r.counts.present }}</td><td>{{ r.counts.late }}</td><td>{{ r.counts.excused }}</td><td>{{ r.counts.absent }}</td>
+        <td>{% if r.rate is not None %}<span class="badge {% if r.below %}badge-danger{% else %}badge-success{% endif %}">{{ r.rate }}%</span>{% else %}—{% endif %}</td></tr>
+      {% empty %}<tr><td colspan="6"><div class="empty">No registered students.</div></td></tr>{% endfor %}</tbody></table></div></div>
+  </div>
+  <div class="stack">
+    {% if is_lecturer %}
+    <div class="card card-pad"><h2 style="margin-bottom:12px">New attendance session</h2>
+      <form method="post" novalidate>{% csrf_token %}{% include "components/form_fields.html" with form=form %}<button class="btn btn-primary">Start session</button></form></div>
+    {% endif %}
+    <div class="card"><div class="card-head"><h2>Sessions</h2></div>
+      {% for s in sessions %}<div class="list-row"><div><b>{{ s.session_date|date:"D d M Y" }}</b> <span class="muted">{{ s.start_time|time:"H:i" }}</span></div>
+        <span class="actions"><span class="badge {{ s.status|badge_class }}">{{ s.get_status_display }}</span><a class="btn btn-outline sm" href="{% url 'attendance:session' s.pk %}">Open</a></span></div>
+      {% empty %}<div class="empty">No sessions yet.</div>{% endfor %}</div>
+  </div>
+</div>
+{% endblock %}

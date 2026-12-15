@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}Students{% endblock %}
+{% block crumb %}Students{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Student directory</h1><p>Results are limited to the records you are permitted to see.</p></div>
+  <div class="actions">{% if can_export %}<a class="btn btn-outline" href="{% url 'students:export' %}?{{ querystring }}"><span class="material-symbols-outlined">download</span> Export CSV</a>{% endif %}</div></div>
+<div class="card">
+  <form class="toolbar" method="get">
+    <input class="input grow" type="search" name="q" value="{{ q }}" placeholder="Student number, name or email" aria-label="Search students">
+    <select class="input select" name="faculty" aria-label="Faculty"><option value="">All faculties</option>{% for x in faculties %}<option value="{{ x.pk }}" {% if f.faculty == x.pk|stringformat:"s" %}selected{% endif %}>{{ x.name }}</option>{% endfor %}</select>
+    <select class="input select" name="program" aria-label="Program"><option value="">All programs</option>{% for x in programs %}<option value="{{ x.pk }}" {% if f.program == x.pk|stringformat:"s" %}selected{% endif %}>{{ x.code }}</option>{% endfor %}</select>
+    <select class="input select" name="status" aria-label="Status"><option value="">All statuses</option>{% for v, l in statuses %}<option value="{{ v }}" {% if f.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    <button class="btn btn-outline">Filter</button>
+  </form>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Student</th><th>Number</th><th>Program</th><th>Level</th><th>Status</th></tr></thead><tbody>
+  {% for s in page %}
+    <tr><td><a href="{% url 'students:detail' s.pk %}"><b>{{ s.user.full_name }}</b></a><div class="muted" style="font-size:12px">{{ s.user.email }}</div></td><td class="num">{{ s.student_number }}</td>
+      <td>{{ s.program.code }}<div class="muted" style="font-size:12px">{{ s.program.department }}</div></td><td>{{ s.current_academic_level }}</td>
+      <td><span class="badge {{ s.enrollment_status|badge_class }}">{{ s.get_enrollment_status_display }}</span>{% if s.financial_hold %} <span class="badge badge-danger">Hold</span>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="5"><div class="empty"><span class="material-symbols-outlined">person_search</span>No students match.</div></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% include "components/pagination.html" %}
+</div>
+{% endblock %}

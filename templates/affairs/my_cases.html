@@ -1,0 +1,119 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}My Support &amp; Welfare Requests{% endblock %}
+{% block crumb %}Student Portal / Welfare &amp; Grievances{% endblock %}
+
+{% block head %}
+<style>
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .status-submitted { background: #E0F2FE; color: #0284C7; }
+  .status-under_review { background: #FEF3C7; color: #D97706; }
+  .status-info_required { background: #FEE2E2; color: #DC2626; }
+  .status-hearing { background: #F3E8FF; color: #7E22CE; }
+  .status-action_required { background: #FFEDD5; color: #EA580C; }
+  .status-resolved { background: #DCFCE7; color: #15803D; }
+  .status-closed { background: #F1F5F9; color: #64748B; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2); margin-bottom: 4px;">
+      Student Self-Service &bull; Campus Life &amp; Support
+    </div>
+    <h1>My Welfare &amp; Support Requests</h1>
+    <p>Track the status of your emergency hardship applications, grievances, academic petitions, and accessibility requests.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary" href="{% url 'affairs:case_create' %}">
+      <span class="material-symbols-outlined">add</span> Request Support or File Grievance
+    </a>
+  </div>
+</div>
+
+<div class="card" style="overflow-x: auto;">
+  <table class="table" style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr>
+        <th style="width: 130px;">Case #</th>
+        <th style="width: 160px;">Category</th>
+        <th>Subject &amp; Requested Accommodation</th>
+        <th style="width: 130px;">Date Filed</th>
+        <th style="width: 140px;">Status</th>
+        <th style="width: 130px;">Relief / Hearing</th>
+        <th style="width: 100px; text-align: right;">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in cases %}
+        <tr>
+          <td>
+            <a href="{% url 'affairs:case_dossier' c.pk %}" style="font-weight: 600; font-family: var(--font-mono); color: var(--sidebar); text-decoration: none;">
+              {{ c.case_number }}
+            </a>
+          </td>
+          <td>
+            <span class="badge" style="font-size: 11px; background: var(--inset); color: var(--text-2);">
+              {{ c.get_category_display }}
+            </span>
+          </td>
+          <td>
+            <div style="font-weight: 500; color: var(--text); margin-bottom: 2px;">{{ c.subject }}</div>
+            {% if c.requested_relief %}
+              <div style="font-size: 12px; color: var(--text-2); font-style: italic;">
+                Requested: {{ c.requested_relief|truncatechars:50 }}
+              </div>
+            {% endif %}
+          </td>
+          <td style="font-size: 12px; color: var(--text-2); font-family: var(--font-mono);">
+            {{ c.created_at|date:"M d, Y" }}
+          </td>
+          <td>
+            <span class="status-badge status-{{ c.status }}">
+              {{ c.get_status_display }}
+            </span>
+          </td>
+          <td>
+            {% if c.grant_amount_approved %}
+              <span class="badge badge-success" style="font-family: var(--font-mono);">
+                ${{ c.grant_amount_approved|floatformat:2 }} Relief
+              </span>
+            {% elif c.hearing_date %}
+              <div style="font-size: 11px; color: #7E22CE; font-weight: 600;">
+                <span class="material-symbols-outlined" style="font-size: 13px; vertical-align: middle;">event</span>
+                {{ c.hearing_date|date:"M d, H:i" }}
+              </div>
+            {% else %}
+              <span style="color: var(--text-3); font-size: 12px;">&mdash;</span>
+            {% endif %}
+          </td>
+          <td style="text-align: right;">
+            <a href="{% url 'affairs:case_dossier' c.pk %}" class="btn btn-outline" style="padding: 4px 10px; font-size: 12px;">
+              View &rarr;
+            </a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="7" style="text-align: center; padding: 48px 16px; color: var(--text-2);">
+            <span class="material-symbols-outlined" style="font-size: 40px; color: var(--text-3); display: block; margin-bottom: 12px;">sentiment_satisfied</span>
+            <div style="font-weight: 600; font-size: 15px; margin-bottom: 4px;">No support requests on file</div>
+            <div style="font-size: 13px; margin-bottom: 16px;">You haven't filed any hardship petitions, welfare applications, or academic grievances.</div>
+            <a href="{% url 'affairs:case_create' %}" class="btn btn-primary" style="display: inline-flex;">
+              <span class="material-symbols-outlined">add</span> Submit a Request
+            </a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

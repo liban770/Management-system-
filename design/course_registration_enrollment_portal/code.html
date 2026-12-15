@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#000000","outline":"#747878","on-secondary-fixed-variant":"#93000d","surface":"#fcf9f8","surface-container":"#f0eded","on-surface":"#1c1b1b","surface-container-low":"#f6f3f2","error":"#ba1a1a","on-primary-container":"#858383","on-background":"#1c1b1b","on-error-container":"#93000a","inverse-primary":"#c8c6c5","inverse-on-surface":"#f3f0ef","secondary-container":"#db322f","surface-bright":"#fcf9f8","surface-variant":"#e5e2e1","on-primary-fixed-variant":"#474646","secondary-fixed-dim":"#ffb4ac","tertiary-fixed-dim":"#b4c5ff","inverse-surface":"#313030","tertiary-fixed":"#dbe1ff","surface-container-highest":"#e5e2e1","secondary":"#b7131a","on-surface-variant":"#444748","surface-container-lowest":"#ffffff","error-container":"#ffdad6","on-primary-fixed":"#1c1b1b","surface-dim":"#dcd9d9","primary-container":"#1c1b1b","on-tertiary":"#ffffff","on-tertiary-fixed-variant":"#003ea8","background":"#fcf9f8","on-error":"#ffffff","tertiary":"#000000","on-secondary-container":"#fffbff","on-secondary":"#ffffff","on-tertiary-container":"#497cff","secondary-fixed":"#ffdad6","on-secondary-fixed":"#410002","on-primary":"#ffffff","surface-container-high":"#eae7e7","outline-variant":"#c4c7c7","on-tertiary-fixed":"#00174b","surface-tint":"#5f5e5e","primary-fixed":"#e5e2e1","primary-fixed-dim":"#c8c6c5","tertiary-container":"#00174b"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-3xl":"3rem","space-lg":"1rem","space-xl":"1.5rem","margin-desktop":"2rem","space-2xl":"2rem","space-md":"0.75rem","space-2xs":"0.125rem","margin":"1rem","gutter":"1rem","space-xs":"0.25rem","gutter-desktop":"1.5rem","space-sm":"0.5rem"},fontFamily:{"label-sm":["Inter"],"label-md":["Inter"],"body-lg":["Inter"],"numeric-table":["Inter"],"title-lg":["Inter"],"body-sm":["Inter"],"headline-lg":["Inter"],"numeric-metric":["Inter"],"body-md":["Inter"],"headline-md":["Inter"],"title-md":["Inter"],"display-lg":["Inter"]},fontSize:{"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"numeric-table":["13px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"500"}],"title-lg":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"numeric-metric":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"title-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"600"}],"display-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-secondary selection:text-on-secondary"><aside class="fixed left-0 top-0 h-screen w-[250px] bg-primary z-50 flex flex-col border-r border-on-surface-variant/20 shadow-2xl overflow-y-auto"><div class="p-space-lg flex items-center gap-space-md border-b border-on-surface-variant/20"><img alt="UniversityOS Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XSbM-NaVJj1yjxHBuY8ES3TI_lCuP4aqgntrBfHPFbRdEz2q0quM8QtyyN4Qwa_mWNw2oUZvqhyVy4E2S98zo9w_cTQFncTwfC7FOkISqVP9-1a0Bzl5ZtqyB6epuOHhzd7yg0mZl0g3MhFvi3MfSd7T7mVPDYX8zVwPMvV2UFFraHL1z2Ebqo8_yXr4sNnih018y9mUERNWjxAUTcImyWPEmxN5CCEoDWzMZQKMmfGWwpjbvdWKv7nDTH"/><div class="flex flex-col min-w-0"><span class="font-title-lg text-title-lg text-on-primary tracking-tight font-bold truncate">UniversityOS</span><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider truncate">Enterprise Academic</span></div></div><div class="flex-1 py-space-md px-space-sm space-y-space-lg"><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Overview</span></div><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">dashboard</span><span class="font-body-md text-body-md truncate">Dashboard</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Academic Management</span></div><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="admissions" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">how_to_reg</span><span class="font-body-md text-body-md truncate">Admissions</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="students" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">school</span><span class="font-body-md text-body-md truncate">Students</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="faculties-and-departments" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">account_balance</span><span class="font-body-md text-body-md truncate">Faculties &amp; Depts</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="academic-programs" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">auto_stories</span><span class="font-body-md text-body-md truncate">Academic Programs</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="courses-and-curriculum" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">menu_book</span><span class="font-body-md text-body-md truncate">Courses &amp; Curriculum</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="course-registration" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">app_registration</span><span class="font-body-md text-body-md truncate">Course Registration</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="timetable" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">calendar_clock</span><span class="font-body-md text-body-md truncate">Timetable</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="attendance" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">fact_check</span><span class="font-body-md text-body-md truncate">Attendance</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="examinations-and-results" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">assignment_turned_in</span><span class="font-body-md text-body-md truncate">Examinations &amp; Results</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Administration</span></div><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="faculty-and-staff" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">badge</span><span class="font-body-md text-body-md truncate">Faculty &amp; Staff</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="finance" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">payments</span><span class="font-body-md text-body-md truncate">Finance</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="student-affairs" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">support_agent</span><span class="font-body-md text-body-md truncate">Student Affairs</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="clubs-and-events" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">celebration</span><span class="font-body-md text-body-md truncate">Clubs &amp; Events</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="announcements" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">campaign</span><span class="font-body-md text-body-md truncate">Announcements</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="documents" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">folder_shared</span><span class="font-body-md text-body-md truncate">Documents</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Analytics</span></div><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="reports" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">assessment</span><span class="font-body-md text-body-md truncate">Reports</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="analytics" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">monitoring</span><span class="font-body-md text-body-md truncate">Analytics</span></a></nav><nav class="space-y-space-xs" data-active-classes="bg-secondary/15 text-on-primary font-title-md border-l-2 border-secondary pl-[calc(0.75rem-2px)]"><div class="px-space-md py-space-2xs"><span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">System</span></div><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="user-management" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">manage_accounts</span><span class="font-body-md text-body-md truncate">User Management</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="roles-and-permissions" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">admin_panel_settings</span><span class="font-body-md text-body-md truncate">Roles &amp; Permissions</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="audit-logs" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">receipt_long</span><span class="font-body-md text-body-md truncate">Audit Logs</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-primary-container hover:bg-surface-variant/10 hover:text-on-primary transition-all group" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px] group-hover:text-on-primary transition-colors">settings</span><span class="font-body-md text-body-md truncate">Settings</span></a></nav></div><div class="p-space-md border-t border-on-surface-variant/20 flex items-center justify-between text-on-primary-container font-label-sm text-label-sm"><span>Build v4.18.2</span><span class="flex items-center gap-1.5 text-secondary"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>Core Active</span></div></aside><div class="pl-[250px] min-h-screen flex flex-col bg-surface"><header class="fixed top-0 left-[250px] right-0 h-[68px] bg-surface-container-lowest border-b border-surface-variant z-40 px-gutter-desktop flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><span class="hover:text-on-surface cursor-pointer">UniversityOS</span><span class="text-outline-variant">/</span><span class="hover:text-on-surface cursor-pointer">Administration</span><span class="text-outline-variant">/</span><span class="font-title-md text-title-md text-on-surface">Overview</span></div><span class="inline-flex items-center px-space-sm py-space-2xs rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/40"><span class="w-1.5 h-1.5 rounded-full bg-secondary mr-1.5"></span>Fall 2024 - Week 9</span></div><div class="w-80 relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-outline text-[18px] pointer-events-none">search</span><input class="w-full h-[38px] pl-9 pr-12 bg-surface-container-low border border-surface-variant rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:bg-surface-container-lowest transition-all" placeholder="Search records, students, faculties..." type="text"/><kbd class="absolute right-2.5 px-1.5 py-0.5 rounded bg-surface-variant font-label-sm text-label-sm text-on-surface-variant border border-outline-variant/60">⌘K</kbd></div><div class="flex items-center gap-space-md"><button class="h-[38px] px-space-md bg-secondary text-on-secondary hover:bg-secondary-container active:bg-on-secondary-fixed font-title-md text-title-md rounded-lg flex items-center gap-space-xs transition-colors shadow-sm"><span class="material-symbols-outlined text-[18px]">add</span><span>Quick Action</span></button><div class="flex items-center gap-space-xs"><div class="flex items-center gap-1.5 px-space-sm py-1 rounded-md bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm" title="All institutional clusters operational"><span class="w-2 h-2 rounded-full bg-secondary"></span><span>Online</span></div><button class="relative w-9 h-9 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-secondary text-on-secondary font-label-sm text-[10px] flex items-center justify-center font-bold leading-none ring-2 ring-surface-container-lowest">3</span></button><button class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">help_outline</span></button></div><div class="h-6 w-px bg-surface-variant"></div><div class="flex items-center gap-space-sm pl-space-xs cursor-pointer group"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-surface-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvvzAL68CZ4dUZM0k1I7I6BXGhagOQnGHbRDxIN7o1LY01pdlG_qkLI3lJQyVGplAs2Ftftmo6j1Q7N_bfpej_n8HfMOSx5hT5Aq0cDRu0GDOfR97ap6G55-o-TUBKn8Bndl-4rksGSgs4Gd02iMiRiDnoJ_lfi9CEFhwJHMIX2X7b_QysLNYrwTxIopbuE0S3fZ2hrWEpLeItteJbKjAy1_lRAWvc7fzOBAiobZBwEjhye3-5j-t92Q"/><div class="flex flex-col text-left"><span class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors leading-none">Dr. Eleanor Vance</span><span class="font-label-sm text-label-sm text-on-surface-variant mt-1 leading-none">University Administrator</span></div><span class="material-symbols-outlined text-outline group-hover:text-on-surface transition-colors text-[18px]">expand_more</span></div></div></header><main class="relative pt-[68px] flex-1 bg-surface w-full"><div class="flex flex-col w-full">
+<!-- Dynamic Route Synchronization -->
+<script>
+    (function syncRoute() {
+      // Synchronize shell breadcrumb
+      const breadcrumbContainer = document.querySelector('header .flex.items-center.gap-space-xs');
+      if (breadcrumbContainer) {
+        breadcrumbContainer.innerHTML = `
+          <span class="hover:text-on-surface cursor-pointer">UniversityOS</span>
+          <span class="text-outline-variant">/</span>
+          <span class="hover:text-on-surface cursor-pointer">Academic Management</span>
+          <span class="text-outline-variant">/</span>
+          <span class="font-title-md text-title-md text-on-surface">Course Registration</span>
+        `;
+      }
+      // Highlight sidebar active item
+      const navLinks = document.querySelectorAll('aside nav a');
+      navLinks.forEach(link => {
+        if (link.getAttribute('data-path') === 'course-registration') {
+          link.className = "flex items-center gap-space-md px-space-md py-space-sm rounded-lg bg-secondary/15 text-on-primary font-title-md transition-all group border-l-2 border-secondary pl-[calc(0.75rem-2px)]";
+          const icon = link.querySelector('.material-symbols-outlined');
+          if (icon) icon.className = "material-symbols-outlined text-[18px] text-secondary";
+        }
+      });
+    })();
+  </script>
+<!-- Main Canvas Container -->
+<div class="w-full px-gutter-desktop py-space-xl space-y-space-xl max-w-[1600px] mx-auto">
+<!-- Top Administrative Header -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm space-y-space-lg">
+<div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-space-lg">
+<div class="space-y-space-xs">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Term Enrollment Gateway</span>
+<span class="text-outline-variant">•</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#DCFCE7] text-[#15803D] font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-[#15803D] animate-ping"></span>
+              Registration Window Open (Closes in 4d 18h)
+            </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">lock_clock</span> System Auto-Lock: Jan 26, 23:59 EST
+            </span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight font-bold">
+            Course Registration — Spring 2025
+          </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Plan, stage, and submit official academic coursework for Faculty of Science &amp; Computing clearance.
+          </p>
+</div>
+<!-- Action Command Group -->
+<div class="flex items-center gap-space-sm flex-wrap self-start xl:self-center">
+<button class="h-[38px] px-space-md bg-surface-container-lowest hover:bg-surface-container text-on-surface font-title-md text-title-md rounded-lg flex items-center gap-space-xs transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span>Print Summary</span>
+</button>
+<button class="h-[38px] px-space-md bg-surface-container text-on-surface hover:bg-surface-variant font-title-md text-title-md rounded-lg flex items-center gap-space-xs transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">download_done</span>
+<span>Audit Degree Plan</span>
+</button>
+<button class="h-[38px] px-space-lg bg-secondary text-on-secondary hover:bg-secondary-container active:bg-on-secondary-fixed font-title-md text-title-md rounded-lg flex items-center gap-space-xs transition-colors shadow-md">
+<span class="material-symbols-outlined text-[18px]">assignment_turned_in</span>
+<span>Submit Schedule for Approval</span>
+</button>
+</div>
+</div>
+<!-- Verified Student Credentials & Advisor Micro-ribbon -->
+<div class="pt-space-md bg-surface-container-low rounded-lg p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="relative">
+<img class="w-10 h-10 rounded-full object-cover shadow-sm" data-alt="Professional academic headshot portrait of a 22-year-old Asian male university engineering student wearing a navy charcoal jacket in a high-tech modern campus building library background, soft natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASr0Q24Y_XalzskPcXCGc_7dI8Zyi-1G2arbfAhpaL9anI8kTQcR6RJHBtU6LiGM_3nNipDGnc23B6TjVUOqvp72Q_e0mcg161_FoW9hja2Q6EP30YHiK0JtE4JvdNPJV2LxRR0vOV36eiYLIUPaAarrGiVOXcw6oEe5VkeCQPB9RaOYDPa-tTzAFrWf_vducs0qCoU9yfDXgEH91mpliZt2WFE1jmlBCs_y-3G_ThgM3VrElkmE_SMw"/>
+<span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#15803D] ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-md text-title-md text-on-surface font-bold">Julian Chen</span>
+<span class="font-label-sm text-label-sm text-outline font-normal">(UOS-2022-8492)</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">B.Sc. Computer Science • Year 3, Semester 2 • Academic Standing: Good (GPA 3.84)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md flex-wrap">
+<div class="flex items-center gap-space-xs px-space-md py-1 rounded bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Dr. Marcus Vance, Ph.D.</span>
+<span class="font-label-sm text-[10px] text-[#15803D] uppercase tracking-wide">Approved Pre-clearance</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs px-space-md py-1 rounded bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-outline">account_balance_wallet</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Bursar Finance Hold</span>
+<span class="font-label-sm text-[10px] text-[#15803D] uppercase tracking-wide">Zero Holds • Cleared</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Credit Load & Institutional Rules Verification Bar (Linear/Stripe Precision Grid) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- Metric 1: Credit Cap -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Total Load (CR)</span>
+<span class="material-symbols-outlined text-[18px] text-outline">speed</span>
+</div>
+<div class="my-space-xs">
+<div class="flex items-baseline gap-1">
+<span class="font-numeric-metric text-numeric-metric text-on-surface font-bold">15.0</span>
+<span class="font-body-sm text-body-sm text-outline">/ 18.0 Max</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden mt-2">
+<div class="bg-secondary h-full rounded-full transition-all duration-500" style="width: 83.3%;"></div>
+</div>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-outline">
+<span>Min: 12.0 Full-Time</span>
+<span class="text-[#15803D] font-semibold">Safe Zone</span>
+</div>
+</div>
+<!-- Metric 2: Core Requirements -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Core Requirements</span>
+<span class="material-symbols-outlined text-[18px] text-outline">hub</span>
+</div>
+<div class="my-space-xs">
+<div class="flex items-baseline gap-1">
+<span class="font-numeric-metric text-numeric-metric text-on-surface font-bold">3 Courses</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">9.0 Cumulative CR</span>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-[#15803D]">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>Program Degree Track Met</span>
+</div>
+</div>
+<!-- Metric 3: Department Electives -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Department Electives</span>
+<span class="material-symbols-outlined text-[18px] text-outline">extension</span>
+</div>
+<div class="my-space-xs">
+<div class="flex items-baseline gap-1">
+<span class="font-numeric-metric text-numeric-metric text-on-surface font-bold">2 Courses</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">6.0 Cumulative CR</span>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">info</span>
+<span>1 Upper Division Elective Left</span>
+</div>
+</div>
+<!-- Metric 4: Schedule Conflicts -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Schedule Collisions</span>
+<span class="material-symbols-outlined text-[18px] text-[#15803D]">event_available</span>
+</div>
+<div class="my-space-xs">
+<div class="flex items-baseline gap-1.5">
+<span class="font-numeric-metric text-numeric-metric text-[#15803D] font-bold">0 Conflicts</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Matrix Scan Verified</span>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-[#15803D]">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>Timetable fully compliant</span>
+</div>
+</div>
+<!-- Metric 5: Prerequisite Validations -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Prerequisites</span>
+<span class="material-symbols-outlined text-[18px] text-[#15803D]">task_alt</span>
+</div>
+<div class="my-space-xs">
+<div class="flex items-baseline gap-1">
+<span class="font-numeric-metric text-numeric-metric text-on-surface font-bold">5 / 5</span>
+<span class="font-body-sm text-body-sm text-outline">Cleared</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Autonomous transcript check</span>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-[#15803D]">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>All prerequisites validated</span>
+</div>
+</div>
+</div>
+<!-- Active Staging Table & Registration Summary Panel -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<!-- Section Header with Quick Operations -->
+<div class="p-space-lg bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="space-y-0.5">
+<div class="flex items-center gap-space-sm">
+<span class="font-title-lg text-title-lg text-on-surface font-bold">My Registered &amp; Staged Courses</span>
+<span class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm">5 Courses</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">15.0 Credits</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Courses marked 'Staged' will commit to the University Registrar upon one-click final submission.</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-variant font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">calendar_view_week</span>
+<span>Visual Timetable</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-variant font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">clear_all</span>
+<span>Clear Staged Only</span>
+</button>
+</div>
+</div>
+<!-- Modern Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-space-md px-space-lg font-semibold">Course Code &amp; Title</th>
+<th class="py-space-md px-space-md font-semibold">Credits</th>
+<th class="py-space-md px-space-md font-semibold">Faculty Instructor</th>
+<th class="py-space-md px-space-md font-semibold">Days &amp; Time Window</th>
+<th class="py-space-md px-space-md font-semibold">Location</th>
+<th class="py-space-md px-space-md font-semibold">Curriculum Bucket</th>
+<th class="py-space-md px-space-md font-semibold">Enrollment Status</th>
+<th class="py-space-md px-space-lg text-right font-semibold">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface font-body-sm text-body-sm">
+<!-- Row 1: CS-401 (Enrolled) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-2 h-2 rounded-full bg-[#15803D]"></div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-bold text-on-surface">CS-401</span>
+<span class="text-on-surface-variant truncate max-w-xs">Distributed Operating Systems</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md font-numeric-table text-numeric-table font-semibold">4.0 CR</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Portrait of an esteemed female computer science professor in her late forties, spectacles, minimalist dark academic cardigan with university library shelves in background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRsKC-E2frDS16xkGgjwcaUqUwB4TcNeNr4M5AOeGVt6269CmXddOidnwB0QjgbqyObiBUDXwgKemcq-fScsoehRuqf07S7P2l-FT5ebWNXFa4nK4DPtbrtPgvj2rl_0RDsWoEnnwl6lARdGw7eshomm4kROrk4cgsmouCP0zCIZrLp6bvp5hXFKdW-YmdlLtwuDSSRDZJYq7okFmJ2RQ0DiLnSuBY-r7XJSR6HI6SQ7o7H7Fkr-49Ew"/>
+<span class="font-body-md text-body-md text-on-surface">Prof. Eleanor Thorne</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-numeric-table text-numeric-table">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[15px] text-outline">schedule</span>
+<span>Mon, Wed 09:00 – 10:30</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm">Lecture Hall 3B</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-variant text-on-surface font-label-sm text-label-sm font-semibold">Core Requirement</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#DCFCE7] text-[#15803D] font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+<span>Registered (Enrolled)</span>
+</span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<button class="text-outline hover:text-secondary p-1 rounded hover:bg-surface-container transition-colors group" title="Drop Course">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: CS-420 (Staged) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors bg-secondary/5">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-2 h-2 rounded-full bg-[#B45309]"></div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-bold text-on-surface">CS-420</span>
+<span class="text-on-surface-variant truncate max-w-xs">Database Systems Internals</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md font-numeric-table text-numeric-table font-semibold">3.0 CR</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Portrait of a male computer science instructor with beard and sharp blazer in a contemporary research laboratory setting with digital displays." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5NaUWwjzDcpy9Qz4CVC8-4jd661J6xTrKPUnfg1YhwGp7EaupZoA-m_XZmN9EjQP00MTLobOgAN6B1OUaWLxZAGdCOZ-IjfjOAySsqy03B_XDXGO3ny6kfwn_aJVOKLb1Gn0h7pJzVUAf_9_hZJ8SNuNBwpZ47iDYVjkYZN2CI1-F1sTMUxPe8NUTKk3V8VeC54Ia3WoStL2AT3PHp_4nLb0SBQRh9ABxFYaXnAVowbpDk9ZJtmHEvA"/>
+<span class="font-body-md text-body-md text-on-surface">Dr. Tariq Al-Mansoor</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-numeric-table text-numeric-table">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[15px] text-outline">schedule</span>
+<span>Tue, Thu 11:00 – 12:30</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm">Lab 402</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-variant text-on-surface font-label-sm text-label-sm font-semibold">Major Elective</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FEF3C7] text-[#B45309] font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">pending</span>
+<span>Staged (Pending Submission)</span>
+</span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<button class="text-outline hover:text-secondary p-1 rounded hover:bg-surface-container transition-colors group" title="Remove Staged Course">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: CS-485 (Staged) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors bg-secondary/5">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-2 h-2 rounded-full bg-[#B45309]"></div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-bold text-on-surface">CS-485</span>
+<span class="text-on-surface-variant truncate max-w-xs">Machine Learning &amp; Neural Networks</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md font-numeric-table text-numeric-table font-semibold">4.0 CR</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Female researcher with tied hair in modern university computing studio smiling professionally, soft warm lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKgzbYrXArMgSPpIsy6ieP0H5GLuw1c4U2e6NL5sCILl9tDr0m7jpzPjd6ylNOEublVXlLuv1yJAcc7lJNRNaGgsLFNT3mRK14NN9ZuRBP-Izi2zkBwjm0Yxwpf-k3xqdGSbHNbjsIhMbTBH-yhRhEvnNpH_LrH6wvu1x7wSDdOjT2mDOrdrJ4PhcBQWQVRlDn3lKsqnbrbl-qAI0HGGonIsF9HA96wF162_woFs0dfZi088fcRs20iw"/>
+<span class="font-body-md text-body-md text-on-surface">Prof. Sarah Jenkins</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-numeric-table text-numeric-table">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[15px] text-outline">schedule</span>
+<span>Mon, Wed 14:00 – 15:30</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm">Turing Hall B</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-variant text-on-surface font-label-sm text-label-sm font-semibold">Major Elective</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FEF3C7] text-[#B45309] font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">pending</span>
+<span>Staged (Pending Submission)</span>
+</span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<button class="text-outline hover:text-secondary p-1 rounded hover:bg-surface-container transition-colors group" title="Remove Staged Course">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: MATH-340 (Enrolled) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-2 h-2 rounded-full bg-[#15803D]"></div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-bold text-on-surface">MATH-340</span>
+<span class="text-on-surface-variant truncate max-w-xs">Numerical Analysis &amp; Linear Models</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md font-numeric-table text-numeric-table font-semibold">3.0 CR</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Portrait of senior female mathematics professor with neat silver hair in university lecture theatre with chalk-style equations blur." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVoUVa1yTat3gIRG_TYCryLrO4qvvuXY7lia3K3T3gKSkugsbb2KiJIw6L0qjdF6wQGr6k8Jt7SvT8qM3vN76aqPE71CRKwAMHO2qer1YUNU2dasbYa5j1DTWZQNouYAs7Ke3qjIgmN5uG5ZyJV7--oXHKK523yiilK6PiA_LNRTEzzM6KJhkNpx-U2WoIVF8IHCOIR6Qw1epSKSXIljsLSmdS7Sc4pZ1gAbBkzSDmT1lHkvoMmnyLNg"/>
+<span class="font-body-md text-body-md text-on-surface">Dr. Evelyn Reed</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-numeric-table text-numeric-table">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[15px] text-outline">schedule</span>
+<span>Fri 09:00 – 12:00</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm">Room 108</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-variant text-on-surface font-label-sm text-label-sm font-semibold">Math Elective</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#DCFCE7] text-[#15803D] font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">verified</span>
+<span>Registered (Enrolled)</span>
+</span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<button class="text-outline hover:text-secondary p-1 rounded hover:bg-surface-container transition-colors group" title="Drop Course">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 5: ENGR-410 (Staged) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors bg-secondary/5">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-2 h-2 rounded-full bg-[#B45309]"></div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-bold text-on-surface">ENGR-410</span>
+<span class="text-on-surface-variant truncate max-w-xs">Engineering Ethics &amp; Intellectual Property</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md font-numeric-table text-numeric-table font-semibold">1.0 CR</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Portrait of male distinguished academic advisor Dr Marcus Vance in university faculty hall with warm natural light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_pY7Dv8SpDELDSlU5zfZnFWrwNYzPx1oBxc1UtXFGjOm-C3yY8yzEnNOfydd35gUM78ho4Pf0K188ayPvjT24CYaKO2up2fWKGnMUPCrzvUp-PRQqoGBYfZX6blpeTelpK_WX4itsQ4hDJJPJF4x3x5TmwFQIrPHvJA4GlbA5evAloiNHJ0Vn-D6Ji7xBj83WGiOIudwVCDFYKUjS1EPGgMNXEsYt3BS6BEap46XjdsTmeFc-Y5OPIA"/>
+<span class="font-body-md text-body-md text-on-surface">Dr. Marcus Vance</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-numeric-table text-numeric-table">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[15px] text-outline">schedule</span>
+<span>Wed 16:00 – 17:00</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm">Seminar Room 2</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-variant text-on-surface font-label-sm text-label-sm font-semibold">GenEd</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FEF3C7] text-[#B45309] font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">pending</span>
+<span>Staged (Pending Submission)</span>
+</span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<button class="text-outline hover:text-secondary p-1 rounded hover:bg-surface-container transition-colors group" title="Remove Staged Course">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Footer Subtotal Banner -->
+<div class="p-space-md bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md font-body-sm text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#15803D]"></span> 2 Registered (7.0 CR)</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#B45309]"></span> 3 Staged for Final Check (8.0 CR)</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">Staged Total: 15.0 Credits</span>
+<button class="h-[32px] px-space-md bg-primary text-on-primary hover:bg-inverse-surface font-label-md text-label-md rounded-lg flex items-center gap-1 transition-colors">
+<span>Commit 3 Staged Courses</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Course Catalog & Available Offerings Browser -->
+<div class="space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Institutional Catalog</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold">Available Spring 2025 Course Offerings</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Filter by department prerequisites, live seat capacity quotas, and scheduling conflict prevention.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-body-sm text-outline">Viewing 5 of 64 offerings</span>
+</div>
+</div>
+<!-- Advanced Filter & Real-Time Search Bar -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-md">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+<!-- Live Search Input -->
+<div class="md:col-span-5 relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[18px]">search</span>
+<input class="w-full h-[38px] pl-9 pr-4 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest transition-all" placeholder="Search course code, title, instructor, or keywords... (e.g. Algorithms, CS-301)" type="text" value=""/>
+</div>
+<!-- Dropdown Filters -->
+<div class="md:col-span-7 flex items-center gap-space-xs flex-wrap">
+<div class="relative">
+<select class="h-[38px] px-3 pr-8 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg appearance-none cursor-pointer focus:outline-none">
+<option>Dept: Computer Science &amp; Eng.</option>
+<option>Dept: Mathematics &amp; Statistics</option>
+<option>Dept: Electrical Engineering</option>
+<option>Dept: General Engineering</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-2.5 text-outline text-[18px] pointer-events-none">expand_more</span>
+</div>
+<div class="relative">
+<select class="h-[38px] px-3 pr-8 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg appearance-none cursor-pointer focus:outline-none">
+<option>Level: 400-Level Advanced</option>
+<option>Level: 300-Level Intermediate</option>
+<option>Level: 500-Level Graduate</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-2.5 text-outline text-[18px] pointer-events-none">expand_more</span>
+</div>
+<div class="relative">
+<select class="h-[38px] px-3 pr-8 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg appearance-none cursor-pointer focus:outline-none">
+<option>Day: Any Day</option>
+<option>Mon / Wed</option>
+<option>Tue / Thu</option>
+<option>Friday Intensive</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-2.5 text-outline text-[18px] pointer-events-none">expand_more</span>
+</div>
+<button class="h-[38px] px-3 bg-[#DCFCE7] text-[#15803D] hover:bg-[#BBF7D0] font-label-md text-label-md rounded-lg flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">check_box</span>
+<span>Open Seats Only</span>
+</button>
+<button class="h-[38px] px-2 text-outline hover:text-on-surface rounded-lg hover:bg-surface-container transition-colors" title="Reset Filters">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+</button>
+</div>
+</div>
+<!-- Fast Filter Chips -->
+<div class="flex items-center gap-space-xs flex-wrap font-label-sm text-label-sm text-outline pt-space-xs">
+<span class="uppercase tracking-wider font-semibold">Quick Tags:</span>
+<span class="cursor-pointer px-2 py-0.5 rounded bg-surface-container hover:bg-surface-variant text-on-surface-variant transition-colors">Distributed Systems</span>
+<span class="cursor-pointer px-2 py-0.5 rounded bg-surface-container hover:bg-surface-variant text-on-surface-variant transition-colors">Cloud &amp; Security</span>
+<span class="cursor-pointer px-2 py-0.5 rounded bg-surface-container hover:bg-surface-variant text-on-surface-variant transition-colors">Fulfills Major Core</span>
+<span class="cursor-pointer px-2 py-0.5 rounded bg-surface-container hover:bg-surface-variant text-on-surface-variant transition-colors">Morning Sessions</span>
+<span class="cursor-pointer px-2 py-0.5 rounded bg-surface-container hover:bg-surface-variant text-on-surface-variant transition-colors">Zero Textbooks (OER)</span>
+</div>
+</div>
+<!-- Offerings Grid / Course Cards List -->
+<div class="grid grid-cols-1 gap-space-md">
+<!-- Course Offering 1: CS-445 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+<div class="flex-1 space-y-space-xs">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-title-lg text-title-lg font-bold text-on-surface">CS-445</span>
+<span class="text-on-surface font-title-lg text-title-lg">Cloud Architecture &amp; DevOps Engineering</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface font-semibold">3.0 CR</span>
+<span class="px-2 py-0.5 rounded bg-[#DCFCE7] text-[#15803D] font-label-sm text-label-sm font-semibold">14 / 45 Seats Available</span>
+</div>
+<div class="flex items-center gap-space-lg flex-wrap text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">person</span>
+<span>Prof. David K. Rossi</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">schedule</span>
+<span>Tue, Thu 14:00 – 15:30</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">meeting_room</span>
+<span>Engineering Hall 210</span>
+</div>
+<div class="flex items-center gap-1 text-[#15803D]">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Prereq: CS-340 Satisfied (Grade: A-)</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-3xl">
+              Microservices clustering, Kubernetes orchestration, Infrastructure as Code (Terraform), and reliable distributed architectures for hyperscale multi-region services.
+            </p>
+</div>
+<div class="flex lg:flex-col items-center lg:items-end justify-between gap-space-sm self-stretch lg:self-center">
+<span class="font-label-sm text-label-sm text-outline">Course Section 01</span>
+<button class="h-[36px] px-space-md bg-secondary text-on-secondary hover:bg-secondary-container active:bg-on-secondary-fixed font-title-md text-title-md rounded-lg flex items-center gap-1.5 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+<span>Add to Schedule</span>
+</button>
+</div>
+</div>
+<!-- Course Offering 2: CS-470 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+<div class="flex-1 space-y-space-xs">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-title-lg text-title-lg font-bold text-on-surface">CS-470</span>
+<span class="text-on-surface font-title-lg text-title-lg">Applied Cryptography &amp; Network Protocols</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface font-semibold">3.0 CR</span>
+<span class="px-2 py-0.5 rounded bg-[#FEF3C7] text-[#B45309] font-label-sm text-label-sm font-semibold">4 / 40 Seats Available (Fast Filling)</span>
+</div>
+<div class="flex items-center gap-space-lg flex-wrap text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">person</span>
+<span>Dr. Hélène Mercier</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">schedule</span>
+<span>Mon, Wed 16:00 – 17:30</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">meeting_room</span>
+<span>Cybersecurity Lab 104</span>
+</div>
+<div class="flex items-center gap-1 text-[#15803D]">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Prereq: CS-301 Satisfied (Grade: A)</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-3xl">
+              Zero-knowledge protocols, lattice-based quantum resistance, modern TLS implementations, elliptic curve mechanics, and practical vulnerability auditing.
+            </p>
+</div>
+<div class="flex lg:flex-col items-center lg:items-end justify-between gap-space-sm self-stretch lg:self-center">
+<span class="font-label-sm text-label-sm text-outline">Course Section 02</span>
+<button class="h-[36px] px-space-md bg-secondary text-on-secondary hover:bg-secondary-container active:bg-on-secondary-fixed font-title-md text-title-md rounded-lg flex items-center gap-1.5 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+<span>Add to Schedule</span>
+</button>
+</div>
+</div>
+<!-- Course Offering 3: CS-490 (Override Needed) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+<div class="flex-1 space-y-space-xs">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-title-lg text-title-lg font-bold text-on-surface">CS-490</span>
+<span class="text-on-surface font-title-lg text-title-lg">Senior Capstone Project I (Design &amp; Prototyping)</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface font-semibold">4.0 CR</span>
+<span class="px-2 py-0.5 rounded bg-[#DCFCE7] text-[#15803D] font-label-sm text-label-sm font-semibold">22 / 30 Seats Open</span>
+<span class="px-2 py-0.5 rounded bg-[#FEF3C7] text-[#B45309] font-label-sm text-label-sm font-semibold">Dept Approval Required</span>
+</div>
+<div class="flex items-center gap-space-lg flex-wrap text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">person</span>
+<span>Dean Council / Committee</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">schedule</span>
+<span>Thursday 16:30 – 19:30</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">meeting_room</span>
+<span>Innovation Nexus A</span>
+</div>
+<div class="flex items-center gap-1 text-[#B45309]">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>Senior Standing &gt; 90 CR Completed</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-3xl">
+              Team-driven engineering initiative sponsored by corporate partners. Encompasses product definition, continuous delivery pipelines, and comprehensive technical architecture review.
+            </p>
+</div>
+<div class="flex lg:flex-col items-center lg:items-end justify-between gap-space-sm self-stretch lg:self-center">
+<span class="font-label-sm text-label-sm text-outline">Selective Admission</span>
+<button class="h-[36px] px-space-md bg-surface-container text-on-surface hover:bg-surface-variant font-title-md text-title-md rounded-lg flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">edit_document</span>
+<span>Request Override</span>
+</button>
+</div>
+</div>
+<!-- Course Offering 4: CS-415 (Waitlist State) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+<div class="flex-1 space-y-space-xs">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-title-lg text-title-lg font-bold text-on-surface">CS-415</span>
+<span class="text-on-surface font-title-lg text-title-lg">Real-Time Embedded Systems &amp; Firmware</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface font-semibold">4.0 CR</span>
+<span class="px-2 py-0.5 rounded bg-[#FEE2E2] text-[#B91C1C] font-label-sm text-label-sm font-semibold">0 / 35 Full (Waitlist: 6)</span>
+</div>
+<div class="flex items-center gap-space-lg flex-wrap text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">person</span>
+<span>Dr. Akira Tanaka</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">schedule</span>
+<span>Tue, Thu 08:30 – 10:00</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">meeting_room</span>
+<span>Hardware Lab B14</span>
+</div>
+<div class="flex items-center gap-1 text-[#15803D]">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Prereq: Satisfied</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-3xl">
+              Microcontroller firmware development in C/Rust, FreeRTOS task scheduling, DMA bus arbitration, interrupt handling, and hardware logic analyzer debugging.
+            </p>
+</div>
+<div class="flex lg:flex-col items-center lg:items-end justify-between gap-space-sm self-stretch lg:self-center">
+<span class="font-label-sm text-label-sm text-outline">Waitlist Queue</span>
+<button class="h-[36px] px-space-md bg-surface-container hover:bg-surface-variant text-on-surface font-title-md text-title-md rounded-lg flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">hourglass_top</span>
+<span>Join Waitlist (#7)</span>
+</button>
+</div>
+</div>
+<!-- Course Offering 5: CS-482 (Disabled Conflict State) -->
+<div class="bg-surface-container-low/80 rounded-xl p-space-lg opacity-85 flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+<div class="flex-1 space-y-space-xs">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-title-lg text-title-lg font-bold text-outline">CS-482</span>
+<span class="text-outline font-title-lg text-title-lg">Natural Language Processing with Transformers</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-outline font-semibold">3.0 CR</span>
+<span class="px-2 py-0.5 rounded bg-[#FEE2E2] text-[#B91C1C] font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">warning</span>
+<span>Schedule Conflict with Staged Course CS-485</span>
+</span>
+</div>
+<div class="flex items-center gap-space-lg flex-wrap text-outline font-body-sm text-body-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span>Prof. Maya Lin</span>
+</div>
+<div class="flex items-center gap-1 font-semibold text-[#B91C1C]">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Mon, Wed 14:00 – 15:30 (Time Clash)</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">meeting_room</span>
+<span>Turing Hall A</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-outline max-w-3xl">
+              Attention mechanisms, Large Language Model fine-tuning (LoRA), prompt embeddings, and retrieval-augmented generation pipelines.
+            </p>
+</div>
+<div class="flex lg:flex-col items-center lg:items-end justify-between gap-space-sm self-stretch lg:self-center">
+<span class="font-label-sm text-label-sm text-[#B91C1C]">Overlaps CS-485</span>
+<button class="h-[36px] px-space-md bg-surface-container-highest text-outline cursor-not-allowed font-title-md text-title-md rounded-lg flex items-center gap-1.5 opacity-60" disabled="">
+<span class="material-symbols-outlined text-[16px]">block</span>
+<span>Cannot Add (Collision)</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Institutional Validation, Academic Standing & Policy Box -->
+<div class="bg-surface-container-low rounded-xl p-space-lg space-y-space-md">
+<div class="flex items-start gap-space-md">
+<span class="material-symbols-outlined text-[24px] text-secondary mt-0.5">policy</span>
+<div class="space-y-space-xs">
+<h3 class="font-title-lg text-title-lg text-on-surface font-bold">Registration Rules &amp; Enrollment Policies</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Students matriculated in full-time programs must maintain a minimum credit load of <strong>12.0 CR</strong> to preserve institutional scholarship eligibility and F-1/J-1 visa compliance. Under standard undergraduate governance, total registration is capped at <strong>18.0 CR</strong>. Enrollments exceeding 18.0 credits require an approved <span class="text-secondary font-semibold cursor-pointer underline">Dean of Academic Affairs Credit Overload Petition</span> prior to Friday of Week 2.
+          </p>
+<div class="pt-space-xs flex items-center gap-space-lg flex-wrap font-label-sm text-label-sm text-on-surface-variant">
+<span><strong>Add/Drop Without Penalty:</strong> Jan 31, 2025</span>
+<span><strong>Course Withdrawal (Grade W):</strong> March 14, 2025</span>
+<span><strong>Bursar Refund Deadline (100%):</strong> Jan 24, 2025</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}Admissions{% endblock %}
+{% block crumb %}Admissions{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Admissions pipeline</h1><p>Review applications, record decisions and enroll accepted applicants.</p></div>
+  <div class="actions"><a class="btn btn-outline" href="{% url 'admissions:apply' %}" target="_blank" rel="noopener">Public form</a>
+  <a class="btn btn-primary" href="{% url 'admissions:create' %}"><span class="material-symbols-outlined">add</span> New application</a></div></div>
+<div class="chips" style="margin-bottom:16px">
+  <a class="chip{% if not status %} active{% endif %}" href="?">All</a>
+  {% for val, label in statuses %}<a class="chip{% if status == val %} active{% endif %}" href="?status={{ val }}">{{ label }} · {{ counts|get_item:val }}</a>{% endfor %}
+</div>
+<div class="card">
+  <form class="toolbar" method="get"><input class="input grow" type="search" name="q" value="{{ q }}" placeholder="Name, application number or email" aria-label="Search applications">
+    {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}<button class="btn btn-outline">Search</button></form>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Applicant</th><th>Number</th><th>Program</th><th>Intake</th><th>Docs</th><th>Status</th></tr></thead><tbody>
+  {% for a in page %}
+    <tr><td><a href="{% url 'admissions:detail' a.pk %}"><b>{{ a.full_name }}</b></a><div class="muted" style="font-size:12px">{{ a.email }}</div></td><td class="num">{{ a.application_number }}</td>
+      <td>{{ a.desired_program.code }}</td><td>{{ a.intake }}</td>
+      <td>{% if a.documents_verified %}<span class="badge badge-success">Verified</span>{% else %}<span class="badge badge-muted">Unverified</span>{% endif %}</td>
+      <td><span class="badge {{ a.status|badge_class }}">{{ a.get_status_display }}</span></td></tr>
+  {% empty %}<tr><td colspan="6"><div class="empty"><span class="material-symbols-outlined">inbox</span>No applications found.</div></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% include "components/pagination.html" %}
+</div>
+{% endblock %}

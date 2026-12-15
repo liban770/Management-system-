@@ -1,0 +1,115 @@
+{% extends "base_public.html" %}
+{% block title %}Public Credential Verification{% endblock %}
+
+{% block body %}
+<div style="min-height:100vh;background:var(--page);display:flex;flex-direction:column;">
+  <header style="background:#111111;color:#fff;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="brand-mark"><span class="material-symbols-outlined">verified_user</span></div>
+      <div>
+        <b style="display:block;font-size:15px;">UniversityOS Public Registry</b>
+        <small style="font-size:11px;color:#a3a3a3;letter-spacing:.08em;text-transform:uppercase;">Cryptographic Academic Credential Verification</small>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      {% if request.user.is_authenticated %}
+        <a class="btn btn-outline sm" href="{% url 'verification:ledger' %}">Open Registrar Ledger</a>
+      {% else %}
+        <a class="btn btn-outline sm" href="{% url 'accounts:login' %}">Sign in</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <main style="max-width:920px;width:100%;margin:32px auto;padding:0 20px;flex:1;">
+    <div class="card card-pad" style="margin-bottom:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+        <div>
+          <h1>Verify an Official University Credential</h1>
+          <p class="muted" style="margin:4px 0 0;">For employers, graduate admissions offices, licensing boards, and international credential evaluators.</p>
+        </div>
+        <span class="badge badge-muted num">Ledger Block #{{ kpis.latest_block }}</span>
+      </div>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="form-grid">
+          <div class="field wide">
+            <label for="{{ form.q.id_for_label }}">{{ form.q.label }}</label>
+            {{ form.q }}
+            {% if form.q.errors %}<div class="err">{{ form.q.errors.0 }}</div>{% endif %}
+          </div>
+          <div class="field">
+            <label for="{{ form.requester_name.id_for_label }}">{{ form.requester_name.label }}</label>
+            {{ form.requester_name }}
+          </div>
+          <div class="field">
+            <label for="{{ form.requester_category.id_for_label }}">{{ form.requester_category.label }}</label>
+            {{ form.requester_category }}
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px;">
+          <small class="muted">All verification queries are recorded under FERPA 34 CFR &sect;99.32.</small>
+          <button type="submit" class="btn btn-primary">
+            <span class="material-symbols-outlined">verified_user</span> Verify Credential Hash
+          </button>
+        </div>
+      </form>
+    </div>
+
+    {% if result %}
+    <div class="card card-pad" style="margin-bottom:24px;border-left:4px solid {% if result.status == 'verified' %}var(--success){% elif result.status == 'superseded' %}var(--warning){% else %}var(--error){% endif %};">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="material-symbols-outlined" style="font-size:28px;color:{% if result.status == 'verified' %}var(--success){% elif result.status == 'superseded' %}var(--warning){% else %}var(--error){% endif %};">
+            {% if result.status == 'verified' %}verified{% elif result.status == 'superseded' %}update{% else %}gpp_bad{% endif %}
+          </span>
+          <div>
+            <h2 style="font-size:18px;">
+              {% if result.status == 'verified' %}Authentic &amp; Cryptographically Verified
+              {% elif result.status == 'tampered' %}Mismatched Hash — Possible Document Alteration
+              {% elif result.status == 'revoked' %}Revoked Credential
+              {% elif result.status == 'superseded' %}Superseded — Newer Version Exists
+              {% else %}No Matching Record Found{% endif %}
+            </h2>
+            <div class="muted" style="font-size:12px;">Query: <span style="font-family:monospace;">{{ result.query }}</span></div>
+          </div>
+        </div>
+        {% if cred %}
+        <a class="btn btn-outline sm" href="{% url 'verification:receipt_json' cred.serial_number %}?download=1">
+          <span class="material-symbols-outlined">data_object</span> JSON-LD Evidence Bag
+        </a>
+        {% endif %}
+      </div>
+
+      {% if cred %}
+      <dl class="kv" style="padding-top:12px;border-top:1px solid var(--hairline);">
+        <dt>Serial Number</dt><dd class="num" style="font-family:monospace;">{{ cred.serial_number }}</dd>
+        <dt>Subject Name</dt><dd>{{ cred.student.full_name }}</dd>
+        <dt>Student UID</dt><dd class="num" style="font-family:monospace;">{{ cred.student.student_number }}</dd>
+        <dt>Credential Type</dt><dd>{{ cred.get_credential_type_display }}</dd>
+        <dt>Academic Program</dt><dd>{{ cred.student.program.name|default:"—" }}</dd>
+        <dt>Standing &amp; GPA</dt><dd>{{ cred.payload_snapshot.standing|default:"—" }} ({{ cred.payload_snapshot.cgpa|default:"0.00" }} / 4.00)</dd>
+        <dt>Issued Date</dt><dd>{{ cred.issued_at|date:"M d, Y H:i" }} UTC</dd>
+        <dt>Ledger Block</dt><dd class="num" style="font-family:monospace;">#{{ cred.block_number }}</dd>
+        <dt>SHA-256 Digest</dt><dd style="font-family:monospace;font-size:12px;word-break:break-all;">0x{{ cred.document_hash|lower }}</dd>
+        {% if cred.status == 'revoked' and cred.revocation_reason %}
+        <dt>Revocation Notice</dt><dd style="color:var(--error);">{{ cred.revocation_reason }}</dd>
+        {% endif %}
+        {% if cred.status == 'superseded' and cred.superseded_by %}
+        <dt>Replacement Serial</dt><dd><a href="{% url 'verification:public_portal' %}?q={{ cred.superseded_by.serial_number }}" style="color:var(--accent);font-weight:600;">{{ cred.superseded_by.serial_number }}</a></dd>
+        {% endif %}
+      </dl>
+      {% else %}
+      <p class="muted" style="margin:0;">
+        No official UniversityOS credential matches the identifier provided. Please double-check the serial number or SHA-256 digest printed on the credential.
+      </p>
+      {% endif %}
+    </div>
+    {% endif %}
+  </main>
+
+  <footer style="text-align:center;padding:20px;font-size:12px;color:var(--text-2);border-top:1px solid var(--border);background:#fff;">
+    &copy; UniversityOS Office of the Registrar &bull; W3C Verifiable Credentials v2.0 &bull; FERPA 34 CFR &sect;99.32 Compliant
+  </footer>
+</div>
+{% endblock %}
