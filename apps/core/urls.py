@@ -2,7 +2,9 @@ import hashlib
 from datetime import timedelta
 
 from django.contrib.auth.decorators import login_required
+from django.db import connection
 from django.db.models import Count
+from django.http import JsonResponse
 from django.shortcuts import render
 from django.urls import path
 from django.utils import timezone
@@ -351,13 +353,32 @@ def companion_schedule(request):
     )
 
 
+def health(request):
+    """Lightweight liveness/readiness probe verifying database connectivity."""
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+        return JsonResponse({"status": "ok", "service": "universityos", "database": "connected"})
+    except Exception:
+        return JsonResponse({"status": "error", "service": "universityos", "database": "unavailable"}, status=503)
+
+
 def permission_denied(request, exception=None):
     return render(request, "errors/403.html", status=403)
+
+
+def page_not_found(request, exception=None):
+    return render(request, "errors/404.html", status=404)
+
+
+def server_error(request):
+    return render(request, "errors/500.html", status=500)
 
 
 app_name = "core"
 urlpatterns = [
     path("", dashboard, name="dashboard"),
+    path("health/", health, name="health"),
     path("companion/", companion_home, name="companion_home"),
     path("companion/schedule/", companion_schedule, name="companion_schedule"),
 ]

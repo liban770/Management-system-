@@ -2,6 +2,8 @@ from django.contrib import admin
 from django.urls import include, path
 
 handler403 = "apps.core.urls.permission_denied"
+handler404 = "apps.core.urls.page_not_found"
+handler500 = "apps.core.urls.server_error"
 
 urlpatterns = [
     path("django-admin/", admin.site.urls),

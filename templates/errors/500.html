@@ -1,0 +1,10 @@
+{% extends "base_public.html" %}
+{% block title %}Server error{% endblock %}
+{% block body %}
+<div class="auth" style="grid-template-columns:1fr"><main class="auth-main"><div class="auth-box" style="text-align:center">
+  <span class="material-symbols-outlined" style="font-size:40px;color:var(--accent)">error</span>
+  <h1>Something went wrong</h1>
+  <p class="lead">An unexpected institutional service error occurred. Please try again or contact IT Operations.</p>
+  <a class="btn btn-dark" href="/">Back to dashboard</a>
+</div></main></div>
+{% endblock %}

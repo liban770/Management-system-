@@ -720,5 +720,16 @@ class CompanionTests(Base):
         self.assertContains(r_sched, "CS101")
 
 
+class HealthAndSystemTests(Base):
+    def test_health_endpoint_reports_database_ok(self):
+        self.client.logout()
+        resp = self.client.get(reverse("core:health"))
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertEqual(data["status"], "ok")
+        self.assertEqual(data["database"], "connected")
+
+
+
 
 
