@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <div>
+    <h1><%= mode === 'student' ? 'Student Mobile Companion' : mode === 'lecturer' ? 'Lecturer Mobile Workstation' : 'Mobile Academic Schedule' %></h1>
+    <p>Focused daily companion view.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-outline" href="/companion/">Home</a>
+    <a class="btn btn-outline" href="/companion/schedule/">Schedule</a>
+  </div>
+</div>
+
+<% if (mode === 'student' && student) { %>
+  <div class="grid g-3" style="margin-bottom:24px">
+    <div class="card metric"><div class="label">Cumul. GPA</div><div class="value num"><%= gpa_data.cgpa %></div><div class="sub"><%= gpa_data.standing %></div></div>
+    <div class="card metric"><div class="label">Check-In Code</div><div class="value num" style="font-family:monospace"><%= checkinCode %></div><div class="sub">Daily campus pass token</div></div>
+    <div class="card metric"><div class="label">Balance</div><div class="value num">$<%= balance_info.current_balance.toFixed(2) %></div><div class="sub"><%= balance_info.has_financial_hold ? 'Financial Hold' : 'Cleared' %></div></div>
+  </div>
+<% } %>
+
+<% if (mode === 'schedule') { %>
+  <div class="chips" style="margin-bottom:16px">
+    <% for (const d of days) { %>
+      <a class="chip<%= selectedDay === d.idx ? ' active' : '' %>" href="/companion/schedule/?day=<%= d.idx %>"><%= d.full %></a>
+    <% } %>
+  </div>
+<% } %>
+
+<div class="card">
+  <div class="card-head"><h2>Scheduled Sessions</h2></div>
+  <% if (sessions.length) { for (const s of sessions) { %>
+    <div class="list-row">
+      <div>
+        <b><%= s.offering.course.code %></b> <span class="muted"><%= s.offering.course.title %></span>
+        <div class="muted" style="font-size:12px"><%= s.room ? s.room.name + ' · ' + s.room.building : 'TBA' %></div>
+      </div>
+      <span class="num"><b><%= s.start_time %>–<%= s.end_time %></b></span>
+    </div>
+  <% } } else { %>
+    <div class="empty">No scheduled sessions for this day.</div>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

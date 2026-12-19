@@ -1,0 +1,84 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <div>
+    <h1>Cryptographic Document Verification Ledger</h1>
+    <p>SHA-256 anchored credentials · Ledger Block <b class="num">#<%= latestBlock %></b> · FERPA 34 CFR &sect;99.32 compliant</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-outline" href="/verification/public/" target="_blank" rel="noopener"><span class="material-symbols-outlined">public</span> Public Portal</a>
+  </div>
+</div>
+
+<div class="grid g-main">
+  <div class="stack">
+    <div class="card">
+      <div class="card-head"><h2>Issued Credentials</h2></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Serial</th><th>Student</th><th>Type</th><th>Recipient</th><th>Status</th><th class="right">Proof</th></tr></thead>
+          <tbody>
+            <% for (const c of credentials) { %>
+              <tr>
+                <td class="num" style="font-family:monospace"><b><%= c.serial_number %></b><div class="muted" style="font-size:11px">Block #<%= c.block_number %></div></td>
+                <td><%= c.student.user.full_name %></td>
+                <td><%= formatLabel(c.credential_type) %></td>
+                <td><%= c.recipient_name %></td>
+                <td><span class="badge <%= badgeClass(c.status) %>"><%= formatLabel(c.status) %></span></td>
+                <td class="right">
+                  <a class="btn btn-outline sm" href="/verification/receipt/<%= c.serial_number %>.json" target="_blank">JSON-LD</a>
+                  <a class="btn btn-ghost sm" href="/verification/public/?q=<%= c.serial_number %>" target="_blank">Verify</a>
+                </td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>FERPA Verification Audit Journal (Immutable)</h2></div>
+      <div class="table-wrap">
+        <table class="table compact">
+          <thead><tr><th>Serial / Query</th><th>Requester</th><th>Category</th><th>Result</th></tr></thead>
+          <tbody>
+            <% for (const ev of events) { %>
+              <tr>
+                <td class="num" style="font-family:monospace;font-size:12px"><%= ev.serial_number %></td>
+                <td><%= ev.requester_name %></td>
+                <td><%= formatLabel(ev.requester_category) %></td>
+                <td><span class="badge <%= badgeClass(ev.result_status) %>"><%= formatLabel(ev.result_status) %></span></td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <% if (canIssue) { %>
+  <div class="card card-pad" style="align-self:start">
+    <h2 style="margin-bottom:12px">Issue &amp; Anchor Credential</h2>
+    <p class="muted" style="font-size:12px;margin:0 0 14px">Issuing a newer credential of the same type automatically supersedes the prior version.</p>
+    <form method="post" action="/verification/issue/">
+      <div class="field">
+        <label>Student</label>
+        <select class="input" name="student_id" required>
+          <% for (const st of students) { %><option value="<%= st.id %>"><%= st.user.full_name %> (<%= st.student_number %>)</option><% } %>
+        </select>
+      </div>
+      <div class="field">
+        <label>Credential Type</label>
+        <select class="input" name="credential_type">
+          <option value="transcript">Official Transcript</option>
+          <option value="degree">Degree Certificate</option>
+          <option value="enrollment">Enrollment Verification</option>
+          <option value="dean_letter">Dean's Letter</option>
+        </select>
+      </div>
+      <div class="field"><label>Recipient Organization</label><input class="input" name="recipient_name" placeholder="e.g., Stanford Grad Admissions" required></div>
+      <button class="btn btn-primary" style="width:100%" type="submit">Sign &amp; Anchor to Ledger</button>
+    </form>
+  </div>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <div><h1>Course Registration</h1><p><% if (semester) { %><%= semester.name %> · <% } %>Enforces prerequisites, capacity, credit limits, timetable conflicts, and financial holds.</p></div>
+</div>
+
+<% if (isStudent && student && student.financial_hold) { %>
+  <div class="alert alert-error" style="margin-bottom:20px">Active Financial Hold: <%= student.financial_hold_reason %></div>
+<% } %>
+
+<div class="stack">
+  <% if (isStudent) { %>
+  <div class="card">
+    <div class="card-head"><h2>Available Offerings</h2></div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Course</th><th>Lecturer</th><th>Credits</th><th>Seats</th><th class="right">Action</th></tr></thead>
+        <tbody>
+          <% for (const o of offerings) { %>
+            <tr>
+              <td><b><%= o.course.code %></b> <%= o.course.title %></td>
+              <td><%= o.lecturer ? o.lecturer.full_name : 'TBA' %></td>
+              <td class="num"><%= o.course.credit_hours %></td>
+              <td class="num"><%= o.regCount %> / <%= o.capacity %></td>
+              <td class="right">
+                <form method="post" action="/registration/register/<%= o.id %>/" style="display:inline">
+                  <button class="btn btn-primary sm" type="submit">Register</button>
+                </form>
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <% } %>
+
+  <div class="card">
+    <div class="card-head"><h2><%= isStudent ? 'My Registered Courses' : 'Institutional Registrations' %></h2></div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><% if (!isStudent) { %><th>Student</th><% } %><th>Course</th><th>Semester</th><th>Status</th><th class="right">Action</th></tr></thead>
+        <tbody>
+          <% if (regs.length) { for (const r of regs) { %>
+            <tr>
+              <% if (!isStudent) { %><td><b><%= r.student.user.full_name %></b><div class="muted num" style="font-size:12px"><%= r.student.student_number %></div></td><% } %>
+              <td><b><%= r.offering.course.code %></b> <%= r.offering.course.title %></td>
+              <td><%= r.offering.semester.name %></td>
+              <td><span class="badge <%= badgeClass(r.status) %>"><%= formatLabel(r.status) %></span></td>
+              <td class="right">
+                <% if (r.status !== 'dropped') { %>
+                <form method="post" action="/registration/drop/<%= r.id %>/" style="display:inline">
+                  <button class="btn btn-danger sm" type="submit">Drop</button>
+                </form>
+                <% } %>
+              </td>
+            </tr>
+          <% } } else { %>
+            <tr><td colspan="5"><div class="empty">No registrations found.</div></td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,35 @@
+<%- include('partials/public_header') %>
+<div class="public-wrap">
+  <div class="page-head">
+    <div><h1>Track Your Application</h1><p>Check live admissions status using your application number and email.</p></div>
+    <div class="actions">
+      <a class="btn btn-outline" href="/admissions/apply/">Apply now</a>
+      <a class="btn btn-ghost" href="/accounts/login/">Sign in</a>
+    </div>
+  </div>
+
+  <div class="card card-pad" style="margin-bottom:20px">
+    <% if (error) { %><div class="alert alert-error" style="margin-bottom:16px"><%= error %></div><% } %>
+    <form method="post" action="/admissions/track/">
+      <div class="form-grid">
+        <div class="field"><label>Application Number</label><input class="input" name="application_number" value="<%= qNum %>" placeholder="APP-2026-0001" required></div>
+        <div class="field"><label>Email Address</label><input class="input" type="email" name="email" value="<%= qEmail %>" placeholder="hawa@example.test" required></div>
+      </div>
+      <button class="btn btn-primary" type="submit">Check Status</button>
+    </form>
+  </div>
+
+  <% if (result) { %>
+    <div class="card card-pad">
+      <h2 style="margin-bottom:14px">Application Status</h2>
+      <dl class="kv">
+        <dt>Applicant</dt><dd><%= result.full_name %></dd>
+        <dt>Number</dt><dd class="num"><%= result.application_number %></dd>
+        <dt>Program</dt><dd><%= result.program ? result.program.name : '' %></dd>
+        <dt>Status</dt><dd><span class="badge <%= badgeClass(result.status) %>"><%= formatLabel(result.status) %></span></dd>
+        <dt>Documents</dt><dd><span class="badge <%= result.documents_verified ? 'badge-success' : 'badge-muted' %>"><%= result.documents_verified ? 'Verified' : 'Pending Verification' %></span></dd>
+      </dl>
+    </div>
+  <% } %>
+</div>
+<%- include('partials/public_footer') %>

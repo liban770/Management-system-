@@ -1,0 +1,88 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <div>
+    <h1><%= a.full_name %></h1>
+    <p class="num"><%= a.application_number %> · <%= a.program ? a.program.name : '' %></p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-outline" href="/admissions/">Back to pipeline</a>
+  </div>
+</div>
+
+<div class="grid g-main">
+  <div class="stack">
+    <div class="card card-pad">
+      <h2 style="margin-bottom:16px">Applicant Dossier</h2>
+      <dl class="kv">
+        <dt>Application #</dt><dd class="num"><%= a.application_number %></dd>
+        <dt>Email</dt><dd><%= a.email %></dd>
+        <dt>Phone</dt><dd><%= a.phone || '—' %></dd>
+        <dt>Desired Program</dt><dd><%= a.program ? a.program.name : '—' %></dd>
+        <dt>Intake</dt><dd><%= a.intake ? a.intake.name : '—' %></dd>
+        <dt>Previous Education</dt><dd><%= a.previous_education || '—' %></dd>
+        <dt>Documents</dt><dd><span class="badge <%= a.documents_verified ? 'badge-success' : 'badge-muted' %>"><%= a.documents_verified ? 'Verified' : 'Unverified' %></span></dd>
+        <dt>Status</dt><dd><span class="badge <%= badgeClass(a.status) %>"><%= formatLabel(a.status) %></span></dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Decision &amp; Audit History</h2></div>
+      <ul class="timeline">
+        <% for (const h of a.history) { %>
+          <li>
+            <span class="badge <%= badgeClass(h.to_status) %>"><%= formatLabel(h.to_status) %></span>
+            <div class="muted" style="margin-top:4px"><%= h.reason %> · <%= h.by %> · <%= h.at %></div>
+          </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stack">
+    <div class="card card-pad">
+      <h2 style="margin-bottom:12px">Document Verification</h2>
+      <form method="post" action="/admissions/<%= a.id %>/">
+        <input type="hidden" name="action" value="verify_docs">
+        <div class="check-field">
+          <input class="checkbox" type="checkbox" id="docs_v" name="documents_verified" <%= a.documents_verified ? 'checked' : '' %>>
+          <label for="docs_v">Supporting academic documents verified</label>
+        </div>
+        <button class="btn btn-outline" style="width:100%" type="submit">Save verification</button>
+      </form>
+    </div>
+
+    <% if (a.allowed_next.length) { %>
+    <div class="card card-pad">
+      <h2 style="margin-bottom:12px">Advance Workflow</h2>
+      <form method="post" action="/admissions/<%= a.id %>/">
+        <input type="hidden" name="action" value="transition">
+        <div class="field">
+          <label for="to_status">Next status</label>
+          <select class="input" id="to_status" name="to">
+            <% for (const nxt of a.allowed_next) { %>
+              <option value="<%= nxt %>"><%= formatLabel(nxt) %></option>
+            <% } %>
+          </select>
+        </div>
+        <div class="field">
+          <label for="reason">Decision notes</label>
+          <input class="input" id="reason" name="reason" placeholder="Rationale for decision">
+        </div>
+        <button class="btn btn-primary" style="width:100%" type="submit">Record transition</button>
+      </form>
+    </div>
+    <% } %>
+
+    <% if (can_enroll) { %>
+    <div class="card card-pad" style="border-left:4px solid var(--success)">
+      <h2 style="margin-bottom:8px">Registrar Enrollment</h2>
+      <p class="muted" style="margin:0 0 14px;font-size:13px">Convert this accepted applicant into an active university student with an official student number.</p>
+      <form method="post" action="/admissions/<%= a.id %>/">
+        <input type="hidden" name="action" value="enroll">
+        <button class="btn btn-dark" style="width:100%" type="submit">Enroll as Student</button>
+      </form>
+    </div>
+    <% } %>
+  </div>
+</div>
+<%- include('partials/footer') %>

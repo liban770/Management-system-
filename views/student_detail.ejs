@@ -1,0 +1,87 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <div>
+    <h1><%= s.user.full_name %></h1>
+    <p class="num"><%= s.student_number %> · <%= s.program ? s.program.name : '' %></p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-outline" href="/students/<%= s.id %>/id-card/"><span class="material-symbols-outlined">badge</span> Digital ID</a>
+    <a class="btn btn-outline" href="/students/">Back to directory</a>
+  </div>
+</div>
+
+<div class="grid g-main">
+  <div class="stack">
+    <div class="card card-pad">
+      <h2 style="margin-bottom:16px">Student Record</h2>
+      <dl class="kv">
+        <dt>Student Number</dt><dd class="num"><%= s.student_number %></dd>
+        <dt>Email</dt><dd><%= s.user.email %></dd>
+        <dt>Phone</dt><dd><%= s.phone || '—' %></dd>
+        <dt>Program</dt><dd><%= s.program ? s.program.name : '—' %></dd>
+        <dt>Department</dt><dd><%= s.department ? s.department.name : '—' %></dd>
+        <dt>Admission Date</dt><dd class="num"><%= s.admission_date %></dd>
+        <dt>Status</dt><dd><span class="badge <%= badgeClass(s.enrollment_status) %>"><%= formatLabel(s.enrollment_status) %></span> <% if (s.financial_hold) { %><span class="badge badge-danger">Financial Hold</span><% } %></dd>
+        <dt>Cumulative GPA</dt><dd class="num"><%= gpa_data.cgpa %> (<%= gpa_data.standing %>)</dd>
+        <dt>Fee Balance</dt><dd class="num">$<%= balance_info.current_balance.toFixed(2) %></dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Course Registrations</h2></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Course</th><th>Semester</th><th>Credits</th><th>Status</th></tr></thead>
+          <tbody>
+            <% if (regs.length) { for (const r of regs) { %>
+              <tr>
+                <td><b><%= r.offering.course.code %></b> <%= r.offering.course.title %></td>
+                <td><%= r.offering.semester.name %></td>
+                <td class="num"><%= r.offering.course.credit_hours %></td>
+                <td><span class="badge <%= badgeClass(r.status) %>"><%= formatLabel(r.status) %></span></td>
+              </tr>
+            <% } } else { %>
+              <tr><td colspan="4"><div class="empty">No registrations on record.</div></td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="stack">
+    <% if (can_status && s.enrollment_status !== 'withdrawn') { %>
+    <div class="card card-pad">
+      <h2 style="margin-bottom:12px">Update Enrollment Status</h2>
+      <form method="post" action="/students/<%= s.id %>/status/">
+        <div class="field">
+          <label for="new_status">New status</label>
+          <select class="input" id="new_status" name="new_status">
+            <% for (const st of statuses) { %>
+              <option value="<%= st.value %>" <%= s.enrollment_status === st.value ? 'selected' : '' %>><%= st.label %></option>
+            <% } %>
+          </select>
+        </div>
+        <div class="field">
+          <label for="reason">Reason</label>
+          <input class="input" id="reason" name="reason" placeholder="Documented administrative reason" required>
+        </div>
+        <button class="btn btn-primary" style="width:100%" type="submit">Update Status</button>
+      </form>
+    </div>
+    <% } %>
+
+    <div class="card">
+      <div class="card-head"><h2>Status History</h2></div>
+      <ul class="timeline">
+        <% for (const h of s.statusHistory) { %>
+          <li>
+            <b><span class="badge <%= badgeClass(h.to_status) %>"><%= formatLabel(h.to_status) %></span></b>
+            <div class="muted" style="margin-top:4px"><%= h.reason %> · <%= h.at %></div>
+          </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

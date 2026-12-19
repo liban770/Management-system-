@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <div><h1>Weekly Timetable</h1><p><% if (semester) { %><%= semester.name %> · <% } %>Conflict-free room and lecturer schedule.</p></div>
+</div>
+
+<div class="week">
+  <% for (const d of byDay) { %>
+    <div class="day">
+      <h3><span><%= d.full %></span><span class="muted num"><%= d.sessions.length %></span></h3>
+      <% if (d.sessions.length) { for (const s of d.sessions) { %>
+        <div class="slot">
+          <b><%= s.offering.course.code %></b>
+          <div><%= s.offering.course.title %></div>
+          <div class="muted num" style="margin-top:4px"><%= s.start_time %>–<%= s.end_time %> · <%= s.room ? s.room.name : 'TBA' %></div>
+        </div>
+      <% } } else { %>
+        <div class="empty" style="padding:24px 12px">No sessions</div>
+      <% } %>
+    </div>
+  <% } %>
+</div>
+
+<div class="card" style="margin-top:24px">
+  <div class="card-head"><h2>Teaching Rooms</h2></div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Room</th><th>Building</th><th>Capacity</th></tr></thead>
+      <tbody>
+        <% for (const r of rooms) { %>
+          <tr><td><b><%= r.name %></b></td><td><%= r.building %></td><td class="num"><%= r.capacity %> seats</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('partials/footer') %>

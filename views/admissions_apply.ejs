@@ -1,0 +1,50 @@
+<%- include('partials/public_header') %>
+<div class="public-wrap">
+  <div class="page-head">
+    <div><h1>Apply to <%= institution.name %></h1><p>Online prospective student admissions portal.</p></div>
+    <div class="actions">
+      <a class="btn btn-outline" href="/admissions/track/">Track application</a>
+      <a class="btn btn-ghost" href="/accounts/login/">Sign in</a>
+    </div>
+  </div>
+
+  <% if (created) { %>
+    <div class="card card-pad" style="border-left:4px solid var(--success)">
+      <h2>Application Received</h2>
+      <p class="muted">Save your application number below to track your admission decision.</p>
+      <dl class="kv" style="margin:16px 0">
+        <dt>Application Number</dt><dd class="num" style="font-family:monospace;font-size:16px"><%= created.application_number %></dd>
+        <dt>Applicant</dt><dd><%= created.full_name %></dd>
+        <dt>Program</dt><dd><%= created.program ? created.program.name : '' %></dd>
+        <dt>Status</dt><dd><span class="badge badge-warn">Submitted</span></dd>
+      </dl>
+      <a class="btn btn-primary" href="/admissions/track/">Track Status</a>
+    </div>
+  <% } else { %>
+    <div class="card card-pad">
+      <% if (error) { %><div class="alert alert-error" style="margin-bottom:16px"><%= error %></div><% } %>
+      <form method="post" action="/admissions/apply/">
+        <div class="form-grid">
+          <div class="field"><label>Full Name</label><input class="input" name="full_name" required></div>
+          <div class="field"><label>Email Address</label><input class="input" type="email" name="email" required></div>
+          <div class="field"><label>Phone Number</label><input class="input" name="phone" placeholder="+252 61 ..."></div>
+          <div class="field">
+            <label>Desired Program</label>
+            <select class="input" name="desired_program" required>
+              <% for (const p of programs) { %><option value="<%= p.id %>"><%= p.code %> — <%= p.name %></option><% } %>
+            </select>
+          </div>
+          <div class="field">
+            <label>Intake Term</label>
+            <select class="input" name="intake">
+              <% for (const s of semesters) { %><option value="<%= s.id %>"><%= s.name %></option><% } %>
+            </select>
+          </div>
+          <div class="field wide"><label>Previous Education</label><textarea class="input" name="previous_education" rows="3" placeholder="Secondary school or prior degree details"></textarea></div>
+        </div>
+        <button class="btn btn-primary" type="submit">Submit Application</button>
+      </form>
+    </div>
+  <% } %>
+</div>
+<%- include('partials/public_footer') %>

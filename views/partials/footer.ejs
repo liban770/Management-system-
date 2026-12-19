@@ -1,0 +1,12 @@
+    </main>
+  </div>
+</div>
+<script>
+  var toggle = document.getElementById('menuToggle');
+  if (toggle) {
+    toggle.addEventListener('click', function(){ document.getElementById('sidebar').classList.toggle('open'); });
+  }
+</script>
+<% if (typeof extraScripts !== 'undefined' && extraScripts) { %><%- extraScripts %><% } %>
+</body>
+</html>

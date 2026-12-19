@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <div><h1>Welcome, <%= user.first_name %></h1><p><%= todayLabel %></p></div>
+  <div class="actions">
+    <a class="btn btn-outline" href="/companion/"><span class="material-symbols-outlined">smartphone</span> Mobile Workstation</a>
+    <a class="btn btn-outline" href="/examinations/"><span class="material-symbols-outlined">assignment_turned_in</span> Grade Sheets</a>
+    <a class="btn btn-primary" href="/attendance/"><span class="material-symbols-outlined">fact_check</span> Attendance</a>
+  </div>
+</div>
+
+<div class="grid g-4">
+  <div class="card metric"><div class="label">Assigned courses</div><div class="value num"><%= offerings.length %></div><div class="sub">Active term offerings</div></div>
+  <div class="card metric"><div class="label">Classes today</div><div class="value num"><%= today_sessions.length %></div><div class="sub"><a href="/companion/schedule/" style="color:var(--accent);font-weight:600">Daily schedule</a></div></div>
+  <div class="card metric"><div class="label">Attendance sessions open</div><div class="value num"><%= open_sessions.length %></div><div class="sub">Awaiting completion</div></div>
+  <div class="card metric"><div class="label">Grade sheets</div><div class="value num"><%= grade_sheets.length %></div><div class="sub"><a href="/examinations/" style="color:var(--accent);font-weight:600">Manage marks</a></div></div>
+</div>
+
+<div class="grid g-2" style="margin-top:24px">
+  <div class="card">
+    <div class="card-head"><h2>Today's classes</h2><a class="btn btn-ghost sm" href="/timetable/">Full week</a></div>
+    <% if (today_sessions.length) { for (const s of today_sessions) { %>
+      <div class="list-row">
+        <div><b><%= s.offering.course.code %></b> <span class="muted">Group <%= s.offering.class_group %> · <%= s.room ? s.room.name : '' %></span></div>
+        <span class="num"><%= s.start_time %>–<%= s.end_time %></span>
+      </div>
+    <% } } else { %>
+      <div class="empty">No classes today.</div>
+    <% } %>
+  </div>
+  <div class="card">
+    <div class="card-head"><h2>Grade sheets</h2></div>
+    <% if (grade_sheets.length) { for (const gs of grade_sheets) { %>
+      <div class="list-row">
+        <div><b><%= gs.offering.course.code %></b> <span class="muted">Grade Sheet · <%= formatLabel(gs.status) %></span></div>
+        <a class="btn btn-outline sm" href="/examinations/">Open Sheet</a>
+      </div>
+    <% } } else { %>
+      <div class="empty">Nothing pending.</div>
+    <% } %>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <div class="card-head"><h2>My courses</h2></div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Course</th><th>Semester</th><th>Group</th><th>Registered</th><th></th></tr></thead>
+        <tbody>
+          <% if (offerings.length) { for (const o of offerings) { %>
+            <tr>
+              <td><b><%= o.course.code %></b> <%= o.course.title %></td>
+              <td><%= o.semester.name %></td>
+              <td><%= o.class_group %></td>
+              <td class="num"><%= o.regCount %>/<%= o.capacity %></td>
+              <td class="right"><a class="btn btn-outline sm" href="/attendance/">Attendance</a></td>
+            </tr>
+          <% } } else { %>
+            <tr><td colspan="5"><div class="empty">No courses assigned this term.</div></td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

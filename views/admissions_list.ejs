@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <div><h1>Admissions pipeline</h1><p>Review applications, record decisions and enroll accepted applicants.</p></div>
+  <div class="actions">
+    <a class="btn btn-outline" href="/admissions/apply/" target="_blank" rel="noopener">Public form</a>
+    <a class="btn btn-primary" href="/admissions/apply/"><span class="material-symbols-outlined">add</span> New application</a>
+  </div>
+</div>
+
+<div class="chips" style="margin-bottom:16px">
+  <a class="chip<%= !status ? ' active' : '' %>" href="/admissions/">All</a>
+  <% for (const st of statuses) { %>
+    <a class="chip<%= status === st.value ? ' active' : '' %>" href="/admissions/?status=<%= st.value %>"><%= st.label %> · <%= counts[st.value] || 0 %></a>
+  <% } %>
+</div>
+
+<div class="card">
+  <form class="toolbar" method="get" action="/admissions/">
+    <input class="input grow" type="search" name="q" value="<%= q %>" placeholder="Name, application number or email" aria-label="Search applications">
+    <% if (status) { %><input type="hidden" name="status" value="<%= status %>"><% } %>
+    <button class="btn btn-outline">Search</button>
+  </form>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Applicant</th><th>Number</th><th>Program</th><th>Intake</th><th>Docs</th><th>Status</th></tr></thead>
+      <tbody>
+        <% if (applicants.length) { for (const a of applicants) { %>
+          <tr>
+            <td><a href="/admissions/<%= a.id %>/"><b><%= a.full_name %></b></a><div class="muted" style="font-size:12px"><%= a.email %></div></td>
+            <td class="num"><%= a.application_number %></td>
+            <td><%= a.program ? a.program.code : '—' %></td>
+            <td><%= a.intake ? a.intake.name : '—' %></td>
+            <td><% if (a.documents_verified) { %><span class="badge badge-success">Verified</span><% } else { %><span class="badge badge-muted">Unverified</span><% } %></td>
+            <td><span class="badge <%= badgeClass(a.status) %>"><%= formatLabel(a.status) %></span></td>
+          </tr>
+        <% } } else { %>
+          <tr><td colspan="6"><div class="empty"><span class="material-symbols-outlined">inbox</span>No applications found.</div></td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('partials/footer') %>

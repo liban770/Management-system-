@@ -1,0 +1,103 @@
+<%- include('partials/public_header') %>
+<div style="min-height:100vh;background:var(--page);display:flex;flex-direction:column;">
+  <header style="background:#111111;color:#fff;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="brand-mark"><span class="material-symbols-outlined">verified_user</span></div>
+      <div>
+        <b style="display:block;font-size:15px;">UniversityOS Public Registry</b>
+        <small style="font-size:11px;color:#a3a3a3;letter-spacing:.08em;text-transform:uppercase;">Cryptographic Academic Credential Verification</small>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <% if (user) { %>
+        <a class="btn btn-outline sm" href="/verification/">Open Registrar Ledger</a>
+      <% } else { %>
+        <a class="btn btn-outline sm" href="/accounts/login/">Sign in</a>
+      <% } %>
+    </div>
+  </header>
+
+  <main style="max-width:920px;width:100%;margin:32px auto;padding:0 20px;flex:1;">
+    <div class="card card-pad" style="margin-bottom:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+        <div>
+          <h1>Verify an Official University Credential</h1>
+          <p class="muted" style="margin:4px 0 0;">For employers, graduate admissions offices, licensing boards, and international credential evaluators.</p>
+        </div>
+        <span class="badge badge-muted num">Ledger Block #<%= latestBlock %></span>
+      </div>
+
+      <form method="post" action="/verification/public/" novalidate>
+        <div class="form-grid">
+          <div class="field wide">
+            <label for="id_q">Credential Serial Number or SHA-256 Digest</label>
+            <input class="input" id="id_q" name="q" value="<%= q %>" placeholder="e.g., UOS-2026-00048" required>
+          </div>
+          <div class="field">
+            <label for="id_req">Verifying Organization</label>
+            <input class="input" id="id_req" name="requester_name" value="<%= requester_name %>" placeholder="Acme Corp HR">
+          </div>
+          <div class="field">
+            <label for="id_cat">Requester Category</label>
+            <select class="input" id="id_cat" name="requester_category">
+              <option value="employer" <%= requester_category==='employer'?'selected':'' %>>Employer</option>
+              <option value="graduate_portal" <%= requester_category==='graduate_portal'?'selected':'' %>>Graduate Admissions</option>
+              <option value="foreign_evaluator" <%= requester_category==='foreign_evaluator'?'selected':'' %>>Credential Evaluator (WES)</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px;">
+          <small class="muted">All verification queries are recorded under FERPA 34 CFR &sect;99.32.</small>
+          <button type="submit" class="btn btn-primary">
+            <span class="material-symbols-outlined">verified_user</span> Verify Credential Hash
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <% if (result) { %>
+    <div class="card card-pad" style="margin-bottom:24px;border-left:4px solid <%= result.status === 'verified' ? 'var(--success)' : result.status === 'superseded' ? 'var(--warning)' : 'var(--error)' %>;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+        <div>
+          <h2 style="font-size:18px;">
+            <% if (result.status === 'verified') { %>Authentic &amp; Cryptographically Verified
+            <% } else if (result.status === 'tampered') { %>Mismatched Hash — Possible Document Alteration
+            <% } else if (result.status === 'revoked') { %>Revoked Credential
+            <% } else if (result.status === 'superseded') { %>Superseded — Newer Version Exists
+            <% } else { %>No Matching Record Found<% } %>
+          </h2>
+          <div class="muted" style="font-size:12px;">Query: <span style="font-family:monospace;"><%= result.query %></span></div>
+        </div>
+        <% if (cred) { %>
+          <a class="btn btn-outline sm" href="/verification/receipt/<%= cred.serial_number %>.json" target="_blank">
+            <span class="material-symbols-outlined">data_object</span> JSON-LD Evidence Bag
+          </a>
+        <% } %>
+      </div>
+
+      <% if (cred) { %>
+      <dl class="kv" style="padding-top:12px;border-top:1px solid var(--hairline);">
+        <dt>Serial Number</dt><dd class="num" style="font-family:monospace;"><%= cred.serial_number %></dd>
+        <dt>Subject Name</dt><dd><%= cred.student.user.full_name %></dd>
+        <dt>Student UID</dt><dd class="num" style="font-family:monospace;"><%= cred.student.student_number %></dd>
+        <dt>Credential Type</dt><dd><%= formatLabel(cred.credential_type) %></dd>
+        <dt>Academic Program</dt><dd><%= cred.student.program ? cred.student.program.name : '—' %></dd>
+        <dt>Standing &amp; GPA</dt><dd><%= cred.payload_snapshot.standing %> (<%= cred.payload_snapshot.cgpa %> / 4.00)</dd>
+        <dt>Ledger Block</dt><dd class="num" style="font-family:monospace;">#<%= cred.block_number %></dd>
+        <dt>SHA-256 Digest</dt><dd style="font-family:monospace;font-size:12px;word-break:break-all;">0x<%= cred.document_hash %></dd>
+        <% if (cred.status === 'superseded' && cred.supersededBy) { %>
+          <dt>Replacement Serial</dt><dd><a href="/verification/public/?q=<%= cred.supersededBy.serial_number %>" style="color:var(--accent);font-weight:600;"><%= cred.supersededBy.serial_number %></a></dd>
+        <% } %>
+      </dl>
+      <% } else { %>
+        <p class="muted" style="margin:0;">No official UniversityOS credential matches the identifier provided.</p>
+      <% } %>
+    </div>
+    <% } %>
+  </main>
+
+  <footer style="text-align:center;padding:20px;font-size:12px;color:var(--text-2);border-top:1px solid var(--border);background:#fff;">
+    &copy; UniversityOS Office of the Registrar &bull; W3C Verifiable Credentials v2.0 &bull; FERPA 34 CFR &sect;99.32 Compliant
+  </footer>
+</div>
+<%- include('partials/public_footer') %>

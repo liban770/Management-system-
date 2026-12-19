@@ -1,0 +1,109 @@
+<%- include('partials/header') %>
+<% if (mode === 'users') { %>
+  <div class="page-head"><div><h1>Users &amp; Institutional Roles</h1><p>Active accounts and scoped RBAC role assignments.</p></div></div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>User</th><th>Email</th><th>Role</th><th>Scope</th><th>Status</th></tr></thead>
+        <tbody>
+          <% for (const u of users) { %>
+            <tr>
+              <td><b><%= u.full_name %></b></td>
+              <td><%= u.email %></td>
+              <td><span class="badge badge-info"><%= u.primary_role_name %></span></td>
+              <td class="muted"><%= u.roles[0].scope_type %><%= u.roles[0].scope_id ? ' #' + u.roles[0].scope_id : '' %></td>
+              <td><span class="badge <%= u.is_active ? 'badge-success' : 'badge-danger' %>"><%= u.is_active ? 'Active' : 'Disabled' %></span></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% } else if (mode === 'matrix') { %>
+  <div class="page-head"><div><h1>Roles &amp; Permissions Matrix</h1><p>Least-privilege access across all institutional modules.</p></div></div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="table compact matrix">
+        <thead>
+          <tr>
+            <th>Module</th>
+            <% for (const r of roles) { %><th title="<%= r.name %>"><%= r.code.replace('_', ' ') %></th><% } %>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const m of modules) { %>
+            <tr>
+              <td><b><%= m.name %></b></td>
+              <% for (const r of roles) { %>
+                <td class="<%= m.roles.includes(r.code) ? 'yes' : 'no' %>"><%= m.roles.includes(r.code) ? '✓' : '—' %></td>
+              <% } %>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% } else if (mode === 'institution') { %>
+  <div class="page-head"><div><h1>Institution Structure</h1><p><%= institution.name %> · Faculties, departments, programs, and academic calendar.</p></div></div>
+  <div class="grid g-2">
+    <div class="card">
+      <div class="card-head"><h2>Faculties &amp; Programs</h2></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Code</th><th>Program</th><th>Credits</th></tr></thead>
+          <tbody>
+            <% for (const p of programs) { %>
+              <tr><td class="num"><b><%= p.code %></b></td><td><%= p.name %></td><td class="num"><%= p.total_credit_requirement %></td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Semesters</h2></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Term</th><th>Dates</th><th>Status</th></tr></thead>
+          <tbody>
+            <% for (const s of semesters) { %>
+              <tr><td><b><%= s.name %></b></td><td class="num"><%= s.start_date %> → <%= s.end_date %></td><td><span class="badge <%= badgeClass(s.status) %>"><%= formatLabel(s.status) %></span></td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+<% } else if (mode === 'notifications') { %>
+  <div class="page-head"><div><h1>Notifications</h1><p>Institutional notices and workflow alerts.</p></div></div>
+  <div class="card">
+    <% if (notifications.length) { for (const n of notifications) { %>
+      <div class="list-row">
+        <div><b><%= n.title %></b><div class="muted"><%= n.body %></div></div>
+        <span class="muted num"><%= n.created_at %></span>
+      </div>
+    <% } } else { %>
+      <div class="empty">You have no notifications.</div>
+    <% } %>
+  </div>
+<% } else { %>
+  <div class="page-head"><div><h1>Immutable Audit Log</h1><p>Append-only institutional trail of critical actions, overrides, and exports.</p></div></div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="table compact">
+        <thead><tr><th>Timestamp</th><th>Action</th><th>Actor</th><th>Target</th><th>Details</th></tr></thead>
+        <tbody>
+          <% for (const e of auditEvents) { %>
+            <tr>
+              <td class="num" style="font-size:12px"><%= e.created_at.slice(0, 19).replace('T', ' ') %></td>
+              <td><span class="badge badge-muted"><%= e.action %></span></td>
+              <td><%= e.actor_email %></td>
+              <td class="num"><%= e.target %></td>
+              <td class="muted"><%= e.reason %></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% } %>
+<%- include('partials/footer') %>

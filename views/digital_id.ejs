@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <div><h1>Digital Academic ID &amp; Campus Pass</h1><p>Cryptographically attested institutional identity card.</p></div>
+  <div class="actions"><button class="btn btn-outline no-print" onclick="window.print()"><span class="material-symbols-outlined">print</span> Print Pass</button></div>
+</div>
+
+<div class="grid g-2">
+  <div class="card" style="overflow:hidden;border:2px solid var(--sidebar)">
+    <div style="background:var(--sidebar);color:#fff;padding:20px 24px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a3a3a3">UniversityOS Campus Pass</div>
+        <b style="font-size:18px;display:block;margin-top:4px"><%= s.user.full_name %></b>
+      </div>
+      <div class="avatar" style="width:48px;height:48px;font-size:16px;background:var(--accent)"><%= s.user.initials %></div>
+    </div>
+    <div class="card-pad">
+      <dl class="kv">
+        <dt>Student UID</dt><dd class="num" style="font-family:monospace"><%= s.student_number %></dd>
+        <dt>Program</dt><dd><%= s.program ? s.program.name : '—' %></dd>
+        <dt>Standing</dt><dd><%= gpa_data.standing %> (GPA <%= gpa_data.cgpa %>)</dd>
+        <dt>Bursar Status</dt>
+        <dd>
+          <% if (s.financial_hold) { %>
+            <span class="badge badge-danger">Financial Hold</span>
+          <% } else { %>
+            <span class="badge badge-success">Cleared</span>
+          <% } %>
+        </dd>
+        <dt>Ledger Proof</dt><dd class="num" style="font-family:monospace"><%= ledger_proof %></dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Campus Access Zones</h2><span class="badge <%= is_active_pass ? 'badge-success' : 'badge-danger' %>"><%= is_active_pass ? 'Pass Active' : 'Restricted' %></span></div>
+    <% for (const z of access_zones) { %>
+      <div class="list-row">
+        <div><b><%= z.name %></b><div class="muted num" style="font-size:12px"><%= z.code %></div></div>
+        <span class="badge <%= z.granted ? 'badge-success' : 'badge-danger' %>"><%= z.granted ? 'Granted' : 'Blocked' %></span>
+      </div>
+    <% } %>
+  </div>
+</div>
+<%- include('partials/footer') %>

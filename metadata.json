@@ -1,0 +1,5 @@
+{
+  "name": "UniversityOS",
+  "description": "Institutional university management and student information system with role-based portals, admissions, registration, timetabling, attendance, examinations, finance, student affairs, and credential verification.",
+  "requestFramePermissions": []
+}

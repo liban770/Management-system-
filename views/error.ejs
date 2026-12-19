@@ -1,0 +1,20 @@
+<% if (user) { %>
+  <%- include('partials/header') %>
+<% } else { %>
+  <%- include('partials/public_header') %>
+  <div class="public-wrap">
+<% } %>
+<div class="card card-pad" style="max-width:560px;margin:40px auto;text-align:center">
+  <span class="badge badge-danger num" style="margin-bottom:12px">HTTP <%= code %></span>
+  <h1 style="margin-bottom:8px"><%= heading %></h1>
+  <p class="muted" style="margin:0 0 20px"><%= message %></p>
+  <div class="actions" style="justify-content:center">
+    <a class="btn btn-primary" href="<%= user ? '/' : '/accounts/login/' %>"><%= user ? 'Return to Dashboard' : 'Sign in' %></a>
+  </div>
+</div>
+<% if (user) { %>
+  <%- include('partials/footer') %>
+<% } else { %>
+  </div>
+  <%- include('partials/public_footer') %>
+<% } %>

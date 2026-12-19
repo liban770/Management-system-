@@ -1,0 +1,67 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <div>
+    <h1><%= mode === 'student' ? 'My Welfare & Grievance Cases' : 'Student Affairs Service Desk' %></h1>
+    <p>Confidential welfare micro-grants, academic petitions, and student conduct dockets.</p>
+  </div>
+</div>
+
+<% if (mode === 'ledger') { %>
+<div class="grid g-3" style="margin-bottom:24px">
+  <div class="card metric"><div class="label">Total Cases</div><div class="value num"><%= cases.length %></div></div>
+  <div class="card metric"><div class="label">Active Dockets</div><div class="value num"><%= cases.filter(c => !['resolved','closed'].includes(c.status)).length %></div></div>
+  <div class="card metric"><div class="label">Hardship Grants Approved</div><div class="value num" style="color:var(--success)">$<%= grantsTotal.toFixed(2) %></div></div>
+</div>
+<% } %>
+
+<div class="grid g-main">
+  <div class="card">
+    <div class="card-head"><h2>Case Dockets</h2></div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Case #</th><th>Student</th><th>Category</th><th>Subject</th><th>Priority</th><th>Status</th></tr></thead>
+        <tbody>
+          <% if (cases.length) { for (const c of cases) { %>
+            <tr>
+              <td class="num"><b><%= c.case_number %></b></td>
+              <td><%= c.student.user.full_name %></td>
+              <td><%= formatLabel(c.category) %></td>
+              <td><b><%= c.subject %></b><div class="muted" style="font-size:12px"><%= c.requested_relief %></div></td>
+              <td><span class="badge <%= c.priority === 'P1' ? 'badge-danger' : 'badge-warn' %>"><%= c.priority %></span></td>
+              <td><span class="badge <%= badgeClass(c.status) %>"><%= formatLabel(c.status) %></span></td>
+            </tr>
+          <% } } else { %>
+            <tr><td colspan="6"><div class="empty">No cases on file.</div></td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card card-pad">
+    <h2 style="margin-bottom:12px">Open New Case</h2>
+    <form method="post" action="/affairs/new/">
+      <% if (mode === 'ledger') { %>
+      <div class="field">
+        <label>Student</label>
+        <select class="input" name="student_id" required>
+          <% for (const st of students) { %><option value="<%= st.id %>"><%= st.user.full_name %> (<%= st.student_number %>)</option><% } %>
+        </select>
+      </div>
+      <% } %>
+      <div class="field">
+        <label>Category</label>
+        <select class="input" name="category">
+          <option value="welfare">Welfare / Hardship Grant</option>
+          <option value="academic">Academic Grievance</option>
+          <option value="conduct">Conduct Docket</option>
+        </select>
+      </div>
+      <div class="field"><label>Subject</label><input class="input" name="subject" required></div>
+      <div class="field"><label>Requested Relief</label><input class="input" name="requested_relief"></div>
+      <div class="field"><label>Description</label><textarea class="input" name="description" rows="3"></textarea></div>
+      <button class="btn btn-primary" style="width:100%" type="submit">Submit Case</button>
+    </form>
+  </div>
+</div>
+<%- include('partials/footer') %>

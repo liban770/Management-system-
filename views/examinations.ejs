@@ -1,0 +1,112 @@
+<%- include('partials/header') %>
+<% if (mode === 'sheets') { %>
+  <div class="page-head">
+    <div><h1>Examinations &amp; Grade Sheets</h1><p>Four-step governance: Draft → Submitted (HOD) → Endorsed (Dean) → Approved (Registrar) → Published.</p></div>
+  </div>
+  <div class="stack">
+    <% for (const gs of sheets) { %>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2><%= gs.offering.course.code %> — <%= gs.offering.course.title %></h2>
+            <p><%= gs.offering.semester.name %> · Lecturer: <%= gs.offering.lecturer ? gs.offering.lecturer.full_name : 'Unassigned' %></p>
+          </div>
+          <div class="actions">
+            <span class="badge <%= badgeClass(gs.status) %>"><%= formatLabel(gs.status) %></span>
+            <% if (gs.status !== 'published') { %>
+              <form method="post" action="/examinations/<%= gs.id %>/advance/" style="display:inline">
+                <button class="btn btn-primary sm" type="submit">Advance Stage</button>
+              </form>
+            <% } %>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Student</th><th>Midterm (30%)</th><th>Practical (20%)</th><th>Final (50%)</th><th>Total</th><th>Grade</th></tr></thead>
+            <tbody>
+              <% for (const r of gs.rows) { %>
+                <tr>
+                  <td><b><%= r.student.user.full_name %></b> <span class="muted num">(<%= r.student.student_number %>)</span></td>
+                  <td class="num"><%= r.midterm %></td>
+                  <td class="num"><%= r.practical %></td>
+                  <td class="num"><%= r.finalExam %></td>
+                  <td class="num"><b><%= r.total_score %></b></td>
+                  <td><span class="badge badge-info"><%= r.letter_grade %></span></td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    <% } %>
+  </div>
+<% } else if (mode === 'student_results') { %>
+  <div class="page-head">
+    <div><h1>My Published Results</h1><p><%= student.user.full_name %> · Cumulative GPA: <b class="num"><%= gpa_data.cgpa %></b> (<%= gpa_data.standing %>)</p></div>
+    <div class="actions"><a class="btn btn-outline" href="/examinations/transcript/">Official Transcript</a></div>
+  </div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Course</th><th>Semester</th><th>Total Score</th><th>Grade</th><th>Points</th></tr></thead>
+        <tbody>
+          <% if (results.length) { for (const r of results) { %>
+            <tr>
+              <td><b><%= r.offering.course.code %></b> <%= r.offering.course.title %></td>
+              <td><%= r.offering.semester.name %></td>
+              <td class="num"><%= r.total_score %></td>
+              <td><span class="badge badge-success"><%= r.letter_grade %></span></td>
+              <td class="num"><%= r.points.toFixed(2) %></td>
+            </tr>
+          <% } } else { %>
+            <tr><td colspan="5"><div class="empty">No published results yet.</div></td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% } else { %>
+  <div class="page-head">
+    <div><h1>Official Academic Transcript</h1><p><%= institution.name %> · Office of the Registrar</p></div>
+    <div class="actions">
+      <% if (allStudents && allStudents.length) { %>
+        <form method="get" action="/examinations/transcript/" style="display:inline-flex;gap:8px">
+          <select class="input" name="student" style="width:auto" onchange="this.form.submit()">
+            <% for (const st of allStudents) { %>
+              <option value="<%= st.id %>" <%= st.id === student.id ? 'selected' : '' %>><%= st.user.full_name %> (<%= st.student_number %>)</option>
+            <% } %>
+          </select>
+        </form>
+      <% } %>
+      <button class="btn btn-outline no-print" onclick="window.print()"><span class="material-symbols-outlined">print</span> Print Transcript</button>
+    </div>
+  </div>
+  <div class="card card-pad" style="margin-bottom:20px">
+    <dl class="kv">
+      <dt>Student Name</dt><dd><b><%= student.user.full_name %></b></dd>
+      <dt>Student Number</dt><dd class="num"><%= student.student_number %></dd>
+      <dt>Program</dt><dd><%= student.program ? student.program.name : '' %></dd>
+      <dt>Cumulative GPA</dt><dd class="num"><b><%= gpa_data.cgpa %> / 4.00</b> · <%= gpa_data.standing %></dd>
+    </dl>
+  </div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Code</th><th>Course Title</th><th>Term</th><th>Credits</th><th>Grade</th><th>Points</th></tr></thead>
+        <tbody>
+          <% for (const r of results) { %>
+            <tr>
+              <td class="num"><b><%= r.course.code %></b></td>
+              <td><%= r.course.title %></td>
+              <td><%= r.semester %></td>
+              <td class="num"><%= r.course.credit_hours %></td>
+              <td><span class="badge badge-info"><%= r.letter_grade %></span></td>
+              <td class="num"><%= Number(r.points).toFixed(2) %></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% } %>
+<%- include('partials/footer') %>

@@ -1,0 +1,62 @@
+<%- include('partials/header') %>
+<div class="page-head">
+  <div><h1>Attendance</h1><p>Session roster tracking and audited attendance rate policies.</p></div>
+</div>
+
+<% if (isStudent) { %>
+  <div class="card">
+    <div class="card-head"><h2>My Attendance Summary</h2></div>
+    <% if (studentRates.length) { for (const a of studentRates) { %>
+      <div class="list-row">
+        <div style="flex:1">
+          <b><%= a.offering.course.code %></b> <span class="muted"><%= a.offering.course.title %> (<%= a.attended %>/<%= a.total %> sessions)</span>
+          <div class="bar <%= a.below ? 'warn' : '' %>" style="margin-top:6px"><i style="width:<%= a.rate || 0 %>%"></i></div>
+        </div>
+        <span class="badge <%= a.below ? 'badge-danger' : 'badge-success' %> num"><%= a.rate !== null ? a.rate + '%' : '—' %></span>
+      </div>
+    <% } } else { %>
+      <div class="empty">No attendance records yet.</div>
+    <% } %>
+  </div>
+<% } else { %>
+  <div class="stack">
+    <% if (sessions.length) { for (const sess of sessions) { %>
+      <div class="card">
+        <div class="card-head">
+          <div><h2><%= sess.offering.course.code %> · <%= sess.session_date %> (<%= sess.start_time %>)</h2></div>
+          <span class="badge <%= badgeClass(sess.status) %>"><%= formatLabel(sess.status) %></span>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Student</th><th>Status</th><th>Corrections</th><th class="right">Audited Correction</th></tr></thead>
+            <tbody>
+              <% for (const rec of sess.records) { %>
+                <tr>
+                  <td><b><%= rec.student.user.full_name %></b> <span class="muted num">(<%= rec.student.student_number %>)</span></td>
+                  <td><span class="badge <%= badgeClass(rec.status) %>"><%= formatLabel(rec.status) %></span></td>
+                  <td class="num"><%= rec.corrections.length %></td>
+                  <td class="right">
+                    <form method="post" action="/attendance/correct/" style="display:inline-flex;gap:6px;align-items:center">
+                      <input type="hidden" name="record_id" value="<%= rec.id %>">
+                      <select class="input" name="new_status" style="height:30px;width:auto;font-size:12px">
+                        <option value="present" <%= rec.status==='present'?'selected':'' %>>Present</option>
+                        <option value="absent" <%= rec.status==='absent'?'selected':'' %>>Absent</option>
+                        <option value="late" <%= rec.status==='late'?'selected':'' %>>Late</option>
+                        <option value="excused" <%= rec.status==='excused'?'selected':'' %>>Excused</option>
+                      </select>
+                      <input class="input" name="reason" placeholder="Reason (required)" style="height:30px;width:150px;font-size:12px" required>
+                      <button class="btn btn-outline sm" type="submit">Update</button>
+                    </form>
+                  </td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    <% } } else { %>
+      <div class="card"><div class="empty">No attendance sessions available in your scope.</div></div>
+    <% } %>
+  </div>
+<% } %>
+<%- include('partials/footer') %>
